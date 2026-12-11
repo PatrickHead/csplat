@@ -102,7 +102,7 @@ NOTE:  This is not current as of 12/11/2026
 <a id="example"></a>
 ## Example
 
-Assuming you have a file named <i>example-def.h</i> in your current working directory with the following contents:
+Assuming you have a file named <i>example.decl</i> in your current working directory with the following contents:
 
 ```C
 struct person
@@ -123,13 +123,225 @@ will produce two files;
 <i>example.h</i> containing:
 
 ```C
-EXAMPLE.H goes here
+#ifndef EXAMPLE_PERSON_H
+#define EXAMPLE_PERSON_H
+
+typedef struct example_person example_person;
+
+struct example_person
+{
+  unsigned int id;
+  char *first_name;
+  char *middle_name_or_initial;
+  char *last_name;
+};
+
+  /*
+   *  basic maintenance functions
+   */
+
+example_person *example_person_new(void);
+example_person *example_person_dup(example_person *st);
+void example_person_free(example_person *st);
+
+  /*
+   *  getters and setters for structure members
+   */
+
+unsigned int example_person_get_id(example_person *st);
+void example_person_set_id(example_person *st, unsigned int id);
+
+char *example_person_get_first_name(example_person *st);
+void example_person_set_first_name(example_person *st, char *first_name);
+
+char *example_person_get_middle_name_or_initial(example_person *st);
+void example_person_set_middle_name_or_initial(example_person *st, char *middle_name_or_initial);
+
+char *example_person_get_last_name(example_person *st);
+void example_person_set_last_name(example_person *st, char *last_name);
+
+void example_person_register_new_callback(void (*cb)(example_person *st));
+void example_person_register_dup_callback(void (*cb)(example_person *st));
+void example_person_register_free_callback(void (*cb)(example_person *st));
+void example_person_register_set_id_callback(void (*cb)(example_person *st, unsigned int id));
+void example_person_register_set_first_name_callback(void (*cb)(example_person *st, char *first_name));
+void example_person_register_set_middle_name_or_initial_callback(void (*cb)(example_person *st, char *middle_name_or_initial));
+void example_person_register_set_last_name_callback(void (*cb)(example_person *st, char *last_name));
+
+#endif // EXAMPLE_PERSON_H
 ```
 
 and <i>example.c</i> containing:
 
 ```C
-EXAMPLE.C goes here
+#include <stdlib.h>
+#include <string.h>
+
+#include "example-person.h"
+
+  /*
+   *  globals
+   */
+
+void (*example_person_new_cb)(example_person *st) = NULL;
+void (*example_person_dup_cb)(example_person *st) = NULL;
+void (*example_person_free_cb)(example_person *st) = NULL;
+void (*example_person_set_id_cb)(example_person *st, unsigned int id);
+void (*example_person_set_first_name_cb)(example_person *st, char *first_name);
+void (*example_person_set_middle_name_or_initial_cb)(example_person *st, char *middle_name_or_initial);
+void (*example_person_set_last_name_cb)(example_person *st, char *last_name);
+
+example_person *example_person_new(void)
+{
+  example_person *st;
+
+  st = malloc(sizeof(example_person));
+  if (st) memset(st, 0, sizeof(example_person));
+
+  if (example_person_new_cb) example_person_new_cb(st);
+
+  return st;
+}
+
+example_person *example_person_dup(example_person *st)
+{
+  example_person *n_st = NULL;
+  int i;
+
+  if (!st) goto exit;
+
+  n_st = example_person_new();
+  if (!n_st) goto exit;
+
+  memcpy(n_st, st, sizeof(example_person));
+
+  n_st->id = st->id;
+  if (st->first_name) n_st->first_name = strdup(st->first_name);
+  if (st->middle_name_or_initial) n_st->middle_name_or_initial = strdup(st->middle_name_or_initial);
+  if (st->last_name) n_st->last_name = strdup(st->last_name);
+
+exit:
+  return n_st;
+}
+
+void example_person_free(example_person *st)
+{
+  int i;
+
+  if (!st) return;
+
+  if (example_person_free_cb) example_person_free_cb(st);
+
+  free(st);
+}
+
+unsigned int example_person_get_id(example_person *st)
+{
+  return st->id;
+}
+
+void example_person_set_id(example_person *st, unsigned int id)
+{
+  if (!st) return;
+
+  if (example_person_set_id_cb)
+    example_person_set_id_cb(st, id);
+  else
+    st->id = id;
+}
+
+char *example_person_get_first_name(example_person *st)
+{
+  return st ? (char *)st->first_name : NULL;
+}
+
+void example_person_set_first_name(example_person *st, char *first_name)
+{
+  if (!st) return;
+
+  if (example_person_set_first_name_cb)
+    example_person_set_first_name_cb(st, first_name);
+  else
+  {
+    if (st->first_name) free(st->first_name);
+    st->first_name = NULL;
+    if (first_name) st->first_name = strdup(first_name);
+  }
+}
+
+char *example_person_get_middle_name_or_initial(example_person *st)
+{
+  return st ? (char *)st->middle_name_or_initial : NULL;
+}
+
+void example_person_set_middle_name_or_initial(example_person *st, char *middle_name_or_initial)
+{
+  if (!st) return;
+
+  if (example_person_set_middle_name_or_initial_cb)
+    example_person_set_middle_name_or_initial_cb(st, middle_name_or_initial);
+  else
+  {
+    if (st->middle_name_or_initial) free(st->middle_name_or_initial);
+    st->middle_name_or_initial = NULL;
+    if (middle_name_or_initial) st->middle_name_or_initial = strdup(middle_name_or_initial);
+  }
+}
+
+char *example_person_get_last_name(example_person *st)
+{
+  return st ? (char *)st->last_name : NULL;
+}
+
+void example_person_set_last_name(example_person *st, char *last_name)
+{
+  if (!st) return;
+
+  if (example_person_set_last_name_cb)
+    example_person_set_last_name_cb(st, last_name);
+  else
+  {
+    if (st->last_name) free(st->last_name);
+    st->last_name = NULL;
+    if (last_name) st->last_name = strdup(last_name);
+  }
+}
+
+void example_person_register_new_callback(void (*cb)(example_person *st))
+{
+  example_person_new_cb = cb;
+}
+
+void example_person_register_dup_callback(void (*cb)(example_person *st))
+{
+  example_person_dup_cb = cb;
+}
+
+void example_person_register_free_callback(void (*cb)(example_person *st))
+{
+  example_person_free_cb = cb;
+}
+
+void example_person_register_set_id_callback(void (*cb)(example_person *st, unsigned int id))
+{
+  example_person_set_id_cb = cb;
+}
+
+void example_person_register_set_first_name_callback(void (*cb)(example_person *st, char *first_name))
+{
+  example_person_set_first_name_cb = cb;
+}
+
+void example_person_register_set_middle_name_or_initial_callback(void (*cb)(example_person *st, char *middle_name_or_initial))
+{
+  example_person_set_middle_name_or_initial_cb = cb;
+}
+
+void example_person_register_set_last_name_callback(void (*cb)(example_person *st, char *last_name))
+{
+  example_person_set_last_name_cb = cb;
+}
+
 ```
 
 [Back to Table of Contents](#TOC)
@@ -137,7 +349,7 @@ EXAMPLE.C goes here
 <a id="known-issues-and-limitations"></a>
 ## Known issues and limitations
 
-As of 01/14/2025, this application is currently in beta testing and may contain bugs that make it not useful for production purposes.
+As of 12/11/2026, this application is currently in beta testing and may contain bugs that make it not useful for production purposes.
 
 [Back to Table of Contents](#TOC)
 

@@ -936,7 +936,7 @@ static void emit_source_annotation(FILE *f, cspl_project *p, cspl_union *un)
       fprintf(f, " *  %s\n", file_name);
       fprintf(f, " *\n");
       fprintf(f, " *  module providing union <i>%s_%s</i> and functions to "
-                 "convert create,\n"
+                 "create,\n"
                  " *  maintain, and destroy said union.\n",
                  cspl_options_get_proj_name(opts),
                  un->name);

@@ -1097,7 +1097,7 @@ static void emit_source_annotation(FILE *f, cspl_project *p, cspl_struct *st)
       fprintf(f, " *  %s\n", file_name);
       fprintf(f, " *\n");
       fprintf(f, " *  module providing struct <i>%s_%s</i> and functions to "
-                 "convert create,\n"
+                 "create,\n"
                  " *  maintain, and destroy said struct.\n",
                  cspl_options_get_proj_name(opts),
                  st->name);
