@@ -1,0 +1,8 @@
+#include "metoo.decl"
+
+struct thing
+{
+  char *name;
+  sometype item;
+};
+

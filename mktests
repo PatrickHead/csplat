@@ -1,0 +1,15 @@
+#!/bin/bash
+
+CFLAGS="-g -O0"
+
+make test-gen
+cd test
+echo "typedef int sometype;" > local.h
+cc $CFLAGS -c test-state.c
+cc $CFLAGS -c test-States.c
+cc $CFLAGS -c test-my_union.c
+cc $CFLAGS -c test-my_struct.c
+cc $CFLAGS -o ut-test-state ut-test-state.c test-state.o
+cc $CFLAGS -o ut-test-States ut-test-States.c test-States.o
+cc $CFLAGS -o ut-test-my_union ut-test-my_union.c test-my_union.o test-my_struct.o
+cc $CFLAGS -o ut-test-my_struct ut-test-my_struct.c test-my_struct.o test-my_union.o

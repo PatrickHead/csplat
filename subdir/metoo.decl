@@ -1,0 +1,4 @@
+#include "test.decl"
+
+enum state { on, off };
+

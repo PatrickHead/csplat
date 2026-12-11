@@ -1,0 +1,148 @@
+// States
+
+#include <stdio.h>
+#include "local.h"
+#include "my.decl"
+
+/* enum for all 50 states in USA */
+
+enum States
+{
+  Alabama  = 1, // start numbering at 1           like a    wholelotofstuff here
+  Alaska,
+  Arizona,
+  Arkansas,
+  California,
+  Colorado,
+  Connecticut,
+  Delaware,
+  Florida,
+  Georgia,
+  Hawaii,
+  Idaho,
+  Illinois=100,
+  Indiana,
+  Iowa,
+  Kansas,
+  Kentucky,
+  Louisiana,
+  Maine,
+  Maryland,
+  Massachusetts,
+  Michigan,
+  Minnesota,
+  Mississippi
+    =50,
+  Missouri,
+  Montana,
+  Nebraska,
+  Nevada,
+  New_Hampshire,
+  New_Jersey,
+  New_Mexico,
+  New_York,
+  North_Carolina,
+  North_Dakota,
+  Ohio,
+  Oklahoma,
+  Oregon,
+  Pennsylvania,
+  Rhode_Island,
+  South_Carolina,
+  South_Dakota,
+  Tennessee,
+  Texas,
+  Utah,
+  Vermont,
+  Virginia,
+  Washington,
+  West_Virginia,
+  Wisconsin,
+  Wyoming
+};
+
+  // union of all primitive types and then some
+
+union my_union
+{
+  /* type-name [*...] name [[N]...] [source = source-location] | anonymous struct-or-union-name */
+  bool b_a;
+  char c_a;
+  unsigned char uc_a;
+  signed char sc_a;
+  short s_a;
+  unsigned short us_a;
+  signed short ss_a;
+  int i_a;
+  unsigned int ui_a;
+  signed int si_a;
+  long l_a;
+  unsigned long ul_a;
+  signed long sl_a;
+  long long ll_a;
+  unsigned long long ull_a;
+  signed long long sll_a;
+  unsigned u;
+  signed s;
+  float f;
+  double d;
+  long double ld;
+  my_struct *****five_star;
+  int arr1[10];
+  int arr2[10][20];
+  int arr3[10][20][30];
+  char *a_string;
+  char **pp_a_string;
+  //something some_thing;
+  //something *p_some_thing;
+  my_struct mystruct;
+  my_struct *p_mystruct;
+};
+
+  /*
+   * struct of same types as in union
+   */
+
+struct my_struct
+{
+  /* type-name [*...] name [[N]...] [source = source-location] | anonymous struct-or-union-name */
+  bool b_a; // a comment for b_a
+  uint32_t ui32;
+  char c_a;
+  unsigned char uc_a;
+  signed char sc_a;
+  short s_a;
+  unsigned short us_a;
+  signed short ss_a;
+  int i_a;
+  //my_union _union_;
+  unsigned int ui_a;
+  thing;
+  signed int si_a;
+  long l_a;
+  unsigned long ul_a;
+  signed long sl_a;
+  long long ll_a;
+  unsigned long long ull_a;
+  signed long long sll_a;
+  unsigned u;
+  signed s;
+  float f;
+  double d;
+  long double ld;
+  my_struct ***** five_star;
+  my_struct *one_star;
+  int *i_ptr;
+  int arr1[10];
+  int arr2[10][20];
+  int arr3[10][20][30];
+    }
+
+
+;
+
+/*
+struct-or-union name-goes-here
+  type-name [[*...] name [[N]...]]
+end struct-or-union
+*/
