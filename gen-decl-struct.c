@@ -14,7 +14,7 @@
 #include "copyright.h"
 
 #include "comment-suspense.h"
-#include "gen-declaration-struct.h"
+#include "gen-decl-struct.h"
 
 #warning add internal annotation
 

@@ -14,7 +14,7 @@
 #include "copyright.h"
 
 #include "comment-suspense.h"
-#include "gen-declaration-union.h"
+#include "gen-decl-union.h"
 
 #warning add internal annotation
 

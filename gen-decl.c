@@ -1,8 +1,8 @@
 #include "project.h"
-#include "gen-declaration.h"
-#include "gen-declaration-enum.h"
-#include "gen-declaration-union.h"
-#include "gen-declaration-struct.h"
+#include "gen-decl.h"
+#include "gen-decl-enum.h"
+#include "gen-decl-union.h"
+#include "gen-decl-struct.h"
 
 bool csplat_generate_declaration(csplat_project *proj, csplat_declaration *decl)
 {

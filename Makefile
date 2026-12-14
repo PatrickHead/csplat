@@ -32,10 +32,10 @@ LIB_MODULES = strapp.o \
               options.o \
               header.o \
 							generate.o \
-							gen-declaration.o \
-							gen-declaration-enum.o \
-							gen-declaration-union.o \
-							gen-declaration-struct.o \
+							gen-decl.o \
+							gen-decl-enum.o \
+							gen-decl-union.o \
+							gen-decl-struct.o \
 							gen-makefile.o \
 							gen-vector.o \
 							gen-list.o \
@@ -131,9 +131,9 @@ declaration.h: declaration-type.h enum.h union.h struct.h
 
 declaration.o: declaration.c \
                     declaration.h \
-                    gen-declaration-enum.h \
-                    gen-declaration-union.h \
-                    gen-declaration-struct.h
+                    gen-decl-enum.h \
+                    gen-decl-union.h \
+                    gen-decl-struct.h
 
 declarations.h: declaration.h
 
@@ -193,10 +193,10 @@ header.o: header.c header.h
 
 generate.h: project.h \
 								 gen-avl.h \
-								 gen-declaration-enum.h \
-								 gen-declaration-union.h \
-								 gen-declaration-struct.h \
-								 gen-declaration.h \
+								 gen-decl-enum.h \
+								 gen-decl-union.h \
+								 gen-decl-struct.h \
+								 gen-decl.h \
 								 gen-dump.h \
 								 gen-list.h \
 								 gen-makefile.h \
@@ -204,31 +204,21 @@ generate.h: project.h \
 
 generate.o: generate.c generate.h mkdir_p.h
 
-gen-declaration.h: gen-declaration-enum.h \
-                        gen-declaration-union.h \
-                        gen-declaration-struct.h 
+gen-decl.h: gen-decl-enum.h gen-decl-union.h gen-decl-struct.h 
 
-gen-declaration.o: gen-declaration.c \
-												project.h \
-												gen-declaration.h
+gen-decl.o: gen-decl.c project.h gen-decl.h
 
-gen-declaration-enum.h: project.h enum.h
+gen-decl-enum.h: project.h enum.h
 
-gen-declaration-enum.o: gen-declaration-enum.c \
-														 gen-declaration-enum.h \
-                             config.h
+gen-decl-enum.o: gen-decl-enum.c gen-decl-enum.h config.h
 
-gen-declaration-union.h: project.h union.h
+gen-decl-union.h: project.h union.h
 
-gen-declaration-union.o: gen-declaration-union.c \
-															gen-declaration-union.h \
-                              config.h
+gen-decl-union.o: gen-decl-union.c gen-decl-union.h config.h
 
-gen-declaration-struct.h: project.h struct.h
+gen-decl-struct.h: project.h struct.h
 
-gen-declaration-struct.o: gen-declaration-struct.c \
-															 gen-declaration-struct.h \
-                               config.h
+gen-decl-struct.o: gen-decl-struct.c gen-decl-struct.h config.h
 
 gen-makefile.h:
 

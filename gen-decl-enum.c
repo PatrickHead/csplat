@@ -12,7 +12,7 @@
 #include "copyright.h"
 
 #include "comment-suspense.h"
-#include "gen-declaration-enum.h"
+#include "gen-decl-enum.h"
 
 #warning add internal annotation
 
