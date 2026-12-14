@@ -1338,7 +1338,9 @@ exit:
   return;
 }
 
-static void emit_source_new_function(FILE *f, csplat_project *p, csplat_struct *st)
+static void emit_source_new_function(FILE *f,
+                                     csplat_project *p,
+                                     csplat_struct *st)
 {
   char *tn;
   csplat_options *opts;
@@ -1405,7 +1407,9 @@ exit:
   return;
 }
 
-static void emit_source_dup_function(FILE *f, csplat_project *p, csplat_struct *st)
+static void emit_source_dup_function(FILE *f,
+                                     csplat_project *p,
+                                     csplat_struct *st)
 {
   char *tn = NULL;
   char *mtn = NULL;
@@ -1413,6 +1417,11 @@ static void emit_source_dup_function(FILE *f, csplat_project *p, csplat_struct *
   csplat_member *m;
   bool did_member_dup = false;
   int i;
+  int j;
+  int max;
+  int ndnt;
+  char *arr_str = NULL;
+  char num_str[25];
 
   if (!f || !p || !st) goto exit;
 
@@ -1421,6 +1430,8 @@ static void emit_source_dup_function(FILE *f, csplat_project *p, csplat_struct *
 
   opts = p->options;
   if (!opts) goto exit;
+
+  memset(num_str, 0, 25);
 
   switch (csplat_options_get_annotation_type(opts))
   {
@@ -1455,16 +1466,35 @@ static void emit_source_dup_function(FILE *f, csplat_project *p, csplat_struct *
       break;
   }
 
+  max = 0;
+
   fprintf(f, "%s *%s_dup(%s *st)\n", tn, tn, tn);
   fputs("{\n", f);
   fprintf(f, "  %s *n_st = NULL;\n", tn);
   fprintf(f, "  int i;\n");
+  for (i = 0; st->members && (i < st->members->n); i++)
+  {
+    for (i = 0; st->members && (i < st->members->n); i++)
+    {
+      m = st->members->member[i];
+      if ((m->source == csplat_source_type_primitive) ||
+          (m->source == csplat_source_type_project))
+      {
+        if (!m->n_pointers && m->arrays && (max < m->arrays->n))
+          max = m->arrays->n;
+      }
+    }
+    for (j = 0; j < max; j++) fprintf(f, "  int i%d;\n", j + 1);
+  }
   fputs("\n", f);
+
   fprintf(f, "  if (!st) goto exit;\n");
   fputs("\n", f);
+
   fprintf(f, "  n_st = %s_new();\n", tn);
   fprintf(f, "  if (!n_st) goto exit;\n");
   fputs("\n", f);
+
   fprintf(f, "  memcpy(n_st, st, sizeof(%s));\n", tn);
   fputs("\n", f);
     
@@ -1482,7 +1512,51 @@ static void emit_source_dup_function(FILE *f, csplat_project *p, csplat_struct *
             fprintf(f, "  n_st->%s = st->%s;\n", m->name, m->name);
           else
           {
-#warning array copy code here
+            arr_str = NULL;
+
+            ndnt = 1;
+
+            for (j = 0; j < m->arrays->n; j++)
+            {
+              arr_str = csplat_strapp(arr_str, "[i");
+              sprintf(num_str, "%d", j + 1);
+              arr_str = csplat_strapp(arr_str, num_str);
+              arr_str = csplat_strapp(arr_str, "]");
+
+              indent(f, ndnt);
+              fprintf(f,
+                      "for (i%d = 0; i%d < %d; i%d++)\n",
+                      j + 1,
+                      j + 1,
+                      m->arrays->array[j]->size,
+                      j + 1);
+
+              indent(f, ndnt);
+              fprintf(f, "{\n");
+
+              ++ndnt;
+            }
+
+            indent(f, ndnt);
+            fprintf(f,
+                    "n_st->%s%s = st->%s%s;\n",
+                    m->name,
+                    arr_str,
+                    m->name,
+                    arr_str);
+
+            --ndnt;
+
+            for (j = 0; j < m->arrays->n; j++)
+            {
+              indent(f, ndnt);
+              fprintf(f, "}\n");
+
+              --ndnt;
+            }
+
+            if (arr_str) free(arr_str);
+            arr_str = NULL;
           }
         }
         else if (m->n_pointers == 1)
@@ -1515,17 +1589,86 @@ static void emit_source_dup_function(FILE *f, csplat_project *p, csplat_struct *
         mtn = member_type_name(p, m);
         if (!mtn) break;
 
-#warning just like primitives above
-        if (m->arrays && m->arrays->n) break;
-        if (m->n_pointers != 1) break;
-        fprintf(f,
-                "  if (st->%s) n_st->%s = %s_dup(st->%s);\n",
-                m->name,
-                m->name,
-                mtn,
-                m->name);
+        if (m->arrays && m->arrays->n)
+        {
+          if (m->n_pointers == 1)
+          {
+            fprintf(f,
+                    "  for (i%d = 0; i%d < %d; i%d++)\n",
+                    j + 1,
+                    j + 1,
+                    m->arrays->array[j]->size,
+                    j + 1);
+            fprintf(f,
+                    "    n_st->%s = %s_dup(st->%s);\n",
+                    m->name,
+                    mtn,
+                    m->name);
+          }
+          else if (m->n_pointers)
+            fprintf(f, "  n_st->%s = st->%s;\n", m->name, m->name);
+          else
+          {
+            arr_str = NULL;
+
+            ndnt = 1;
+
+            for (j = 0; j < m->arrays->n; j++)
+            {
+              arr_str = csplat_strapp(arr_str, "[i");
+              sprintf(num_str, "%d", j + 1);
+              arr_str = csplat_strapp(arr_str, num_str);
+              arr_str = csplat_strapp(arr_str, "]");
+
+              indent(f, ndnt);
+              fprintf(f,
+                      "for (i%d = 0; i%d < %d; i%d++)\n",
+                      j + 1,
+                      j + 1,
+                      m->arrays->array[j]->size,
+                      j + 1);
+
+              indent(f, ndnt);
+              fprintf(f, "{\n");
+
+              ++ndnt;
+            }
+
+            indent(f, ndnt);
+            fprintf(f,
+                    "n_st->%s%s = st->%s%s;\n",
+                    m->name,
+                    arr_str,
+                    m->name,
+                    arr_str);
+
+            --ndnt;
+
+            for (j = 0; j < m->arrays->n; j++)
+            {
+              indent(f, ndnt);
+              fprintf(f, "}\n");
+
+              --ndnt;
+            }
+
+            if (arr_str) free(arr_str);
+            arr_str = NULL;
+          }
+        }
+        else if (m->n_pointers == 1)
+        {
+          fprintf(f,
+                  "  n_st->%s = %s_dup(st->%s);\n",
+                  m->name,
+                  mtn,
+                  m->name);
+        }
+        else
+          fprintf(f, "  n_st->%s = st->%s;\n", m->name, m->name);
 
         did_member_dup = true;
+
 
         break;
 
@@ -1550,7 +1693,9 @@ exit:
   return;
 }
 
-static void emit_source_free_function(FILE *f, csplat_project *p, csplat_struct *st)
+static void emit_source_free_function(FILE *f,
+                                      csplat_project *p,
+                                      csplat_struct *st)
 {
   char *tn = NULL;
   char *mtn = NULL;
@@ -1999,21 +2144,6 @@ static void emit_source_setter_function(FILE *f,
 
   fprintf(f, "  if (%s_set_%s_cb)\n", tn, m->name);
   fprintf(f, "    %s_set_%s_cb(st, %s);\n", tn, m->name, m->name);
-
-    /*
-     *  handle the following:
-     *    simple primitive
-     *    char * (strdup)
-     *    project type * (<type_name>_dup)
-     *  
-     *  --or--
-     *
-     *  callback (if set)
-     */
-
-    /*
-     * discern member disposition type
-     */
 
   fputs("  else\n", f);
 
