@@ -1,5 +1,5 @@
 /*
- *  Copyright 2026 Patrick T. Head
+ *  Copyright 2026 Patrick Head
  *
  *  This program is free software: you can redistribute it and/or modify it
  *  under the terms of the GNU General Public License as published by
@@ -20,8 +20,8 @@
  *  @brief utility functions for license text included in generated code
  */
 
-#ifndef CSPL_LICENSE_H
-#define CSPL_LICENSE_H
+#ifndef LICENSE_H
+#define LICENSE_H
 
 #include "license-type.h"
 
@@ -29,4 +29,4 @@ const char *csplat_license_get_text(csplat_license_type type);
 
 void csplat_license_emit(FILE *f, csplat_license_type type);
 
-#endif //CSPL_LICENSE_H
+#endif //LICENSE_H

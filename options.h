@@ -1,5 +1,27 @@
-#ifndef CSPL_OPTIONS_H
-#define CSPL_OPTIONS_H
+/*
+ *  Copyright 2026 Patrick Head
+ *
+ *  This program is free software: you can redistribute it and/or modify it
+ *  under the terms of the GNU General Public License as published by the
+ *  Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful, but WITHOUT
+ *  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ *  FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+ *  for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/** @file FILENAME.h
+ *
+ *  @brief DESCRIPTION
+ */
+
+#ifndef OPTIONS_H
+#define OPTIONS_H
 
 #include <stdbool.h>
 
@@ -88,4 +110,4 @@ void csplat_options_set_cpp_compatible(csplat_options *os, bool flag);
 char *csplat_options_get_copyright(csplat_options *os);
 void csplat_options_set_copyright(csplat_options *os, const char *copyright);
 
-#endif // CSPL_OPTIONS_H
+#endif // OPTIONS_H

@@ -1,5 +1,27 @@
-#ifndef CSPL_PARSE_H
-#define CSPL_PARSE_H
+/*
+ *  Copyright 2026 Patrick Head
+ *
+ *  This program is free software: you can redistribute it and/or modify it
+ *  under the terms of the GNU General Public License as published by the
+ *  Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful, but WITHOUT
+ *  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ *  FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+ *  for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/** @file FILENAME.h
+ *
+ *  @brief DESCRIPTION
+ */
+
+#ifndef PARSE_H
+#define PARSE_H
 
 #include "source-type.h"
 #include "include-type.h"
@@ -28,4 +50,4 @@ bool csplat_parse_files(csplat_project *proj, int n_files, char **files);
 bool csplat_parse_file(csplat_project *proj, char *file_name);
 bool csplat_parse_buffer(csplat_project *proj, char *file_name, char *s);
 
-#endif // CSPL_PARSE_H
+#endif // PARSE_H

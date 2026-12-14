@@ -1,5 +1,5 @@
 /*
- *  Copyright 2026 Patrick T. Head
+ *  Copyright 2026 Patrick Head
  *
  *  This program is free software: you can redistribute it and/or modify it
  *  under the terms of the GNU General Public License as published by
@@ -16,13 +16,13 @@
  */
 
 /**
- *  @file csplat_copyright.h
+ *  @file copyright.h
  *  @brief utility functions for copyright text included in generated code
  */
 
-#ifndef CSPL_COPYRIGHT_H
-#define CSPL_COPYRIGHT_H
+#ifndef COPYRIGHT_H
+#define COPYRIGHT_H
 
 void csplat_copyright_emit(FILE *f, const char *text);
 
-#endif //CSPL_COPYRIGHT_H
+#endif //COPYRIGHT_H

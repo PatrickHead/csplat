@@ -1,5 +1,5 @@
 /*
- *  Copyright 2021 Patrick T. Head
+ *  Copyright 2021-2026 Patrick Head
  *
  *  This program is free software: you can redistribute it and/or modify it
  *  under the terms of the GNU General Public License as published by the
