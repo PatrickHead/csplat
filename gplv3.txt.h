@@ -15,7 +15,8 @@
 
 /**
  *  @file gplv3.txt.h
- *  @brief defines a string that contains the text of GPLv3 as used in source code files
+ *  @brief defines a string that contains the text of GPLv3 as used in source
+ *         code files
  */
 
 const char *_gplv3 =   /**< GPLv3 text */

@@ -15,7 +15,8 @@
 
 /**
  *  @file publicdomain.txt.h
- *  @brief defines a string that contains the text of a public domain non-license as used in source code files
+ *  @brief defines a string that contains the text of a public domain
+ *         non-license as used in source code files
  */
 
 const char *_publicdomain =   /**<  public domain non-license text */

@@ -2,271 +2,271 @@ CC = gcc
 #CFLAGS = -Wall -g0 -O3
 CFLAGS = -Wall -g -O0
 
-LIB_MODULES = cspl-strapp.o \
-              cspl-mkdir_p.o \
-							cspl-declaration-type.o \
-              cspl-include-type.o \
-              cspl-source-type.o \
-              cspl-include-directories.o \
-              cspl-file.o \
-              cspl-files.o \
-              cspl-include.o \
-              cspl-includes.o \
-              cspl-enumeration.o \
-              cspl-enumerations.o \
-              cspl-enum.o \
-              cspl-array.o \
-              cspl-arrays.o \
-              cspl-member.o \
-              cspl-members.o \
-              cspl-union.o \
-              cspl-struct.o \
-              cspl-declaration.o \
-              cspl-declarations.o \
-              cspl-project.o \
-              cspl-indent.o \
-              cspl-parse.o \
-              cspl-dump.o \
-              cspl-annotation-type.o \
-              cspl-license-type.o \
-              cspl-options.o \
-              cspl-header.o \
-							cspl-generate.o \
-							cspl-gen-declaration.o \
-							cspl-gen-declaration-enum.o \
-							cspl-gen-declaration-union.o \
-							cspl-gen-declaration-struct.o \
-							cspl-gen-makefile.o \
-							cspl-gen-vector.o \
-							cspl-gen-list.o \
-							cspl-gen-avl.o \
-							cspl-gen-dump.o \
-							cspl-gen-xml.o \
-							cspl-gen-json.o \
-							cspl-gen-tests.o \
-							cspl-license.o \
-							cspl-copyright.o \
-							cspl-comment.o \
-							cspl-comment-suspense.o
+LIB_MODULES = strapp.o \
+              mkdir_p.o \
+							declaration-type.o \
+              include-type.o \
+              source-type.o \
+              include-directories.o \
+              file.o \
+              files.o \
+              include.o \
+              includes.o \
+              enumeration.o \
+              enumerations.o \
+              enum.o \
+              array.o \
+              arrays.o \
+              member.o \
+              members.o \
+              union.o \
+              struct.o \
+              declaration.o \
+              declarations.o \
+              project.o \
+              indent.o \
+              parse.o \
+              dump.o \
+              annotation-type.o \
+              license-type.o \
+              options.o \
+              header.o \
+							generate.o \
+							gen-declaration.o \
+							gen-declaration-enum.o \
+							gen-declaration-union.o \
+							gen-declaration-struct.o \
+							gen-makefile.o \
+							gen-vector.o \
+							gen-list.o \
+							gen-avl.o \
+							gen-dump.o \
+							gen-xml.o \
+							gen-json.o \
+							gen-tests.o \
+							license.o \
+							copyright.o \
+							comment.o \
+							comment-suspense.o
 
 all: csplat $(LIB_MODULES)
 
-cspl-mkdir_p.h:
+mkdir_p.h:
 
-cspl-mkdir_p.o: cspl-mkdir_p.c cspl-mkdir_p.h
+mkdir_p.o: mkdir_p.c mkdir_p.h
 
-cspl-strapp.h:
+strapp.h:
 
-cspl-strapp.o: cspl-strapp.c cspl-strapp.h
+strapp.o: strapp.c strapp.h
 
-cspl-declaration-type.h:
+declaration-type.h:
 
-cspl-declaration-type.o: cspl-declaration-type.c cspl-declaration-type.h
+declaration-type.o: declaration-type.c declaration-type.h
 
-cspl-include-type.h:
+include-type.h:
 
-cspl-include-type.o: cspl-include-type.c cspl-include-type.h
+include-type.o: include-type.c include-type.h
 
-cspl-source-type.h:
+source-type.h:
 
-cspl-source-type.o: cspl-source-type.c cspl-source-type.h
+source-type.o: source-type.c source-type.h
 
-cspl-include-directories.h:
+include-directories.h:
 
-cspl-include-directories.o: cspl-include-directories.c cspl-include-directories.h
+include-directories.o: include-directories.c include-directories.h
 
-cspl-file.h:
+file.h:
 
-cspl-file.o: cspl-file.c cspl-file.h
+file.o: file.c file.h
 
-cspl-files.h: cspl-file.h
+files.h: file.h
 
-cspl-files.o: cspl-files.c cspl-files.h
+files.o: files.c files.h
 
-cspl-include.h:
+include.h:
 
-cspl-include.o: cspl-include.c cspl-include.h
+include.o: include.c include.h
 
-cspl-includes.h: cspl-include.h
+includes.h: include.h
 
-cspl-includes.o: cspl-includes.c cspl-includes.h
+includes.o: includes.c includes.h
 
-cspl-enumeration.h: cspl-comment.h
+enumeration.h: comment.h
 
-cspl-enumeration.o: cspl-enumeration.c cspl-enumeration.h
+enumeration.o: enumeration.c enumeration.h
 
-cspl-enumerations.h: cspl-enumeration.h
+enumerations.h: enumeration.h
 
-cspl-enumerations.o: cspl-enumerations.c cspl-enumerations.h
+enumerations.o: enumerations.c enumerations.h
 
-cspl-enum.h: cspl-comment.h cspl-enumerations.h
+enum.h: comment.h enumerations.h
 
-cspl-enum.o: cspl-enum.c cspl-enum.h
+enum.o: enum.c enum.h
 
-cspl-array.h:
+array.h:
 
-cspl-array.o: cspl-array.c cspl-array.h
+array.o: array.c array.h
 
-cspl-arrays.h: cspl-array.h
+arrays.h: array.h
 
-cspl-arrays.o: cspl-arrays.c cspl-arrays.h
+arrays.o: arrays.c arrays.h
 
-cspl-member.h: cspl-source-type.h cspl-arrays.h cspl-comment.h
+member.h: source-type.h arrays.h comment.h
 
-cspl-member.o: cspl-member.c cspl-member.h cspl-declaration.h
+member.o: member.c member.h declaration.h
 
-cspl-members.h: cspl-member.h
+members.h: member.h
 
-cspl-members.o: cspl-members.c cspl-members.h
+members.o: members.c members.h
 
-cspl-union.h: cspl-comment.h cspl-members.h cspl-includes.h
+union.h: comment.h members.h includes.h
 
-cspl-union.o: cspl-union.c cspl-union.h
+union.o: union.c union.h
 
-cspl-struct.h: cspl-comment.h cspl-members.h cspl-includes.h
+struct.h: comment.h members.h includes.h
 
-cspl-struct.o: cspl-struct.c cspl-struct.h
+struct.o: struct.c struct.h
 
-cspl-declaration.h: cspl-declaration-type.h cspl-enum.h cspl-union.h cspl-struct.h
+declaration.h: declaration-type.h enum.h union.h struct.h
 
-cspl-declaration.o: cspl-declaration.c \
-                    cspl-declaration.h \
-                    cspl-gen-declaration-enum.h \
-                    cspl-gen-declaration-union.h \
-                    cspl-gen-declaration-struct.h
+declaration.o: declaration.c \
+                    declaration.h \
+                    gen-declaration-enum.h \
+                    gen-declaration-union.h \
+                    gen-declaration-struct.h
 
-cspl-declarations.h: cspl-declaration.h
+declarations.h: declaration.h
 
-cspl-declarations.o: cspl-declarations.c cspl-declarations.h
+declarations.o: declarations.c declarations.h
 
-cspl-project.h: cspl-options.h \
-								cspl-include-directories.h \
-                cspl-files.h \
-                cspl-includes.h \
-                cspl-declarations.h
+project.h: options.h \
+								include-directories.h \
+                files.h \
+                includes.h \
+                declarations.h
 
-cspl-project.o: cspl-project.c cspl-project.h
+project.o: project.c project.h
 
-cspl-indent.h:
+indent.h:
 
-cspl-indent.o: cspl-indent.c cspl-indent.h
+indent.o: indent.c indent.h
 
-cspl-project.h:
+project.h:
 
-cspl-project.o: cspl-project.c cspl-project.h
+project.o: project.c project.h
 
-cspl-annotation-type.h:
+annotation-type.h:
 
-cspl-annotation-type.o: cspl-annotation-type.c cspl-annotation-type.h
+annotation-type.o: annotation-type.c annotation-type.h
 
-cspl-license-type.h:
+license-type.h:
 
-cspl-license-type.o: cspl-license-type.c cspl-license-type.h
+license-type.o: license-type.c license-type.h
 
-cspl-options.h: cspl-annotation-type.h cspl-include-directories.h
+options.h: annotation-type.h include-directories.h
 
-cspl-options.o: cspl-options.c cspl-options.h
+options.o: options.c options.h
 
-cspl-dump.h:
+dump.h:
 
-cspl-dump.o: cspl-dump.c cspl-dump.h
+dump.o: dump.c dump.h
 
-cspl-xml.h:
+xml.h:
 
-cspl-xml.o: cspl-xml.c cspl-xml.h
+xml.o: xml.c xml.h
 
-cspl-json.h:
+json.h:
 
-cspl-json.o: cspl-json.c cspl-json.h
+json.o: json.c json.h
 
-cspl-tests.h:
+tests.h:
 
-cspl-tests.o: cspl-tests.c cspl-tests.h
+tests.o: tests.c tests.h
 
-cspl-parse.h: cspl-source-type.h cspl-include-type.h cspl-declaration-type.h cspl-include-directories.h cspl-file.h cspl-files.h cspl-include.h cspl-includes.h cspl-enumeration.h cspl-enumerations.h cspl-enum.h cspl-array.h cspl-arrays.h cspl-member.h cspl-members.h cspl-union.h cspl-struct.h cspl-declaration.h cspl-declarations.h cspl-project.h cspl-strapp.h cspl-comment-suspense.h
+parse.h: source-type.h include-type.h declaration-type.h include-directories.h file.h files.h include.h includes.h enumeration.h enumerations.h enum.h array.h arrays.h member.h members.h union.h struct.h declaration.h declarations.h project.h strapp.h comment-suspense.h
 
-cspl-parse.o: cspl-parse.c cspl-parse.h
+parse.o: parse.c parse.h
 
-cspl-header.h: cspl-project.h
+header.h: project.h
 
-cspl-header.o: cspl-header.c cspl-header.h
+header.o: header.c header.h
 
-cspl-generate.h: cspl-project.h \
-								 cspl-gen-avl.h \
-								 cspl-gen-declaration-enum.h \
-								 cspl-gen-declaration-union.h \
-								 cspl-gen-declaration-struct.h \
-								 cspl-gen-declaration.h \
-								 cspl-gen-dump.h \
-								 cspl-gen-list.h \
-								 cspl-gen-makefile.h \
-								 cspl-gen-vector.h
+generate.h: project.h \
+								 gen-avl.h \
+								 gen-declaration-enum.h \
+								 gen-declaration-union.h \
+								 gen-declaration-struct.h \
+								 gen-declaration.h \
+								 gen-dump.h \
+								 gen-list.h \
+								 gen-makefile.h \
+								 gen-vector.h
 
-cspl-generate.o: cspl-generate.c cspl-generate.h cspl-mkdir_p.h
+generate.o: generate.c generate.h mkdir_p.h
 
-cspl-gen-declaration.h: cspl-gen-declaration-enum.h \
-                        cspl-gen-declaration-union.h \
-                        cspl-gen-declaration-struct.h 
+gen-declaration.h: gen-declaration-enum.h \
+                        gen-declaration-union.h \
+                        gen-declaration-struct.h 
 
-cspl-gen-declaration.o: cspl-gen-declaration.c \
-												cspl-project.h \
-												cspl-gen-declaration.h
+gen-declaration.o: gen-declaration.c \
+												project.h \
+												gen-declaration.h
 
-cspl-gen-declaration-enum.h: cspl-project.h cspl-enum.h
+gen-declaration-enum.h: project.h enum.h
 
-cspl-gen-declaration-enum.o: cspl-gen-declaration-enum.c \
-														 cspl-gen-declaration-enum.h \
+gen-declaration-enum.o: gen-declaration-enum.c \
+														 gen-declaration-enum.h \
                              config.h
 
-cspl-gen-declaration-union.h: cspl-project.h cspl-union.h
+gen-declaration-union.h: project.h union.h
 
-cspl-gen-declaration-union.o: cspl-gen-declaration-union.c \
-															cspl-gen-declaration-union.h \
+gen-declaration-union.o: gen-declaration-union.c \
+															gen-declaration-union.h \
                               config.h
 
-cspl-gen-declaration-struct.h: cspl-project.h cspl-struct.h
+gen-declaration-struct.h: project.h struct.h
 
-cspl-gen-declaration-struct.o: cspl-gen-declaration-struct.c \
-															 cspl-gen-declaration-struct.h \
+gen-declaration-struct.o: gen-declaration-struct.c \
+															 gen-declaration-struct.h \
                                config.h
 
-cspl-gen-makefile.h:
+gen-makefile.h:
 
-cspl-gen-makefile.o: cspl-gen-makefile.c cspl-gen-makefile.h
+gen-makefile.o: gen-makefile.c gen-makefile.h
 
-cspl-gen-vector.h:
+gen-vector.h:
 
-cspl-gen-vector.o: cspl-gen-vector.c cspl-gen-vector.h
+gen-vector.o: gen-vector.c gen-vector.h
 
-cspl-gen-list.h:
+gen-list.h:
 
-cspl-gen-list.o: cspl-gen-list.c cspl-gen-list.h
+gen-list.o: gen-list.c gen-list.h
 
-cspl-gen-avl.h:
+gen-avl.h:
 
-cspl-gen-avl.o: cspl-gen-avl.c cspl-gen-avl.h
+gen-avl.o: gen-avl.c gen-avl.h
 
-cspl-gen-dump.h:
+gen-dump.h:
 
-cspl-gen-dump.o: cspl-gen-dump.c cspl-gen-dump.h
+gen-dump.o: gen-dump.c gen-dump.h
 
-cspl-license.h:
+license.h:
 
-cspl-license.o: cspl-license.c cspl-license.h
+license.o: license.c license.h
 
-cspl-copyright.h:
+copyright.h:
 
-cspl-copyright.o: cspl-copyright.c cspl-copyright.h
+copyright.o: copyright.c copyright.h
 
-cspl-comment.h: cspl-annotation-type.h
+comment.h: annotation-type.h
 
-cspl-comment.o: cspl-comment.c cspl-comment.h cspl-strapp.h
+comment.o: comment.c comment.h strapp.h
 
-cspl-comment-suspense.h: cspl-comment.h
+comment-suspense.h: comment.h
 
-cspl-comment-suspense.o: cspl-comment-suspense.c cspl-comment-suspense.h
+comment-suspense.o: comment-suspense.c comment-suspense.h
 
-csplat.o: csplat.c cspl-parse.h cspl-dump.h
+csplat.o: csplat.c parse.h dump.h
 
 csplat: csplat.o $(LIB_MODULES)
 

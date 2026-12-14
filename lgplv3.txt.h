@@ -15,7 +15,8 @@
 
 /**
  *  @file lgplv3.txt.h
- *  @brief defines a string that contains the text of LGPLv3 as used in source code files
+ *  @brief defines a string that contains the text of LGPLv3 as used in source
+ *         code files
  */
 
 const char *_lgplv3 =   /**<  LGPLv3 text */

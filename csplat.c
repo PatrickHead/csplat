@@ -9,10 +9,10 @@
 #include <sys/stat.h>
 #include <getopt.h>
 
-#include "cspl-parse.h"
-#include "cspl-generate.h"
-#include "cspl-dump.h"
-#include "cspl-comment-suspense.h"
+#include "parse.h"
+#include "generate.h"
+#include "dump.h"
+#include "comment-suspense.h"
 
 static void usage(void);
 
