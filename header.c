@@ -1,6 +1,6 @@
 #include "header.h"
 
-void cspl_header_emit_guard_start(FILE *f, const char *guard_name)
+void csplat_header_emit_guard_start(FILE *f, const char *guard_name)
 {
   if (!f || !guard_name) goto exit;
 
@@ -12,7 +12,7 @@ exit:
   return;
 }
 
-void cspl_header_emit_guard_end(FILE *f, const char *guard_name)
+void csplat_header_emit_guard_end(FILE *f, const char *guard_name)
 {
   if (!f || !guard_name) goto exit;
 
@@ -22,16 +22,16 @@ exit:
   return;
 }
 
-void cspl_header_emit_cpp_compat_start(FILE *f, cspl_project *p)
+void csplat_header_emit_cpp_compat_start(FILE *f, csplat_project *p)
 {
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!f || !p) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
 
-  if (cspl_options_get_cpp_compatible(opts))
+  if (csplat_options_get_cpp_compatible(opts))
   {
     fprintf(f, "#ifdef __cplusplus\n");
     fprintf(f, "extern \"C\" {\n");
@@ -43,16 +43,16 @@ exit:
   return;
 }
 
-void cspl_header_emit_cpp_compat_end(FILE *f, cspl_project *p)
+void csplat_header_emit_cpp_compat_end(FILE *f, csplat_project *p)
 {
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!f || !p) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
 
-  if (cspl_options_get_cpp_compatible(opts))
+  if (csplat_options_get_cpp_compatible(opts))
   {
     fprintf(f, "#ifdef __cplusplus\n");
     fprintf(f, "}\n");

@@ -1,15 +1,15 @@
 #ifndef CSPL_ARRAY_H
 #define CSPL_ARRAY_H
 
-typedef struct cspl_array cspl_array;
+typedef struct csplat_array csplat_array;
 
-struct cspl_array
+struct csplat_array
 {
   unsigned int size;
 };
 
-cspl_array *cspl_array_new(void);
-cspl_array *cspl_array_dup(cspl_array *a);
-void cspl_array_free(cspl_array *a);
+csplat_array *csplat_array_new(void);
+csplat_array *csplat_array_dup(csplat_array *a);
+void csplat_array_free(csplat_array *a);
 
 #endif // CSPL_ARRAY_H

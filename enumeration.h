@@ -3,16 +3,16 @@
 
 #include "comment.h"
 
-typedef struct cspl_enumeration cspl_enumeration;
+typedef struct csplat_enumeration csplat_enumeration;
 
-struct cspl_enumeration
+struct csplat_enumeration
 {
   char *name;
   int value;
-  cspl_comment *comment;
+  csplat_comment *comment;
 };
 
-cspl_enumeration *cspl_enumeration_new(void);
-void cspl_enumeration_free(cspl_enumeration *e);
+csplat_enumeration *csplat_enumeration_new(void);
+void csplat_enumeration_free(csplat_enumeration *e);
 
 #endif // CSPL_ENUMERATION_H

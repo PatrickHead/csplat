@@ -1,16 +1,16 @@
 #ifndef CSPL_ANNOTATION_TYPE_H
 #define CSPL_ANNOTATION_TYPE_H
 
-typedef enum cspl_annotation_type cspl_annotation_type;
+typedef enum csplat_annotation_type csplat_annotation_type;
 
-enum cspl_annotation_type
+enum csplat_annotation_type
 {
-  cspl_annotation_type_none,
-  cspl_annotation_type_plain,
-  cspl_annotation_type_doxygen
+  csplat_annotation_type_none,
+  csplat_annotation_type_plain,
+  csplat_annotation_type_doxygen
 };
 
-const char *cspl_annotation_type_to_string(cspl_annotation_type type);
-cspl_annotation_type cspl_annotation_type_from_string(const char *s);
+const char *csplat_annotation_type_to_string(csplat_annotation_type type);
+csplat_annotation_type csplat_annotation_type_from_string(const char *s);
 
 #endif // CSPL_ANNOTATION_TYPE_H

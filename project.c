@@ -4,24 +4,24 @@
 
 #include "project.h"
 
-cspl_project *cspl_project_new(void)
+csplat_project *csplat_project_new(void)
 {
-  cspl_project *p = NULL;
+  csplat_project *p = NULL;
 
-  p = malloc(sizeof(cspl_project));
-  if (p) memset(p, 0, sizeof(cspl_project));
+  p = malloc(sizeof(csplat_project));
+  if (p) memset(p, 0, sizeof(csplat_project));
 
   return p;
 }
 
-void cspl_project_free(cspl_project *p)
+void csplat_project_free(csplat_project *p)
 {
   if (!p) goto exit;
 
-  if (p->options) cspl_options_free(p->options);
-  if (p->files) cspl_files_free(p->files);
-  if (p->includes) cspl_includes_free(p->includes);
-  if (p->declarations) cspl_declarations_free(p->declarations);
+  if (p->options) csplat_options_free(p->options);
+  if (p->files) csplat_files_free(p->files);
+  if (p->includes) csplat_includes_free(p->includes);
+  if (p->declarations) csplat_declarations_free(p->declarations);
   free(p);
 
 exit:

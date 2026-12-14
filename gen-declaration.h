@@ -3,6 +3,6 @@
 
 #include <stdbool.h>
 
-bool cspl_generate_declaration(cspl_project *proj, cspl_declaration *decl);
+bool csplat_generate_declaration(csplat_project *proj, csplat_declaration *decl);
 
 #endif // CSPL_GEN_DECLARATION_H

@@ -11,68 +11,68 @@
 #define N_SPACES 2
 
 static void indent(FILE *f, int n);
-static void tests(cspl_project *p, cspl_declaration *d);
-static char *make_file_name(cspl_project *p, cspl_declaration *d);;
-static void emit_annotation(FILE *f, cspl_project *p, cspl_declaration *d);
-static void emit_includes(FILE *f, cspl_project *p, cspl_declaration *d);
-static void emit_prototypes(FILE *f, cspl_project *p, cspl_declaration *d);
-static void emit_globals(FILE *f, cspl_project *p, cspl_declaration *d);
-static void emit_code(FILE *f, cspl_project *p, cspl_declaration *d);
-static void emit_ut_to_string(FILE *f, cspl_project *p, cspl_declaration *d);
-static void emit_ut_from_string(FILE *f, cspl_project *p, cspl_declaration *d);
-static void emit_ut_union_new(FILE *f, cspl_project *p, cspl_declaration *d);
-static void emit_ut_union_free(FILE *f, cspl_project *p, cspl_declaration *d);
+static void tests(csplat_project *p, csplat_declaration *d);
+static char *make_file_name(csplat_project *p, csplat_declaration *d);;
+static void emit_annotation(FILE *f, csplat_project *p, csplat_declaration *d);
+static void emit_includes(FILE *f, csplat_project *p, csplat_declaration *d);
+static void emit_prototypes(FILE *f, csplat_project *p, csplat_declaration *d);
+static void emit_globals(FILE *f, csplat_project *p, csplat_declaration *d);
+static void emit_code(FILE *f, csplat_project *p, csplat_declaration *d);
+static void emit_ut_to_string(FILE *f, csplat_project *p, csplat_declaration *d);
+static void emit_ut_from_string(FILE *f, csplat_project *p, csplat_declaration *d);
+static void emit_ut_union_new(FILE *f, csplat_project *p, csplat_declaration *d);
+static void emit_ut_union_free(FILE *f, csplat_project *p, csplat_declaration *d);
 static void emit_ut_union_getters_and_setters(FILE *f,
-                                              cspl_project *p,
-                                              cspl_declaration *d);
+                                              csplat_project *p,
+                                              csplat_declaration *d);
 static void emit_ut_union_getter(FILE *f,
-                                 cspl_project *p,
-                                 cspl_declaration *d,
-                                 cspl_member *m);
+                                 csplat_project *p,
+                                 csplat_declaration *d,
+                                 csplat_member *m);
 static void emit_ut_union_setter(FILE *f,
-                                 cspl_project *p,
-                                 cspl_declaration *d,
-                                 cspl_member *m);
-static void emit_ut_struct_new(FILE *f, cspl_project *p, cspl_declaration *d);
-static void emit_ut_struct_dup(FILE *f, cspl_project *p, cspl_declaration *d);
-static void emit_ut_struct_free(FILE *f, cspl_project *p, cspl_declaration *d);
+                                 csplat_project *p,
+                                 csplat_declaration *d,
+                                 csplat_member *m);
+static void emit_ut_struct_new(FILE *f, csplat_project *p, csplat_declaration *d);
+static void emit_ut_struct_dup(FILE *f, csplat_project *p, csplat_declaration *d);
+static void emit_ut_struct_free(FILE *f, csplat_project *p, csplat_declaration *d);
 static void emit_ut_struct_getters_and_setters(FILE *f,
-                                               cspl_project *p,
-                                               cspl_declaration *d);
+                                               csplat_project *p,
+                                               csplat_declaration *d);
 static void emit_ut_struct_getter(FILE *f,
-                                  cspl_project *p,
-                                  cspl_declaration *d,
-                                  cspl_member *m);
+                                  csplat_project *p,
+                                  csplat_declaration *d,
+                                  csplat_member *m);
 static void emit_ut_struct_setter(FILE *f,
-                                  cspl_project *p,
-                                  cspl_declaration *d,
-                                  cspl_member *m);
+                                  csplat_project *p,
+                                  csplat_declaration *d,
+                                  csplat_member *m);
 static void emit_ut_struct_callbacks(FILE *f,
-                                     cspl_project *p,
-                                     cspl_declaration *d);
+                                     csplat_project *p,
+                                     csplat_declaration *d);
 static void emit_ut_struct_callback_new(FILE *f,
-                                        cspl_project *p,
-                                        cspl_declaration *d);
+                                        csplat_project *p,
+                                        csplat_declaration *d);
 static void emit_ut_struct_callback_dup(FILE *f,
-                                        cspl_project *p,
-                                        cspl_declaration *d);
+                                        csplat_project *p,
+                                        csplat_declaration *d);
 static void emit_ut_struct_callback_free(FILE *f,
-                                         cspl_project *p,
-                                         cspl_declaration *d);
+                                         csplat_project *p,
+                                         csplat_declaration *d);
 static void emit_ut_struct_callback_set_members(FILE *f,
-                                         cspl_project *p,
-                                         cspl_declaration *d);
+                                         csplat_project *p,
+                                         csplat_declaration *d);
 static void emit_ut_struct_callback_set_member(FILE *f,
-                                               cspl_project *p,
-                                               cspl_declaration *d,
-                                               cspl_member *m);
+                                               csplat_project *p,
+                                               csplat_declaration *d,
+                                               csplat_member *m);
 
-bool cspl_generate_tests(cspl_project *proj)
+bool csplat_generate_tests(csplat_project *proj)
 {
   bool errors = true;
   int i;
-  cspl_declarations *ds;
-  cspl_declaration *d;
+  csplat_declarations *ds;
+  csplat_declaration *d;
 
   ds = proj->declarations;
   if (!ds) goto exit;
@@ -99,11 +99,11 @@ static void indent(FILE *f, int n)
   for (i = 0; i < n * N_SPACES; i++) fputc(' ', f);
 }
 
-static void tests(cspl_project *p, cspl_declaration *d)
+static void tests(csplat_project *p, csplat_declaration *d)
 {
   char *out_name = NULL;
   char *tmp;
-  cspl_options *opts;
+  csplat_options *opts;
   FILE *outf = NULL;
 
   if (!p || !d) goto exit;
@@ -114,16 +114,16 @@ static void tests(cspl_project *p, cspl_declaration *d)
   tmp = make_file_name(p, d);
   if (!tmp) goto exit;
 
-  out_name = cspl_strapp(out_name, cspl_options_get_output_dir(opts));
-  out_name = cspl_strapp(out_name, "/");
-  out_name = cspl_strapp(out_name, tmp);
+  out_name = csplat_strapp(out_name, csplat_options_get_output_dir(opts));
+  out_name = csplat_strapp(out_name, "/");
+  out_name = csplat_strapp(out_name, tmp);
   free(tmp);
 
   outf = fopen(out_name, "wb");
   if (!outf) goto exit;
 
-  cspl_copyright_emit(outf, cspl_options_get_copyright(opts));
-  cspl_license_emit(outf, cspl_options_get_license_type(opts));
+  csplat_copyright_emit(outf, csplat_options_get_copyright(opts));
+  csplat_license_emit(outf, csplat_options_get_license_type(opts));
   emit_annotation(outf, p, d);
   emit_includes(outf, p, d);
   emit_prototypes(outf, p, d);
@@ -137,30 +137,30 @@ exit:
   return;
 }
 
-static char *make_file_name(cspl_project *p, cspl_declaration *d)
+static char *make_file_name(csplat_project *p, csplat_declaration *d)
 {
   char *file_name = NULL;
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!p || !d) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
 
-  file_name = cspl_strapp(file_name, "ut-");
-  file_name = cspl_strapp(file_name, cspl_options_get_proj_name(opts));
-  file_name = cspl_strapp(file_name, "-");
-  file_name = cspl_strapp(file_name, cspl_declaration_get_name(d));
-  file_name = cspl_strapp(file_name, ".c");
+  file_name = csplat_strapp(file_name, "ut-");
+  file_name = csplat_strapp(file_name, csplat_options_get_proj_name(opts));
+  file_name = csplat_strapp(file_name, "-");
+  file_name = csplat_strapp(file_name, csplat_declaration_get_name(d));
+  file_name = csplat_strapp(file_name, ".c");
 
 exit:
   return file_name;
 }
 
-static void emit_annotation(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_annotation(FILE *f, csplat_project *p, csplat_declaration *d)
 {
   char *fn = NULL;
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!f || !p || !d) goto exit;
 
@@ -175,9 +175,9 @@ static void emit_annotation(FILE *f, cspl_project *p, cspl_declaration *d)
   fputs("   *\n", f);
   fprintf(f,
           "   *  unit test for %s_%s %s\n",
-          cspl_options_get_proj_name(opts),
-          cspl_declaration_get_name(d),
-          cspl_declaration_type_to_string(d->type));
+          csplat_options_get_proj_name(opts),
+          csplat_declaration_get_name(d),
+          csplat_declaration_type_to_string(d->type));
   fputs("   *\n", f);
   fputs("   */\n", f);
   fputc('\n', f);
@@ -188,9 +188,9 @@ exit:
   return;
 }
 
-static void emit_includes(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_includes(FILE *f, csplat_project *p, csplat_declaration *d)
 {
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!f || !p || !d) goto exit;
 
@@ -215,19 +215,19 @@ static void emit_includes(FILE *f, cspl_project *p, cspl_declaration *d)
 
   fprintf(f,
           "#include \"%s-%s.h\"\n",
-          cspl_options_get_proj_name(opts),
-          cspl_declaration_get_name(d));
+          csplat_options_get_proj_name(opts),
+          csplat_declaration_get_name(d));
   fputc('\n', f);
 
 exit:
   return;
 }
 
-static void emit_prototypes(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_prototypes(FILE *f, csplat_project *p, csplat_declaration *d)
 {
-  cspl_options *opts;
-  cspl_members *ms;
-  cspl_member *m;
+  csplat_options *opts;
+  csplat_members *ms;
+  csplat_member *m;
   int i;
 
   if (!f || !p || !d) goto exit;
@@ -237,12 +237,12 @@ static void emit_prototypes(FILE *f, cspl_project *p, cspl_declaration *d)
 
   switch (d->type)
   {
-    case cspl_declaration_type_enum:
+    case csplat_declaration_type_enum:
       fputs("bool ut_to_string(void);\n", f);
       fputs("bool ut_from_string(void);\n", f);
       break;
 
-    case cspl_declaration_type_union:
+    case csplat_declaration_type_union:
       fputs("bool ut_new(void);\n", f);
       fputs("bool ut_free(void);\n", f);
       fputs("bool ut_getters_and_setters(void);\n", f);
@@ -257,7 +257,7 @@ static void emit_prototypes(FILE *f, cspl_project *p, cspl_declaration *d)
       }
       break;
 
-    case cspl_declaration_type_struct:
+    case csplat_declaration_type_struct:
       fputs("bool ut_new(void);\n", f);
       fputs("bool ut_dup(void);\n", f);
       fputs("bool ut_free(void);\n", f);
@@ -290,7 +290,7 @@ exit:
   return;
 }
 
-static void emit_globals(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_globals(FILE *f, csplat_project *p, csplat_declaration *d)
 {
   if (!f || !p || !d) goto exit;
 
@@ -301,9 +301,9 @@ exit:
   return;
 }
 
-static void emit_code(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_code(FILE *f, csplat_project *p, csplat_declaration *d)
 {
-  cspl_options *opts = NULL;
+  csplat_options *opts = NULL;
   char *aggregate_type = "[UNKNOWN]";
   char *name = NULL;
 
@@ -314,17 +314,17 @@ static void emit_code(FILE *f, cspl_project *p, cspl_declaration *d)
 
   switch (d->type)
   {
-    case cspl_declaration_type_enum:
+    case csplat_declaration_type_enum:
       name = d->en->name;
       aggregate_type = "enum";
       break;
 
-    case cspl_declaration_type_union:
+    case csplat_declaration_type_union:
       name = d->un->name;
       aggregate_type = "union";
       break;
 
-    case cspl_declaration_type_struct:
+    case csplat_declaration_type_struct:
       name = d->st->name;
       aggregate_type = "struct";
       break;
@@ -352,25 +352,25 @@ static void emit_code(FILE *f, cspl_project *p, cspl_declaration *d)
   fprintf(f,
           "  printf(\"unit test for %s %s_%s ...\");\n",
           aggregate_type,
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           name);
   fprintf(f, "  if (verbose) fputs(\"\\n\\n\", stdout);\n");
   fputc('\n', f);
           
   switch (d->type)
   {
-    case cspl_declaration_type_enum:
+    case csplat_declaration_type_enum:
       fputs("  err = ut_to_string();\n", f);
       fputs("  err |= ut_from_string();\n", f);
       break;
 
-    case cspl_declaration_type_union:
+    case csplat_declaration_type_union:
       fputs("  err = ut_new();\n", f);
       fputs("  err |= ut_free();\n", f);
       fputs("  err |= ut_getters_and_setters();\n", f);
       break;
 
-    case cspl_declaration_type_struct:
+    case csplat_declaration_type_struct:
       fputs("  err = ut_new();\n", f);
       fputs("  err |= ut_dup();\n", f);
       fputs("  err |= ut_free();\n", f);
@@ -383,7 +383,7 @@ static void emit_code(FILE *f, cspl_project *p, cspl_declaration *d)
 
   fprintf(f,
           "  if (verbose) printf(\"\\n%s_%s\");\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           name);
   fprintf(f, "  printf(\" %%s\\n\", err ? \"FAILED\" : \"PASSED\");\n");
   fputc('\n', f);
@@ -395,18 +395,18 @@ static void emit_code(FILE *f, cspl_project *p, cspl_declaration *d)
 
   switch (d->type)
   {
-    case cspl_declaration_type_enum:
+    case csplat_declaration_type_enum:
       emit_ut_to_string(f, p, d);
       emit_ut_from_string(f, p, d);
       break;
 
-    case cspl_declaration_type_union:
+    case csplat_declaration_type_union:
       emit_ut_union_new(f, p, d);
       emit_ut_union_free(f, p, d);
       emit_ut_union_getters_and_setters(f, p, d);
       break;
 
-    case cspl_declaration_type_struct:
+    case csplat_declaration_type_struct:
       emit_ut_struct_new(f, p, d);
       emit_ut_struct_dup(f, p, d);
       emit_ut_struct_free(f, p, d);
@@ -419,17 +419,17 @@ exit:
   return;
 }
 
-static void emit_ut_to_string(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_ut_to_string(FILE *f, csplat_project *p, csplat_declaration *d)
 {
-  cspl_options *opts = NULL;
-  cspl_enum *en = NULL;
-  cspl_enumerations *es = NULL;
-  cspl_enumeration *e = NULL;
+  csplat_options *opts = NULL;
+  csplat_enum *en = NULL;
+  csplat_enumerations *es = NULL;
+  csplat_enumeration *e = NULL;
   int i;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_enum) goto exit;
+  if (d->type != csplat_declaration_type_enum) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
@@ -454,17 +454,17 @@ static void emit_ut_to_string(FILE *f, cspl_project *p, cspl_declaration *d)
     fprintf(f,
             "  if (verbose) printf("
             "\"testing %s_%s_type_to_string(%s_%s_type_%s) ... \");\n",
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             en->name,
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             en->name,
             e->name);
 
     fprintf(f,
             "  value = %s_%s_type_to_string(%s_%s_type_%s);\n",
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             en->name,
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             en->name,
             e->name);
 
@@ -488,17 +488,17 @@ exit:
   return;
 }
 
-static void emit_ut_from_string(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_ut_from_string(FILE *f, csplat_project *p, csplat_declaration *d)
 {
-  cspl_options *opts = NULL;
-  cspl_enum *en = NULL;
-  cspl_enumerations *es = NULL;
-  cspl_enumeration *e = NULL;
+  csplat_options *opts = NULL;
+  csplat_enum *en = NULL;
+  csplat_enumerations *es = NULL;
+  csplat_enumeration *e = NULL;
   int i;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_enum) goto exit;
+  if (d->type != csplat_declaration_type_enum) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
@@ -514,7 +514,7 @@ static void emit_ut_from_string(FILE *f, cspl_project *p, cspl_declaration *d)
   fprintf(f, "  bool err = false;\n");
   fprintf(f,
           "  %s_%s_type value;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           en->name);
   fputc('\n', f);
 
@@ -526,19 +526,19 @@ static void emit_ut_from_string(FILE *f, cspl_project *p, cspl_declaration *d)
     fprintf(f,
             "  if (verbose) printf("
             "\"testing %s_%s_type_from_string(\\\"%s\\\") ... \");\n",
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             en->name,
             e->name);
 
     fprintf(f,
             "  value = %s_%s_type_from_string(\"%s\");\n",
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             en->name,
             e->name);
 
     fprintf(f,
             "  err |= value != %s_%s_type_%s ? true : false;\n",
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             en->name,
             e->name);
 
@@ -546,7 +546,7 @@ static void emit_ut_from_string(FILE *f, cspl_project *p, cspl_declaration *d)
             "  if (verbose) printf(\"%%s\\n\", "
             "value == %s_%s_type_%s ? "
             "\"PASSED\" : \"FAILED\");\n",
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             en->name,
             e->name);
 
@@ -561,15 +561,15 @@ exit:
   return;
 }
 
-static void emit_ut_union_new(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_ut_union_new(FILE *f, csplat_project *p, csplat_declaration *d)
 {
-  cspl_options *opts = NULL;
-  cspl_union *un = NULL;
-  cspl_members *ms = NULL;
+  csplat_options *opts = NULL;
+  csplat_union *un = NULL;
+  csplat_members *ms = NULL;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_union) goto exit;
+  if (d->type != csplat_declaration_type_union) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
@@ -585,19 +585,19 @@ static void emit_ut_union_new(FILE *f, cspl_project *p, cspl_declaration *d)
   fprintf(f, "  bool err = false;\n");
   fprintf(f,
           "  %s_%s *un;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           un->name);
   fputc('\n', f);
 
   fprintf(f,
           "  if (verbose) printf("
           "\"testing %s_%s_new() ... \");\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           un->name);
 
   fprintf(f,
           "  un = %s_%s_new();\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           un->name);
 
   fprintf(f, "  if (!un) err = true;\n");
@@ -607,7 +607,7 @@ static void emit_ut_union_new(FILE *f, cspl_project *p, cspl_declaration *d)
 
   fprintf(f,
           "  if (un) %s_%s_free(un);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           un->name);
 
   fputc('\n', f);
@@ -619,15 +619,15 @@ exit:
   return;
 }
 
-static void emit_ut_union_free(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_ut_union_free(FILE *f, csplat_project *p, csplat_declaration *d)
 {
-  cspl_options *opts = NULL;
-  cspl_union *un = NULL;
-  cspl_members *ms = NULL;
+  csplat_options *opts = NULL;
+  csplat_union *un = NULL;
+  csplat_members *ms = NULL;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_union) goto exit;
+  if (d->type != csplat_declaration_type_union) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
@@ -643,26 +643,26 @@ static void emit_ut_union_free(FILE *f, cspl_project *p, cspl_declaration *d)
   fprintf(f, "  bool err = false;\n");
   fprintf(f,
           "  %s_%s *un;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           un->name);
   fputc('\n', f);
 
   fprintf(f,
           "  if (verbose) printf("
           "\"testing %s_%s_free() ... \");\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           un->name);
 
   fprintf(f,
           "  un = %s_%s_new();\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           un->name);
 
   fprintf(f, "  if (!un) err = true;\n");
 
   fprintf(f,
           "  if (un) %s_%s_free(un);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           un->name);
 
   fprintf(f, "  if (verbose) printf(\"PASSED\\n\");\n");
@@ -677,15 +677,15 @@ exit:
 }
 
 static void emit_ut_union_getters_and_setters(FILE *f,
-                                              cspl_project *p,
-                                              cspl_declaration *d)
+                                              csplat_project *p,
+                                              csplat_declaration *d)
 {
-  cspl_members *ms = NULL;
-  cspl_member *m = NULL;
+  csplat_members *ms = NULL;
+  csplat_member *m = NULL;
   int i;
 
   if (!f || !p || !d) goto exit;
-  if (d->type != cspl_declaration_type_union) goto exit;
+  if (d->type != csplat_declaration_type_union) goto exit;
 
   ms = d->un->members;
   if (!ms) goto exit;
@@ -721,11 +721,11 @@ exit:
 }
 
 static void emit_ut_union_getter(FILE *f,
-                                 cspl_project *p,
-                                 cspl_declaration *d,
-                                 cspl_member *m)
+                                 csplat_project *p,
+                                 csplat_declaration *d,
+                                 csplat_member *m)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *proj_name;
   char *ptr_str = NULL;
   char *arr_str = NULL;
@@ -737,12 +737,12 @@ static void emit_ut_union_getter(FILE *f,
   int i;
 
   if (!f || !p || !d || !m) goto exit;
-  if (d->type != cspl_declaration_type_union) goto exit;
+  if (d->type != csplat_declaration_type_union) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
 
-  proj_name = cspl_options_get_proj_name(opts);
+  proj_name = csplat_options_get_proj_name(opts);
   if (!proj_name) goto exit;
 
   memset(num_str, 0, 25);
@@ -753,14 +753,14 @@ static void emit_ut_union_getter(FILE *f,
   fprintf(f, "  %s_%s un;\n", proj_name, d->un->name);
   if (m->n_pointers == 1)
   {
-    if (m->source == cspl_source_type_primitive)
+    if (m->source == csplat_source_type_primitive)
     {
       if (!strcmp(m->type_name, "char"))
         fprintf(f, "  char *t_str = NULL;\n");
       else
         fprintf(f, "  %s *val = NULL;\n", m->type_name);
     }
-    else if (m->source == cspl_source_type_project)
+    else if (m->source == csplat_source_type_project)
     {
       fprintf(f, "  %s_%s test_item;\n", proj_name, m->type_name);
       fprintf(f, "  %s_%s *thing = NULL;\n", proj_name, m->type_name);
@@ -768,35 +768,35 @@ static void emit_ut_union_getter(FILE *f,
   }
   else if (!m->n_pointers &&
            !m->arrays &&
-           (m->source == cspl_source_type_primitive))
+           (m->source == csplat_source_type_primitive))
     fprintf(f, "  %s val = (%s)0;\n", m->type_name, m->type_name);
   else if (!m->n_pointers &&
            !m->arrays &&
-           (m->source == cspl_source_type_project))
+           (m->source == csplat_source_type_project))
   {
     fprintf(f, "  %s_%s test;\n", proj_name, m->type_name);
     fprintf(f, "  %s_%s thing;\n", proj_name, m->type_name);
   }
   else if (m->n_pointers)
   {
-    for (i = 0; i < m->n_pointers; i++) ptr_str = cspl_strapp(ptr_str, "*");
+    for (i = 0; i < m->n_pointers; i++) ptr_str = csplat_strapp(ptr_str, "*");
 
     if (m->arrays && m->arrays->n)
     {
       for (i = 0; i < m->arrays->n; i++)
       {
-        arr_str = cspl_strapp(arr_str, "[");
+        arr_str = csplat_strapp(arr_str, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str = cspl_strapp(arr_str, num_str);
-        arr_str = cspl_strapp(arr_str, "]");
+        arr_str = csplat_strapp(arr_str, num_str);
+        arr_str = csplat_strapp(arr_str, "]");
         if (i)  /* subscripts for array pointer declarations */
         {
-          arr_str2 = cspl_strapp(arr_str2, "[");
+          arr_str2 = csplat_strapp(arr_str2, "[");
           sprintf(num_str, "%d", m->arrays->array[i]->size);
-          arr_str2 = cspl_strapp(arr_str2, num_str);
-          arr_str2 = cspl_strapp(arr_str2, "]");
+          arr_str2 = csplat_strapp(arr_str2, num_str);
+          arr_str2 = csplat_strapp(arr_str2, "]");
         }
-        //arr_ptr_str = cspl_strapp(arr_ptr_str, "*");
+        //arr_ptr_str = csplat_strapp(arr_ptr_str, "*");
       }
     }
 
@@ -820,11 +820,11 @@ static void emit_ut_union_getter(FILE *f,
     }
     else
     {
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  %s_%s %sval = NULL;\n",
-                cspl_options_get_proj_name(opts),
+                csplat_options_get_proj_name(opts),
                 m->type_name,
                 ptr_str ? ptr_str : "");
       }
@@ -841,18 +841,18 @@ static void emit_ut_union_getter(FILE *f,
   {
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[");
+      arr_str = csplat_strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
       if (i)  /* subscripts for array pointer declarations */
       {
-        arr_str2 = cspl_strapp(arr_str2, "[");
+        arr_str2 = csplat_strapp(arr_str2, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str2 = cspl_strapp(arr_str2, num_str);
-        arr_str2 = cspl_strapp(arr_str2, "]");
+        arr_str2 = csplat_strapp(arr_str2, num_str);
+        arr_str2 = csplat_strapp(arr_str2, "]");
       }
-      //arr_ptr_str = cspl_strapp(arr_ptr_str, "*");
+      //arr_ptr_str = csplat_strapp(arr_ptr_str, "*");
     }
 
     fprintf(f, "  %s val%s;\n", m->type_name, arr_str ? arr_str : "");
@@ -866,10 +866,10 @@ static void emit_ut_union_getter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      if (i) idx_var_str = cspl_strapp(idx_var_str, ", ");
-      idx_var_str = cspl_strapp(idx_var_str, "i");
+      if (i) idx_var_str = csplat_strapp(idx_var_str, ", ");
+      idx_var_str = csplat_strapp(idx_var_str, "i");
       sprintf(num_str, "%d", i + 1);
-      idx_var_str = cspl_strapp(idx_var_str, num_str);
+      idx_var_str = csplat_strapp(idx_var_str, num_str);
     }
     fprintf(f, "  uint8_t %s;\n", idx_var_str);
   }
@@ -896,7 +896,7 @@ static void emit_ut_union_getter(FILE *f,
   {
     if (m->n_pointers == 1)  /* single level pointer, do something useful */
     {
-      if (m->source == cspl_source_type_primitive)
+      if (m->source == csplat_source_type_primitive)
       {
         if (!strcmp(m->type_name, "char"))
         {
@@ -922,7 +922,7 @@ static void emit_ut_union_getter(FILE *f,
           fprintf(f, "  if (val == (%s *)1) err = false;\n", m->type_name);
         }
       }
-      else if (m->source == cspl_source_type_project)
+      else if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  un.%s = %s_%s_new();\n",
@@ -968,12 +968,12 @@ static void emit_ut_union_getter(FILE *f,
     }
     else /* multi-level pointer */
     {
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  un.%s = (%s_%s%s%s%s)1;\n",
                 m->name,
-                cspl_options_get_proj_name(opts),
+                csplat_options_get_proj_name(opts),
                 m->type_name,
                 ptr_str || arr_str ? " " : "",
                 ptr_str ? ptr_str : "",
@@ -994,11 +994,11 @@ static void emit_ut_union_getter(FILE *f,
               proj_name,
               d->un->name,
               m->name);
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  if (val == (%s_%s%s%s%s)1) err = false;\n",
-                cspl_options_get_proj_name(opts),
+                csplat_options_get_proj_name(opts),
                 m->type_name,
                 ptr_str || arr_str ? " " : "",
                 ptr_str ? ptr_str : "",
@@ -1044,16 +1044,16 @@ static void emit_ut_union_getter(FILE *f,
     arr_str2 = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[i");
+      arr_str = csplat_strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
       if (i)
       {
-        arr_str2 = cspl_strapp(arr_str2, "[i");
+        arr_str2 = csplat_strapp(arr_str2, "[i");
         sprintf(num_str, "%d", i + 1);
-        arr_str2 = cspl_strapp(arr_str2, num_str);
-        arr_str2 = cspl_strapp(arr_str2, "]");
+        arr_str2 = csplat_strapp(arr_str2, num_str);
+        arr_str2 = csplat_strapp(arr_str2, "]");
       }
     }
 
@@ -1117,7 +1117,7 @@ static void emit_ut_union_getter(FILE *f,
   {
     switch (m->source)
     {
-      case cspl_source_type_primitive:
+      case csplat_source_type_primitive:
         fprintf(f,
                 "  un.%s = (%s)1;\n",
                 m->name,
@@ -1130,7 +1130,7 @@ static void emit_ut_union_getter(FILE *f,
         fprintf(f, "  if (val == (%s)1) err = false;\n", m->type_name);
         break;
 
-      case cspl_source_type_project:
+      case csplat_source_type_project:
         fprintf(f,
                 "  memset(&test, 1, sizeof(%s_%s));\n",
                 proj_name,
@@ -1152,7 +1152,7 @@ static void emit_ut_union_getter(FILE *f,
         fprintf(f, " err = false;\n");
         break;
 
-      case cspl_source_type_external:
+      case csplat_source_type_external:
         fprintf(f, "if (verbose)\n");
         fprintf(f,
                 "    fprintf(stderr, \"%s_%s.%s is external type that "
@@ -1191,11 +1191,11 @@ exit:
 }
 
 static void emit_ut_union_setter(FILE *f,
-                                 cspl_project *p,
-                                 cspl_declaration *d,
-                                 cspl_member *m)
+                                 csplat_project *p,
+                                 csplat_declaration *d,
+                                 csplat_member *m)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *proj_name;
   char *ptr_str = NULL;
   char *arr_str = NULL;
@@ -1206,12 +1206,12 @@ static void emit_ut_union_setter(FILE *f,
   int i;
 
   if (!f || !p || !d || !m) goto exit;
-  if (d->type != cspl_declaration_type_union) goto exit;
+  if (d->type != csplat_declaration_type_union) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
 
-  proj_name = cspl_options_get_proj_name(opts);
+  proj_name = csplat_options_get_proj_name(opts);
   if (!proj_name) goto exit;
 
   memset(num_str, 0, 25);
@@ -1223,7 +1223,7 @@ static void emit_ut_union_setter(FILE *f,
 
   if (m->n_pointers == 1)
   {
-    if (m->source == cspl_source_type_primitive)
+    if (m->source == csplat_source_type_primitive)
     {
       if (strcmp(m->type_name, "char"))
         fprintf(f, "  %s *val = NULL;\n", m->type_name);
@@ -1231,28 +1231,28 @@ static void emit_ut_union_setter(FILE *f,
   }
   else if (!m->n_pointers &&
            !m->arrays &&
-           (m->source == cspl_source_type_project))
+           (m->source == csplat_source_type_project))
   {
     fprintf(f, "  %s_%s test;\n", proj_name, m->type_name);
   }
   else if (m->n_pointers)
   {
-    for (i = 0; i < m->n_pointers; i++) ptr_str = cspl_strapp(ptr_str, "*");
+    for (i = 0; i < m->n_pointers; i++) ptr_str = csplat_strapp(ptr_str, "*");
 
     if (m->arrays && m->arrays->n)
     {
       for (i = 0; i < m->arrays->n; i++)
       {
-        arr_str = cspl_strapp(arr_str, "[");
+        arr_str = csplat_strapp(arr_str, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str = cspl_strapp(arr_str, num_str);
-        arr_str = cspl_strapp(arr_str, "]");
+        arr_str = csplat_strapp(arr_str, num_str);
+        arr_str = csplat_strapp(arr_str, "]");
         if (i)
         {
-          arr_str2 = cspl_strapp(arr_str2, "[");
+          arr_str2 = csplat_strapp(arr_str2, "[");
           sprintf(num_str, "%d", m->arrays->array[i]->size);
-          arr_str2 = cspl_strapp(arr_str2, num_str);
-          arr_str2 = cspl_strapp(arr_str2, "]");
+          arr_str2 = csplat_strapp(arr_str2, num_str);
+          arr_str2 = csplat_strapp(arr_str2, "]");
         }
       }
     }
@@ -1267,11 +1267,11 @@ static void emit_ut_union_setter(FILE *f,
     }
     else
     {
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  %s_%s %sval = NULL;\n",
-                cspl_options_get_proj_name(opts),
+                csplat_options_get_proj_name(opts),
                 m->type_name,
                 ptr_str ? ptr_str : "");
       }
@@ -1288,16 +1288,16 @@ static void emit_ut_union_setter(FILE *f,
   {
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[");
+      arr_str = csplat_strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
       if (i)
       {
-        arr_str2 = cspl_strapp(arr_str2, "[");
+        arr_str2 = csplat_strapp(arr_str2, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str2 = cspl_strapp(arr_str2, num_str);
-        arr_str2 = cspl_strapp(arr_str2, "]");
+        arr_str2 = csplat_strapp(arr_str2, num_str);
+        arr_str2 = csplat_strapp(arr_str2, "]");
       }
     }
 
@@ -1312,10 +1312,10 @@ static void emit_ut_union_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      if (i) idx_var_str = cspl_strapp(idx_var_str, ", ");
-      idx_var_str = cspl_strapp(idx_var_str, "i");
+      if (i) idx_var_str = csplat_strapp(idx_var_str, ", ");
+      idx_var_str = csplat_strapp(idx_var_str, "i");
       sprintf(num_str, "%d", i + 1);
-      idx_var_str = cspl_strapp(idx_var_str, num_str);
+      idx_var_str = csplat_strapp(idx_var_str, num_str);
     }
     fprintf(f, "  uint8_t %s;\n", idx_var_str);
   }
@@ -1337,7 +1337,7 @@ static void emit_ut_union_setter(FILE *f,
   {
     if (m->n_pointers == 1)  /* single level pointer, do something useful */
     {
-      if (m->source == cspl_source_type_primitive)
+      if (m->source == csplat_source_type_primitive)
       {
         if (!strcmp(m->type_name, "char"))
         {
@@ -1363,7 +1363,7 @@ static void emit_ut_union_setter(FILE *f,
                   m->type_name);
         }
       }
-      else if (m->source == cspl_source_type_project)
+      else if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  %s_%s_set_%s(&un, (%s_%s *)1);\n",
@@ -1395,7 +1395,7 @@ static void emit_ut_union_setter(FILE *f,
     }
     else /* multi-level pointer */
     {
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  %s_%s_set_%s(&un, (%s_%s%s%s%s)1);\n",
@@ -1467,10 +1467,10 @@ static void emit_ut_union_setter(FILE *f,
     arr_str = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[i");
+      arr_str = csplat_strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
     }
 
     indent(f, ndnt);
@@ -1518,10 +1518,10 @@ static void emit_ut_union_setter(FILE *f,
     arr_str = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[i");
+      arr_str = csplat_strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
     }
 
     indent(f, ndnt);
@@ -1570,7 +1570,7 @@ static void emit_ut_union_setter(FILE *f,
   {
     switch (m->source)
     {
-      case cspl_source_type_primitive:
+      case csplat_source_type_primitive:
         fprintf(f,
                 "  %s_%s_set_%s(&un, (%s)1);\n",
                 proj_name,
@@ -1583,7 +1583,7 @@ static void emit_ut_union_setter(FILE *f,
                 m->type_name);
         break;
 
-      case cspl_source_type_project:
+      case csplat_source_type_project:
         fprintf(f,
                 "  memset(&test, 1, sizeof(%s_%s));\n",
                 proj_name,
@@ -1601,7 +1601,7 @@ static void emit_ut_union_setter(FILE *f,
         fprintf(f, " err = false;\n");
         break;
 
-      case cspl_source_type_external:
+      case csplat_source_type_external:
         fprintf(f, "if (verbose)\n");
         fprintf(f,
                 "    fprintf(stderr, \"%s_%s.%s is external type that "
@@ -1637,15 +1637,15 @@ exit:
   return;
 }
 
-static void emit_ut_struct_new(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_ut_struct_new(FILE *f, csplat_project *p, csplat_declaration *d)
 {
-  cspl_options *opts = NULL;
-  cspl_struct *st = NULL;
-  cspl_members *ms = NULL;
+  csplat_options *opts = NULL;
+  csplat_struct *st = NULL;
+  csplat_members *ms = NULL;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
@@ -1661,19 +1661,19 @@ static void emit_ut_struct_new(FILE *f, cspl_project *p, cspl_declaration *d)
   fprintf(f, "  bool err = false;\n");
   fprintf(f,
           "  %s_%s *st;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
   fputc('\n', f);
 
   fprintf(f,
           "  if (verbose) printf("
           "\"testing %s_%s_new() ... \");\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  st = %s_%s_new();\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f, "  if (!st) err = true;\n");
@@ -1683,7 +1683,7 @@ static void emit_ut_struct_new(FILE *f, cspl_project *p, cspl_declaration *d)
 
   fprintf(f,
           "  if (st) %s_%s_free(st);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fputc('\n', f);
@@ -1695,15 +1695,15 @@ exit:
   return;
 }
 
-static void emit_ut_struct_dup(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_ut_struct_dup(FILE *f, csplat_project *p, csplat_declaration *d)
 {
-  cspl_options *opts = NULL;
-  cspl_struct *st = NULL;
-  cspl_members *ms = NULL;
+  csplat_options *opts = NULL;
+  csplat_struct *st = NULL;
+  csplat_members *ms = NULL;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
@@ -1719,35 +1719,35 @@ static void emit_ut_struct_dup(FILE *f, cspl_project *p, cspl_declaration *d)
   fprintf(f, "  bool err = false;\n");
   fprintf(f,
           "  %s_%s ost;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
   fprintf(f,
           "  %s_%s *dst;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
   fputc('\n', f);
 
   fprintf(f,
           "  if (verbose) printf("
           "\"testing %s_%s_dup() ... \");\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  memset(&ost, 0, sizeof(%s_%s));\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  dst = %s_%s_dup(&ost);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f, "  if (!dst) err = true;\n");
 
   fprintf(f,
           "  else if (memcmp(dst, &ost, sizeof(%s_%s))) err = true;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
@@ -1755,7 +1755,7 @@ static void emit_ut_struct_dup(FILE *f, cspl_project *p, cspl_declaration *d)
 
   fprintf(f,
           "  if (dst) %s_%s_free(dst);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fputc('\n', f);
@@ -1767,15 +1767,15 @@ exit:
   return;
 }
 
-static void emit_ut_struct_free(FILE *f, cspl_project *p, cspl_declaration *d)
+static void emit_ut_struct_free(FILE *f, csplat_project *p, csplat_declaration *d)
 {
-  cspl_options *opts = NULL;
-  cspl_struct *st = NULL;
-  cspl_members *ms = NULL;
+  csplat_options *opts = NULL;
+  csplat_struct *st = NULL;
+  csplat_members *ms = NULL;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
@@ -1791,25 +1791,25 @@ static void emit_ut_struct_free(FILE *f, cspl_project *p, cspl_declaration *d)
   fprintf(f, "  bool err = false;\n");
   fprintf(f,
           "  %s_%s *st;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
   fputc('\n', f);
 
   fprintf(f,
           "  if (verbose) printf(\"testing %s_%s_free() ... \");\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  st = %s_%s_new();\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f, "  if (!st) err = true;\n");
 
   fprintf(f,
           "  if (st) %s_%s_free(st);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f, "  if (verbose) printf(\"PASSED\\n\");\n");
@@ -1824,15 +1824,15 @@ exit:
 }
 
 static void emit_ut_struct_getters_and_setters(FILE *f,
-                                               cspl_project *p,
-                                               cspl_declaration *d)
+                                               csplat_project *p,
+                                               csplat_declaration *d)
 {
-  cspl_members *ms = NULL;
-  cspl_member *m = NULL;
+  csplat_members *ms = NULL;
+  csplat_member *m = NULL;
   int i;
 
   if (!f || !p || !d) goto exit;
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
 
   ms = d->un->members;
   if (!ms) goto exit;
@@ -1868,11 +1868,11 @@ exit:
 }
 
 static void emit_ut_struct_getter(FILE *f,
-                                  cspl_project *p,
-                                  cspl_declaration *d,
-                                  cspl_member *m)
+                                  csplat_project *p,
+                                  csplat_declaration *d,
+                                  csplat_member *m)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *proj_name;
   char *ptr_str = NULL;
   char *arr_str = NULL;
@@ -1884,12 +1884,12 @@ static void emit_ut_struct_getter(FILE *f,
   int i;
 
   if (!f || !p || !d || !m) goto exit;
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
 
-  proj_name = cspl_options_get_proj_name(opts);
+  proj_name = csplat_options_get_proj_name(opts);
   if (!proj_name) goto exit;
 
   memset(num_str, 0, 25);
@@ -1900,14 +1900,14 @@ static void emit_ut_struct_getter(FILE *f,
   fprintf(f, "  %s_%s st;\n", proj_name, d->st->name);
   if (m->n_pointers == 1)
   {
-    if (m->source == cspl_source_type_primitive)
+    if (m->source == csplat_source_type_primitive)
     {
       if (!strcmp(m->type_name, "char"))
         fprintf(f, "  char *t_str = NULL;\n");
       else
         fprintf(f, "  %s *val = NULL;\n", m->type_name);
     }
-    else if (m->source == cspl_source_type_project)
+    else if (m->source == csplat_source_type_project)
     {
       fprintf(f, "  %s_%s test_item;\n", proj_name, m->type_name);
       fprintf(f, "  %s_%s *thing = NULL;\n", proj_name, m->type_name);
@@ -1915,33 +1915,33 @@ static void emit_ut_struct_getter(FILE *f,
   }
   else if (!m->n_pointers &&
            !m->arrays &&
-           (m->source == cspl_source_type_primitive))
+           (m->source == csplat_source_type_primitive))
     fprintf(f, "  %s val = (%s)0;\n", m->type_name, m->type_name);
   else if (!m->n_pointers &&
            !m->arrays &&
-           (m->source == cspl_source_type_project))
+           (m->source == csplat_source_type_project))
   {
     fprintf(f, "  %s_%s test;\n", proj_name, m->type_name);
     fprintf(f, "  %s_%s thing;\n", proj_name, m->type_name);
   }
   else if (m->n_pointers)
   {
-    for (i = 0; i < m->n_pointers; i++) ptr_str = cspl_strapp(ptr_str, "*");
+    for (i = 0; i < m->n_pointers; i++) ptr_str = csplat_strapp(ptr_str, "*");
 
     if (m->arrays && m->arrays->n)
     {
       for (i = 0; i < m->arrays->n; i++)
       {
-        arr_str = cspl_strapp(arr_str, "[");
+        arr_str = csplat_strapp(arr_str, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str = cspl_strapp(arr_str, num_str);
-        arr_str = cspl_strapp(arr_str, "]");
+        arr_str = csplat_strapp(arr_str, num_str);
+        arr_str = csplat_strapp(arr_str, "]");
         if (i)  /* subscripts for array pointer declarations */
         {
-          arr_str2 = cspl_strapp(arr_str2, "[");
+          arr_str2 = csplat_strapp(arr_str2, "[");
           sprintf(num_str, "%d", m->arrays->array[i]->size);
-          arr_str2 = cspl_strapp(arr_str2, num_str);
-          arr_str2 = cspl_strapp(arr_str2, "]");
+          arr_str2 = csplat_strapp(arr_str2, num_str);
+          arr_str2 = csplat_strapp(arr_str2, "]");
         }
       }
     }
@@ -1966,11 +1966,11 @@ static void emit_ut_struct_getter(FILE *f,
     }
     else
     {
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  %s_%s %sval = NULL;\n",
-                cspl_options_get_proj_name(opts),
+                csplat_options_get_proj_name(opts),
                 m->type_name,
                 ptr_str ? ptr_str : "");
       }
@@ -1987,18 +1987,18 @@ static void emit_ut_struct_getter(FILE *f,
   {
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[");
+      arr_str = csplat_strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
       if (i)  /* subscripts for array pointer declarations */
       {
-        arr_str2 = cspl_strapp(arr_str2, "[");
+        arr_str2 = csplat_strapp(arr_str2, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str2 = cspl_strapp(arr_str2, num_str);
-        arr_str2 = cspl_strapp(arr_str2, "]");
+        arr_str2 = csplat_strapp(arr_str2, num_str);
+        arr_str2 = csplat_strapp(arr_str2, "]");
       }
-      //arr_ptr_str = cspl_strapp(arr_ptr_str, "*");
+      //arr_ptr_str = csplat_strapp(arr_ptr_str, "*");
     }
 
     fprintf(f, "  %s val%s;\n", m->type_name, arr_str ? arr_str : "");
@@ -2012,10 +2012,10 @@ static void emit_ut_struct_getter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      if (i) idx_var_str = cspl_strapp(idx_var_str, ", ");
-      idx_var_str = cspl_strapp(idx_var_str, "i");
+      if (i) idx_var_str = csplat_strapp(idx_var_str, ", ");
+      idx_var_str = csplat_strapp(idx_var_str, "i");
       sprintf(num_str, "%d", i + 1);
-      idx_var_str = cspl_strapp(idx_var_str, num_str);
+      idx_var_str = csplat_strapp(idx_var_str, num_str);
     }
     fprintf(f, "  uint8_t %s;\n", idx_var_str);
   }
@@ -2042,7 +2042,7 @@ static void emit_ut_struct_getter(FILE *f,
   {
     if (m->n_pointers == 1)  /* single level pointer, do something useful */
     {
-      if (m->source == cspl_source_type_primitive)
+      if (m->source == csplat_source_type_primitive)
       {
         if (!strcmp(m->type_name, "char"))
         {
@@ -2068,7 +2068,7 @@ static void emit_ut_struct_getter(FILE *f,
           fprintf(f, "  if (val == (%s *)1) err = false;\n", m->type_name);
         }
       }
-      else if (m->source == cspl_source_type_project)
+      else if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  st.%s = %s_%s_new();\n",
@@ -2114,12 +2114,12 @@ static void emit_ut_struct_getter(FILE *f,
     }
     else /* multi-level pointer */
     {
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  st.%s = (%s_%s%s%s%s)1;\n",
                 m->name,
-                cspl_options_get_proj_name(opts),
+                csplat_options_get_proj_name(opts),
                 m->type_name,
                 ptr_str || arr_str ? " " : "",
                 ptr_str ? ptr_str : "",
@@ -2140,11 +2140,11 @@ static void emit_ut_struct_getter(FILE *f,
               proj_name,
               d->st->name,
               m->name);
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  if (val == (%s_%s%s%s%s)1) err = false;\n",
-                cspl_options_get_proj_name(opts),
+                csplat_options_get_proj_name(opts),
                 m->type_name,
                 ptr_str || arr_str ? " " : "",
                 ptr_str ? ptr_str : "",
@@ -2190,16 +2190,16 @@ static void emit_ut_struct_getter(FILE *f,
     arr_str2 = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[i");
+      arr_str = csplat_strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
       if (i)
       {
-        arr_str2 = cspl_strapp(arr_str2, "[i");
+        arr_str2 = csplat_strapp(arr_str2, "[i");
         sprintf(num_str, "%d", i + 1);
-        arr_str2 = cspl_strapp(arr_str2, num_str);
-        arr_str2 = cspl_strapp(arr_str2, "]");
+        arr_str2 = csplat_strapp(arr_str2, num_str);
+        arr_str2 = csplat_strapp(arr_str2, "]");
       }
     }
 
@@ -2263,7 +2263,7 @@ static void emit_ut_struct_getter(FILE *f,
   {
     switch (m->source)
     {
-      case cspl_source_type_primitive:
+      case csplat_source_type_primitive:
         fprintf(f,
                 "  st.%s = (%s)1;\n",
                 m->name,
@@ -2276,7 +2276,7 @@ static void emit_ut_struct_getter(FILE *f,
         fprintf(f, "  if (val == (%s)1) err = false;\n", m->type_name);
         break;
 
-      case cspl_source_type_project:
+      case csplat_source_type_project:
         fprintf(f,
                 "  memset(&test, 1, sizeof(%s_%s));\n",
                 proj_name,
@@ -2298,7 +2298,7 @@ static void emit_ut_struct_getter(FILE *f,
         fprintf(f, " err = false;\n");
         break;
 
-      case cspl_source_type_external:
+      case csplat_source_type_external:
         fprintf(f, "if (verbose)\n");
         fprintf(f,
                 "    fprintf(stderr, \"%s_%s.%s is external type that "
@@ -2337,11 +2337,11 @@ exit:
 }
 
 static void emit_ut_struct_setter(FILE *f,
-                                  cspl_project *p,
-                                  cspl_declaration *d,
-                                  cspl_member *m)
+                                  csplat_project *p,
+                                  csplat_declaration *d,
+                                  csplat_member *m)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *proj_name;
   char *ptr_str = NULL;
   char *arr_str = NULL;
@@ -2352,12 +2352,12 @@ static void emit_ut_struct_setter(FILE *f,
   int i;
 
   if (!f || !p || !d || !m) goto exit;
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
 
-  proj_name = cspl_options_get_proj_name(opts);
+  proj_name = csplat_options_get_proj_name(opts);
   if (!proj_name) goto exit;
 
   memset(num_str, 0, 25);
@@ -2369,7 +2369,7 @@ static void emit_ut_struct_setter(FILE *f,
 
   if (m->n_pointers == 1)
   {
-    if (m->source == cspl_source_type_primitive)
+    if (m->source == csplat_source_type_primitive)
     {
       if (strcmp(m->type_name, "char"))
         fprintf(f, "  %s *val = NULL;\n", m->type_name);
@@ -2377,28 +2377,28 @@ static void emit_ut_struct_setter(FILE *f,
   }
   else if (!m->n_pointers &&
            !m->arrays &&
-           (m->source == cspl_source_type_project))
+           (m->source == csplat_source_type_project))
   {
     fprintf(f, "  %s_%s test;\n", proj_name, m->type_name);
   }
   else if (m->n_pointers)
   {
-    for (i = 0; i < m->n_pointers; i++) ptr_str = cspl_strapp(ptr_str, "*");
+    for (i = 0; i < m->n_pointers; i++) ptr_str = csplat_strapp(ptr_str, "*");
 
     if (m->arrays && m->arrays->n)
     {
       for (i = 0; i < m->arrays->n; i++)
       {
-        arr_str = cspl_strapp(arr_str, "[");
+        arr_str = csplat_strapp(arr_str, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str = cspl_strapp(arr_str, num_str);
-        arr_str = cspl_strapp(arr_str, "]");
+        arr_str = csplat_strapp(arr_str, num_str);
+        arr_str = csplat_strapp(arr_str, "]");
         if (i)
         {
-          arr_str2 = cspl_strapp(arr_str2, "[");
+          arr_str2 = csplat_strapp(arr_str2, "[");
           sprintf(num_str, "%d", m->arrays->array[i]->size);
-          arr_str2 = cspl_strapp(arr_str2, num_str);
-          arr_str2 = cspl_strapp(arr_str2, "]");
+          arr_str2 = csplat_strapp(arr_str2, num_str);
+          arr_str2 = csplat_strapp(arr_str2, "]");
         }
       }
     }
@@ -2413,11 +2413,11 @@ static void emit_ut_struct_setter(FILE *f,
     }
     else
     {
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  %s_%s %sval = NULL;\n",
-                cspl_options_get_proj_name(opts),
+                csplat_options_get_proj_name(opts),
                 m->type_name,
                 ptr_str ? ptr_str : "");
       }
@@ -2434,16 +2434,16 @@ static void emit_ut_struct_setter(FILE *f,
   {
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[");
+      arr_str = csplat_strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
       if (i)
       {
-        arr_str2 = cspl_strapp(arr_str2, "[");
+        arr_str2 = csplat_strapp(arr_str2, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str2 = cspl_strapp(arr_str2, num_str);
-        arr_str2 = cspl_strapp(arr_str2, "]");
+        arr_str2 = csplat_strapp(arr_str2, num_str);
+        arr_str2 = csplat_strapp(arr_str2, "]");
       }
     }
 
@@ -2458,10 +2458,10 @@ static void emit_ut_struct_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      if (i) idx_var_str = cspl_strapp(idx_var_str, ", ");
-      idx_var_str = cspl_strapp(idx_var_str, "i");
+      if (i) idx_var_str = csplat_strapp(idx_var_str, ", ");
+      idx_var_str = csplat_strapp(idx_var_str, "i");
       sprintf(num_str, "%d", i + 1);
-      idx_var_str = cspl_strapp(idx_var_str, num_str);
+      idx_var_str = csplat_strapp(idx_var_str, num_str);
     }
     fprintf(f, "  uint8_t %s;\n", idx_var_str);
   }
@@ -2483,7 +2483,7 @@ static void emit_ut_struct_setter(FILE *f,
   {
     if (m->n_pointers == 1)  /* single level pointer, do something useful */
     {
-      if (m->source == cspl_source_type_primitive)
+      if (m->source == csplat_source_type_primitive)
       {
         if (!strcmp(m->type_name, "char"))
         {
@@ -2509,7 +2509,7 @@ static void emit_ut_struct_setter(FILE *f,
                   m->type_name);
         }
       }
-      else if (m->source == cspl_source_type_project)
+      else if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  %s_%s_set_%s(&st, (%s_%s *)0);\n",
@@ -2541,7 +2541,7 @@ static void emit_ut_struct_setter(FILE *f,
     }
     else /* multi-level pointer */
     {
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "  %s_%s_set_%s(&st, (%s_%s%s%s%s)1);\n",
@@ -2613,10 +2613,10 @@ static void emit_ut_struct_setter(FILE *f,
     arr_str = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[i");
+      arr_str = csplat_strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
     }
 
     indent(f, ndnt);
@@ -2664,10 +2664,10 @@ static void emit_ut_struct_setter(FILE *f,
     arr_str = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[i");
+      arr_str = csplat_strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
     }
 
     indent(f, ndnt);
@@ -2716,7 +2716,7 @@ static void emit_ut_struct_setter(FILE *f,
   {
     switch (m->source)
     {
-      case cspl_source_type_primitive:
+      case csplat_source_type_primitive:
         fprintf(f,
                 "  %s_%s_set_%s(&st, (%s)1);\n",
                 proj_name,
@@ -2729,7 +2729,7 @@ static void emit_ut_struct_setter(FILE *f,
                 m->type_name);
         break;
 
-      case cspl_source_type_project:
+      case csplat_source_type_project:
         fprintf(f,
                 "  memset(&test, 1, sizeof(%s_%s));\n",
                 proj_name,
@@ -2747,7 +2747,7 @@ static void emit_ut_struct_setter(FILE *f,
         fprintf(f, " err = false;\n");
         break;
 
-      case cspl_source_type_external:
+      case csplat_source_type_external:
         fprintf(f, "if (verbose)\n");
         fprintf(f,
                 "    fprintf(stderr, \"%s_%s.%s is external type that "
@@ -2784,16 +2784,16 @@ exit:
 }
 
 static void emit_ut_struct_callbacks(FILE *f,
-                                     cspl_project *p,
-                                     cspl_declaration *d)
+                                     csplat_project *p,
+                                     csplat_declaration *d)
 {
-  cspl_members *ms;
-  cspl_member *m;
+  csplat_members *ms;
+  csplat_member *m;
   int i;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
   if (!d->st) goto exit;
 
   ms = d->st->members;
@@ -2840,15 +2840,15 @@ exit:
 }
 
 static void emit_ut_struct_callback_new(FILE *f,
-                                        cspl_project *p,
-                                        cspl_declaration *d)
+                                        csplat_project *p,
+                                        csplat_declaration *d)
 {
-  cspl_options *opts;
-  cspl_struct *st;
+  csplat_options *opts;
+  csplat_struct *st;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
 
   st = d->st;
   if (!st) goto exit;
@@ -2869,7 +2869,7 @@ static void emit_ut_struct_callback_new(FILE *f,
 
   fprintf(f,
           "void new_callback_func(%s_%s *st)\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
   fputs("{\n", f);
   fprintf(f, "  new_callback_called = true;\n");
@@ -2885,24 +2885,24 @@ static void emit_ut_struct_callback_new(FILE *f,
   fprintf(f, "  bool err = true;\n");
   fprintf(f,
           "  %s_%s *st;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
   fputc('\n', f);
 
   fprintf(f,
           "  if (verbose) printf("
           "\"testing %s_%s_new_cb() ... \");\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  %s_%s_register_new_callback(new_callback_func);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  st = %s_%s_new();\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f, "  if (new_callback_called) err = false;\n");
@@ -2913,7 +2913,7 @@ static void emit_ut_struct_callback_new(FILE *f,
 
   fprintf(f,
           "  if (st) %s_%s_free(st);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fputc('\n', f);
@@ -2927,15 +2927,15 @@ exit:
 }
 
 static void emit_ut_struct_callback_dup(FILE *f,
-                                        cspl_project *p,
-                                        cspl_declaration *d)
+                                        csplat_project *p,
+                                        csplat_declaration *d)
 {
-  cspl_options *opts;
-  cspl_struct *st;
+  csplat_options *opts;
+  csplat_struct *st;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
 
   st = d->st;
   if (!st) goto exit;
@@ -2956,7 +2956,7 @@ static void emit_ut_struct_callback_dup(FILE *f,
 
   fprintf(f,
           "void dup_callback_func(%s_%s *st)\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
   fputs("{\n", f);
   fprintf(f, "  dup_callback_called = true;\n");
@@ -2972,33 +2972,33 @@ static void emit_ut_struct_callback_dup(FILE *f,
   fprintf(f, "  bool err = true;\n");
   fprintf(f,
           "  %s_%s st;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
   fprintf(f,
           "  %s_%s *nst;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
   fputc('\n', f);
 
   fprintf(f,
           "  if (verbose) printf("
           "\"testing %s_%s_dup_cb() ... \");\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  %s_%s_register_new_callback(dup_callback_func);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  memset(&st, 0, sizeof(%s_%s));\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  nst = %s_%s_dup(&st);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f, "  if (dup_callback_called) err = false;\n");
@@ -3009,7 +3009,7 @@ static void emit_ut_struct_callback_dup(FILE *f,
 
   fprintf(f,
           "  if (nst) %s_%s_free(nst);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fputc('\n', f);
@@ -3023,15 +3023,15 @@ exit:
 }
 
 static void emit_ut_struct_callback_free(FILE *f,
-                                         cspl_project *p,
-                                         cspl_declaration *d)
+                                         csplat_project *p,
+                                         csplat_declaration *d)
 {
-  cspl_options *opts;
-  cspl_struct *st;
+  csplat_options *opts;
+  csplat_struct *st;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
 
   st = d->st;
   if (!st) goto exit;
@@ -3052,7 +3052,7 @@ static void emit_ut_struct_callback_free(FILE *f,
 
   fprintf(f,
           "void free_callback_func(%s_%s *st)\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
   fputs("{\n", f);
   fprintf(f, "  free_callback_called = true;\n");
@@ -3068,29 +3068,29 @@ static void emit_ut_struct_callback_free(FILE *f,
   fprintf(f, "  bool err = true;\n");
   fprintf(f,
           "  %s_%s *st;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
   fputc('\n', f);
 
   fprintf(f,
           "  if (verbose) printf("
           "\"testing %s_%s_free_cb() ... \");\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  %s_%s_register_free_callback(free_callback_func);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  st = %s_%s_new();\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f,
           "  if (st) %s_%s_free(st);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f, "  if (free_callback_called) err = false;\n");
@@ -3110,17 +3110,17 @@ exit:
 }
 
 static void emit_ut_struct_callback_set_members(FILE *f,
-                                                cspl_project *p,
-                                                cspl_declaration *d)
+                                                csplat_project *p,
+                                                csplat_declaration *d)
 {
   int i;
-  cspl_members *ms;
-  cspl_member *m;
-  cspl_struct *st;
+  csplat_members *ms;
+  csplat_member *m;
+  csplat_struct *st;
 
   if (!f || !p || !d) goto exit;
 
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
 
   st = d->st;
   if (!st) goto exit;
@@ -3140,17 +3140,17 @@ exit:
 }
 
 static void emit_ut_struct_callback_set_member(FILE *f,
-                                               cspl_project *p,
-                                               cspl_declaration *d,
-                                               cspl_member *m)
+                                               csplat_project *p,
+                                               csplat_declaration *d,
+                                               csplat_member *m)
 {
   char *decl;
-  cspl_options *opts;
-  cspl_struct *st;
+  csplat_options *opts;
+  csplat_struct *st;
 
   if (!f || !p || !d || !m) goto exit;
 
-  if (d->type != cspl_declaration_type_struct) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
 
   st = d->st;
   if (!st) goto exit;
@@ -3169,17 +3169,17 @@ static void emit_ut_struct_callback_set_member(FILE *f,
      *  emit callback function
      */
 
-  decl = cspl_member_parameter_decl(m);
+  decl = csplat_member_parameter_decl(m);
 
   fprintf(f,
           "void set_%s_callback_func(%s_%s *st, %s%s%s %s)\n",
           m->name,
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name,
-          m->source == cspl_source_type_project ?
-                         cspl_options_get_proj_name(opts) :
+          m->source == csplat_source_type_project ?
+                         csplat_options_get_proj_name(opts) :
                          "",
-          m->source == cspl_source_type_project ? "_" : "",
+          m->source == csplat_source_type_project ? "_" : "",
           m->type_name,
           decl);
   fputs("{\n", f);
@@ -3198,16 +3198,16 @@ static void emit_ut_struct_callback_set_member(FILE *f,
   fprintf(f, "  bool err = true;\n");
   fprintf(f,
           "  %s_%s *st;\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
-  decl = cspl_member_variable_decl(m);
+  decl = csplat_member_variable_decl(m);
   fprintf(f,
           "  %s%s%s %s;\n",
-          m->source == cspl_source_type_project ? 
-            cspl_options_get_proj_name(opts) :
+          m->source == csplat_source_type_project ? 
+            csplat_options_get_proj_name(opts) :
             "",
-          m->source == cspl_source_type_project ? "_" : "",
+          m->source == csplat_source_type_project ? "_" : "",
           m->type_name,
           decl);
   free(decl);
@@ -3216,31 +3216,31 @@ static void emit_ut_struct_callback_set_member(FILE *f,
   fprintf(f,
           "  if (verbose) printf("
           "\"testing %s_%s_set_%s_cb() ... \");\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name,
           m->name);
 
   fprintf(f,
           "  st = %s_%s_new();\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fprintf(f, "  if (!st) goto exit;\n");
 
-  decl = cspl_member_anonymous_parameter_decl(m);
+  decl = csplat_member_anonymous_parameter_decl(m);
 
   fprintf(f,
           "  %s_%s_register_set_%s_callback((void (*)(%s_%s *, %s%s%s %s))"
           "set_%s_callback_func);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name,
           m->name,
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name,
-          m->source == cspl_source_type_project ?
-                         cspl_options_get_proj_name(opts) :
+          m->source == csplat_source_type_project ?
+                         csplat_options_get_proj_name(opts) :
                          "",
-          m->source == cspl_source_type_project ? "_" : "",
+          m->source == csplat_source_type_project ? "_" : "",
           m->type_name,
           decl,
           m->name);
@@ -3249,7 +3249,7 @@ static void emit_ut_struct_callback_set_member(FILE *f,
 
   fprintf(f,
           "  %s_%s_set_%s(st, %s);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name,
           m->name,
           m->name);
@@ -3262,7 +3262,7 @@ static void emit_ut_struct_callback_set_member(FILE *f,
 
   fprintf(f,
           "  if (st) %s_%s_free(st);\n",
-          cspl_options_get_proj_name(opts),
+          csplat_options_get_proj_name(opts),
           st->name);
 
   fputc('\n', f);

@@ -28,86 +28,104 @@ typedef enum
 
 static void indent(FILE *f, int n);
 
-static char *header_name(cspl_project *p, cspl_struct *st);
-static char *type_name(cspl_project *p, cspl_struct *st);
-static char *member_type_name(cspl_project *p, cspl_member *m);
+static char *header_name(csplat_project *p, csplat_struct *st);
+static char *type_name(csplat_project *p, csplat_struct *st);
+static char *member_type_name(csplat_project *p, csplat_member *m);
 
-static void emit_header(cspl_project *p, cspl_struct *st);
-static void emit_source(cspl_project *p, cspl_struct *st);
+static void emit_header(csplat_project *p, csplat_struct *st);
+static void emit_source(csplat_project *p, csplat_struct *st);
 
-static void emit_header_annotation(FILE *f, cspl_project *p, cspl_struct *st);
-static void emit_header_includes(FILE *f, cspl_project *p, cspl_struct *st);
-static void emit_header_typedef(FILE *f, cspl_project *p, cspl_struct *st);
-static void emit_header_struct(FILE *f, cspl_project *p, cspl_struct *st);
-static void emit_header_members(FILE *f, cspl_project *p, cspl_struct *st);
+static void emit_header_annotation(FILE *f,
+                                   csplat_project *p,
+                                   csplat_struct *st);
+static void emit_header_includes(FILE *f, csplat_project *p, csplat_struct *st);
+static void emit_header_typedef(FILE *f, csplat_project *p, csplat_struct *st);
+static void emit_header_struct(FILE *f, csplat_project *p, csplat_struct *st);
+static void emit_header_members(FILE *f, csplat_project *p, csplat_struct *st);
 static void emit_header_member(FILE *f,
-                               cspl_project *p,
-                               cspl_struct *st,
-                               cspl_member *m);
-static void emit_header_prototypes(FILE *f, cspl_project *p, cspl_struct *st);
-static void emit_header_new_prototype(FILE *f, cspl_project *p, cspl_struct *st);
-static void emit_header_dup_prototype(FILE *f, cspl_project *p, cspl_struct *st);
+                               csplat_project *p,
+                               csplat_struct *st,
+                               csplat_member *m);
+static void emit_header_prototypes(FILE *f,
+                                   csplat_project *p,
+                                   csplat_struct *st);
+static void emit_header_new_prototype(FILE *f,
+                                      csplat_project *p,
+                                      csplat_struct *st);
+static void emit_header_dup_prototype(FILE *f,
+                                      csplat_project *p,
+                                      csplat_struct *st);
 static void emit_header_free_prototype(FILE *f,
-                                       cspl_project *p,
-                                       cspl_struct *st);
+                                       csplat_project *p,
+                                       csplat_struct *st);
 static void emit_header_getter_and_setter_prototypes(FILE *f,
-                                                     cspl_project *p,
-                                                     cspl_struct *st);
+                                                     csplat_project *p,
+                                                     csplat_struct *st);
 static void emit_header_getter_prototype(FILE *f,
-                                         cspl_project *p,
-                                         cspl_struct *st,
-                                         cspl_member *m);
+                                         csplat_project *p,
+                                         csplat_struct *st,
+                                         csplat_member *m);
 static void emit_header_setter_prototype(FILE *f,
-                                         cspl_project *p,
-                                         cspl_struct *st,
-                                         cspl_member *m);
+                                         csplat_project *p,
+                                         csplat_struct *st,
+                                         csplat_member *m);
 static void emit_header_register_prototypes(FILE *f,
-                                            cspl_project *p,
-                                            cspl_struct *st);
+                                            csplat_project *p,
+                                            csplat_struct *st);
 
-static void emit_source_annotation(FILE *f, cspl_project *p, cspl_struct *st);
-static void emit_source_includes(FILE *f, cspl_project *p, cspl_struct *st);
-static void emit_source_globals(FILE *f, cspl_project *p, cspl_struct *st);
-static void emit_source_functions(FILE *f, cspl_project *p, cspl_struct *st);
+static void emit_source_annotation(FILE *f,
+                                   csplat_project *p,
+                                   csplat_struct *st);
+static void emit_source_includes(FILE *f, csplat_project *p, csplat_struct *st);
+static void emit_source_globals(FILE *f, csplat_project *p, csplat_struct *st);
+static void emit_source_functions(FILE *f,
+                                  csplat_project *p,
+                                  csplat_struct *st);
 static void emit_source_basic_functions(FILE *f,
-                                        cspl_project *p,
-                                        cspl_struct *st);
-static void emit_source_new_function(FILE *f, cspl_project *p, cspl_struct *st);
-static void emit_source_dup_function(FILE *f, cspl_project *p, cspl_struct *st);
-static void emit_source_free_function(FILE *f, cspl_project *p, cspl_struct *st);
+                                        csplat_project *p,
+                                        csplat_struct *st);
+static void emit_source_new_function(FILE *f,
+                                     csplat_project *p,
+                                     csplat_struct *st);
+static void emit_source_dup_function(FILE *f,
+                                     csplat_project *p,
+                                     csplat_struct *st);
+static void emit_source_free_function(FILE *f,
+                                      csplat_project *p,
+                                      csplat_struct *st);
 static void emit_source_getters_and_setters(FILE *f,
-                                            cspl_project *p,
-                                            cspl_struct *st);
+                                            csplat_project *p,
+                                            csplat_struct *st);
 static void emit_source_getter_function(FILE *f,
-                                        cspl_project *p,
-                                        cspl_struct *st,
-                                        cspl_member *m);
+                                        csplat_project *p,
+                                        csplat_struct *st,
+                                        csplat_member *m);
 static void emit_source_setter_function(FILE *f,
-                                        cspl_project *p,
-                                        cspl_struct *st,
-                                        cspl_member *m);
+                                        csplat_project *p,
+                                        csplat_struct *st,
+                                        csplat_member *m);
 static void emit_source_register_functions(FILE *f,
-                                           cspl_project *p,
-                                           cspl_struct *st);
+                                           csplat_project *p,
+                                           csplat_struct *st);
 static void emit_source_register_new_function(FILE *f,
-                                              cspl_project *p,
-                                              cspl_struct *st);
+                                              csplat_project *p,
+                                              csplat_struct *st);
 static void emit_source_register_dup_function(FILE *f,
-                                              cspl_project *p,
-                                              cspl_struct *st);
+                                              csplat_project *p,
+                                              csplat_struct *st);
 static void emit_source_register_free_function(FILE *f,
-                                               cspl_project *p,
-                                               cspl_struct *st);
+                                               csplat_project *p,
+                                               csplat_struct *st);
 static void emit_source_register_member_set_function(FILE *f,
-                                                     cspl_project *p,
-                                                     cspl_struct *st,
-                                                     cspl_member *m);
+                                                     csplat_project *p,
+                                                     csplat_struct *st,
+                                                     csplat_member *m);
 
-static char *make_file_name(cspl_project *p, cspl_struct *st, file_type ft);
-static bool has_stdbool(cspl_struct *st);
-static bool has_stdint(cspl_struct *st);
+static char *make_file_name(csplat_project *p, csplat_struct *st, file_type ft);
+static bool has_stdbool(csplat_struct *st);
+static bool has_stdint(csplat_struct *st);
 
-bool cspl_generate_declaration_struct(cspl_project *proj, cspl_struct *st)
+bool csplat_generate_declaration_struct(csplat_project *proj, csplat_struct *st)
 {
   bool errors =  false;
 
@@ -129,10 +147,10 @@ static void indent(FILE *f, int n)
   for (i = 0; i < n * N_SPACES; i++) fputc(' ', f);
 }
 
-static char *header_name(cspl_project *p, cspl_struct *st)
+static char *header_name(csplat_project *p, csplat_struct *st)
 {
   char *hn = NULL;
-  cspl_options *opts;
+  csplat_options *opts;
   char *s;
 
   if (!p || !st) goto exit;
@@ -140,10 +158,10 @@ static char *header_name(cspl_project *p, cspl_struct *st)
   opts = p->options;
   if (!opts) goto exit;
 
-  hn = cspl_strapp(hn, cspl_options_get_proj_name(opts));
-  hn = cspl_strapp(hn, "_");
-  hn = cspl_strapp(hn, st->name);
-  hn = cspl_strapp(hn, "_h");
+  hn = csplat_strapp(hn, csplat_options_get_proj_name(opts));
+  hn = csplat_strapp(hn, "_");
+  hn = csplat_strapp(hn, st->name);
+  hn = csplat_strapp(hn, "_h");
 
   s = hn;
   while (*s)
@@ -156,9 +174,9 @@ exit:
   return hn;
 }
 
-static char *type_name(cspl_project *p, cspl_struct *st)
+static char *type_name(csplat_project *p, csplat_struct *st)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *tn = NULL;
 
   if (!p || !st) goto exit;
@@ -166,17 +184,17 @@ static char *type_name(cspl_project *p, cspl_struct *st)
   opts = p->options;
   if (!opts) goto exit;
 
-  tn = cspl_strapp(tn, cspl_options_get_proj_name(opts));
-  tn = cspl_strapp(tn, "_");
-  tn = cspl_strapp(tn, st->name);
+  tn = csplat_strapp(tn, csplat_options_get_proj_name(opts));
+  tn = csplat_strapp(tn, "_");
+  tn = csplat_strapp(tn, st->name);
 
 exit:
   return tn;
 }
 
-static char *member_type_name(cspl_project *p, cspl_member *m)
+static char *member_type_name(csplat_project *p, csplat_member *m)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *tn = NULL;
 
   if (!p || !m) goto exit;
@@ -184,19 +202,19 @@ static char *member_type_name(cspl_project *p, cspl_member *m)
   opts = p->options;
   if (!opts) goto exit;
 
-  tn = cspl_strapp(tn, cspl_options_get_proj_name(opts));
-  tn = cspl_strapp(tn, "_");
-  tn = cspl_strapp(tn, m->type_name);
+  tn = csplat_strapp(tn, csplat_options_get_proj_name(opts));
+  tn = csplat_strapp(tn, "_");
+  tn = csplat_strapp(tn, m->type_name);
 
 exit:
   return tn;
 }
 
-static void emit_header(cspl_project *p, cspl_struct *st)
+static void emit_header(csplat_project *p, csplat_struct *st)
 {
   char *out_name = NULL;
   char *tmp;
-  cspl_options *opts;
+  csplat_options *opts;
   FILE *outf = NULL;
   char *hn = NULL;
 
@@ -208,9 +226,9 @@ static void emit_header(cspl_project *p, cspl_struct *st)
   tmp = make_file_name(p, st, file_type_header);
   if (!tmp) goto exit;
 
-  out_name = cspl_strapp(out_name, cspl_options_get_output_dir(opts));
-  out_name = cspl_strapp(out_name, "/");
-  out_name = cspl_strapp(out_name, tmp);
+  out_name = csplat_strapp(out_name, csplat_options_get_output_dir(opts));
+  out_name = csplat_strapp(out_name, "/");
+  out_name = csplat_strapp(out_name, tmp);
   free(tmp);
 
   outf = fopen(out_name, "wb");
@@ -218,17 +236,17 @@ static void emit_header(cspl_project *p, cspl_struct *st)
 
   hn = header_name(p, st);
 
-  cspl_copyright_emit(outf, cspl_options_get_copyright(opts));
+  csplat_copyright_emit(outf, csplat_options_get_copyright(opts));
 
-  cspl_license_emit(outf, cspl_options_get_license_type(opts));
+  csplat_license_emit(outf, csplat_options_get_license_type(opts));
 
   emit_header_annotation(outf, p, st);
 
-  cspl_header_emit_guard_start(outf, hn);
+  csplat_header_emit_guard_start(outf, hn);
 
   emit_header_includes(outf, p, st);
 
-  cspl_header_emit_cpp_compat_start(outf, p);
+  csplat_header_emit_cpp_compat_start(outf, p);
 
   emit_header_typedef(outf, p, st);
 
@@ -236,9 +254,9 @@ static void emit_header(cspl_project *p, cspl_struct *st)
 
   emit_header_prototypes(outf, p, st);
 
-  cspl_header_emit_cpp_compat_end(outf, p);
+  csplat_header_emit_cpp_compat_end(outf, p);
 
-  cspl_header_emit_guard_end(outf, hn);
+  csplat_header_emit_guard_end(outf, hn);
 
 exit:
   if (out_name) free(out_name);
@@ -248,11 +266,11 @@ exit:
   return;
 }
 
-static void emit_source(cspl_project *p, cspl_struct *st)
+static void emit_source(csplat_project *p, csplat_struct *st)
 {
   char *out_name = NULL;
   char *tmp;
-  cspl_options *opts;
+  csplat_options *opts;
   FILE *outf = NULL;
   char *hn = NULL;
 
@@ -264,17 +282,17 @@ static void emit_source(cspl_project *p, cspl_struct *st)
   tmp = make_file_name(p, st, file_type_source);
   if (!tmp) goto exit;
 
-  out_name = cspl_strapp(out_name, cspl_options_get_output_dir(opts));
-  out_name = cspl_strapp(out_name, "/");
-  out_name = cspl_strapp(out_name, tmp);
+  out_name = csplat_strapp(out_name, csplat_options_get_output_dir(opts));
+  out_name = csplat_strapp(out_name, "/");
+  out_name = csplat_strapp(out_name, tmp);
   free(tmp);
 
   outf = fopen(out_name, "wb");
   if (!outf) goto exit;
 
-  cspl_copyright_emit(outf, cspl_options_get_copyright(opts));
+  csplat_copyright_emit(outf, csplat_options_get_copyright(opts));
 
-  cspl_license_emit(outf, cspl_options_get_license_type(opts));
+  csplat_license_emit(outf, csplat_options_get_license_type(opts));
 
   emit_source_annotation(outf, p, st);
 
@@ -292,9 +310,9 @@ exit:
   return;
 }
 
-static void emit_header_annotation(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_header_annotation(FILE *f, csplat_project *p, csplat_struct *st)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *file_name = NULL;
 
   if (!f || !p || !st) goto exit;
@@ -304,9 +322,9 @@ static void emit_header_annotation(FILE *f, cspl_project *p, cspl_struct *st)
 
   file_name = make_file_name(p, st, file_type_source);
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       if (!file_name) break;
 
@@ -315,7 +333,7 @@ static void emit_header_annotation(FILE *f, cspl_project *p, cspl_struct *st)
       fprintf(f, " *\n");
       fprintf(f, " *  @brief module providing struct <i>%s_%s</i> and "
                  "supporting functions\n",
-                 cspl_options_get_proj_name(opts),
+                 csplat_options_get_proj_name(opts),
                  st->name);
       fprintf(f, " *\n");
       fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
@@ -324,9 +342,9 @@ static void emit_header_annotation(FILE *f, cspl_project *p, cspl_struct *st)
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "/*\n");
@@ -334,7 +352,7 @@ static void emit_header_annotation(FILE *f, cspl_project *p, cspl_struct *st)
       fprintf(f, " *\n");
       fprintf(f, " *  module providing struct <i>%s_%s</i> and "
                  "supporting functions\n",
-                 cspl_options_get_proj_name(opts),
+                 csplat_options_get_proj_name(opts),
                  st->name);
       fprintf(f, " *\n");
       fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
@@ -350,10 +368,10 @@ exit:
   return;
 }
 
-static void emit_header_includes(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_header_includes(FILE *f, csplat_project *p, csplat_struct *st)
 {
-  cspl_includes *incls;
-  cspl_include *incl;
+  csplat_includes *incls;
+  csplat_include *incl;
   bool did_one = false;
   int i;
 
@@ -378,17 +396,17 @@ static void emit_header_includes(FILE *f, cspl_project *p, cspl_struct *st)
     incl = incls->include[i];
     switch (incl->type)
     {
-      case cspl_include_type_system:
+      case csplat_include_type_system:
         fprintf(f, "#include <%s>\n", incl->path);
         did_one = true;
         break;
 
-      case cspl_include_type_local:
+      case csplat_include_type_local:
         fprintf(f, "#include \"%s\"\n", incl->path);
         did_one = true;
         break;
 
-      case cspl_include_type_project: break;
+      case csplat_include_type_project: break;
     }
   }
 
@@ -403,11 +421,11 @@ static void emit_header_includes(FILE *f, cspl_project *p, cspl_struct *st)
     incl = incls->include[i];
     switch (incl->type)
     {
-      case cspl_include_type_system:
-      case cspl_include_type_local:
+      case csplat_include_type_system:
+      case csplat_include_type_local:
         break;
 
-      case cspl_include_type_project:
+      case csplat_include_type_project:
         fprintf(f, "#include \"%s\"\n", incl->path);
         did_one = true;
         break;
@@ -420,9 +438,9 @@ exit:
   return;
 }
 
-static void emit_header_typedef(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_header_typedef(FILE *f, csplat_project *p, csplat_struct *st)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *tn = NULL;
 
   if (!f || !p || !st) goto exit;
@@ -433,9 +451,9 @@ static void emit_header_typedef(FILE *f, cspl_project *p, cspl_struct *st)
   tn = type_name(p, st);
   if (!tn) goto exit;
   
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f, "   *  typedef struct %s %s\n", tn, tn);
@@ -446,9 +464,9 @@ static void emit_header_typedef(FILE *f, cspl_project *p, cspl_struct *st)
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -469,9 +487,9 @@ exit:
   return;
 }
 
-static void emit_header_struct(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_header_struct(FILE *f, csplat_project *p, csplat_struct *st)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *tn = NULL;
   int i;
 
@@ -485,9 +503,9 @@ static void emit_header_struct(FILE *f, cspl_project *p, cspl_struct *st)
   
   if (st->comment)
   {
-    switch (cspl_options_get_annotation_type(opts))
+    switch (csplat_options_get_annotation_type(opts))
     {
-      case cspl_annotation_type_doxygen:
+      case csplat_annotation_type_doxygen:
 
         fprintf(f, "  /**\n");
         fprintf(f, "   *  @struct %s\n", tn);
@@ -501,9 +519,9 @@ static void emit_header_struct(FILE *f, cspl_project *p, cspl_struct *st)
 
         break;
 
-      case cspl_annotation_type_none: break;
+      case csplat_annotation_type_none: break;
 
-      case cspl_annotation_type_plain:
+      case csplat_annotation_type_plain:
       default:
 
         fprintf(f, "  /*\n");
@@ -533,11 +551,11 @@ exit:
   return;
 }
 
-static void emit_header_members(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_header_members(FILE *f, csplat_project *p, csplat_struct *st)
 {
   int i;
-  cspl_members *ms;
-  cspl_member *m;
+  csplat_members *ms;
+  csplat_member *m;
 
   if (!f || !p || !st) goto exit;
 
@@ -556,12 +574,12 @@ exit:
 }
 
 static void emit_header_member(FILE *f,
-                               cspl_project *p,
-                               cspl_struct *st,
-                               cspl_member *m)
+                               csplat_project *p,
+                               csplat_struct *st,
+                               csplat_member *m)
 {
   char *tn;
-  cspl_options *opts;
+  csplat_options *opts;
   int st_len;
   char *comment = NULL;
   int i;
@@ -579,8 +597,8 @@ static void emit_header_member(FILE *f,
 
   switch (m->source)
   {
-    case cspl_source_type_project:
-      fprintf(f, "  %s_%s ", cspl_options_get_proj_name(opts), m->type_name);
+    case csplat_source_type_project:
+      fprintf(f, "  %s_%s ", csplat_options_get_proj_name(opts), m->type_name);
       break;
 
     default:
@@ -597,22 +615,22 @@ static void emit_header_member(FILE *f,
 
   if (m->comment)
   {
-    switch (cspl_options_get_annotation_type(opts))
+    switch (csplat_options_get_annotation_type(opts))
     {
-      case cspl_annotation_type_doxygen:
+      case csplat_annotation_type_doxygen:
         comment = format_comment_lines(m->comment,
                                        st_len,
-                                       cspl_annotation_type_doxygen);
+                                       csplat_annotation_type_doxygen);
         fprintf(f, comment);
         break;
 
-      case cspl_annotation_type_none: break;
+      case csplat_annotation_type_none: break;
 
-      case cspl_annotation_type_plain:
+      case csplat_annotation_type_plain:
       default:
         comment = format_comment_lines(m->comment,
                                        st_len,
-                                       cspl_annotation_type_plain);
+                                       csplat_annotation_type_plain);
         fprintf(f, comment);
         break;
     }
@@ -625,7 +643,7 @@ exit:
   return;
 }
 
-static void emit_header_prototypes(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_header_prototypes(FILE *f, csplat_project *p, csplat_struct *st)
 {
   fputs("  /*\n   *  basic maintenance functions\n   */\n\n", f);
   emit_header_new_prototype(f, p, st);
@@ -636,7 +654,7 @@ static void emit_header_prototypes(FILE *f, cspl_project *p, cspl_struct *st)
   emit_header_register_prototypes(f, p, st);
 }
 
-static void emit_header_new_prototype(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_header_new_prototype(FILE *f, csplat_project *p, csplat_struct *st)
 {
   char *tn;
 
@@ -651,7 +669,7 @@ exit:
   return;
 }
 
-static void emit_header_dup_prototype(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_header_dup_prototype(FILE *f, csplat_project *p, csplat_struct *st)
 {
   char *tn;
 
@@ -667,8 +685,8 @@ exit:
 }
 
 static void emit_header_free_prototype(FILE *f,
-                                       cspl_project *p,
-                                       cspl_struct *st)
+                                       csplat_project *p,
+                                       csplat_struct *st)
 {
   char *tn;
 
@@ -684,12 +702,12 @@ exit:
 }
 
 static void emit_header_getter_and_setter_prototypes(FILE *f,
-                                                     cspl_project *p,
-                                                     cspl_struct *st)
+                                                     csplat_project *p,
+                                                     csplat_struct *st)
 {
   int i;
-  cspl_members *ms = NULL;
-  cspl_member *m = NULL;
+  csplat_members *ms = NULL;
+  csplat_member *m = NULL;
 
   if (!f || !p || !st) goto exit;
 
@@ -711,11 +729,11 @@ exit:
 }
 
 static void emit_header_getter_prototype(FILE *f,
-                                         cspl_project *p,
-                                         cspl_struct *st,
-                                         cspl_member *m)
+                                         csplat_project *p,
+                                         csplat_struct *st,
+                                         csplat_member *m)
 {
-  cspl_options *opts = NULL;
+  csplat_options *opts = NULL;
   char *ptr_str = NULL;
   char *arr_str = NULL;
   char num_str[25];
@@ -738,16 +756,16 @@ static void emit_header_getter_prototype(FILE *f,
   if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = cspl_strapp(ptr_str, "*");
+      ptr_str = csplat_strapp(ptr_str, "*");
 
     if (m->arrays && m->arrays->n)
     {    
       for (i = 1; i < m->arrays->n; i++) 
       {    
-        arr_str = cspl_strapp(arr_str, "[");
+        arr_str = csplat_strapp(arr_str, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str = cspl_strapp(arr_str, num_str);
-        arr_str = cspl_strapp(arr_str, "]");
+        arr_str = csplat_strapp(arr_str, num_str);
+        arr_str = csplat_strapp(arr_str, "]");
       }    
     }    
   }
@@ -755,10 +773,10 @@ static void emit_header_getter_prototype(FILE *f,
   {
     for (i = 1; i < m->arrays->n; i++) 
     {    
-      arr_str = cspl_strapp(arr_str, "[");
+      arr_str = csplat_strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
     }    
   }
 
@@ -767,11 +785,11 @@ static void emit_header_getter_prototype(FILE *f,
     default:
       break;
   }
-  if (m->source == cspl_source_type_project)
+  if (m->source == csplat_source_type_project)
   {
     fprintf(f,
             "%s_%s %s%s_get_%s(%s *st);\n",
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             m->type_name,
             ptr_str ? ptr_str : "",
             tn,
@@ -824,11 +842,11 @@ exit:
 }
 
 static void emit_header_setter_prototype(FILE *f,
-                                         cspl_project *p,
-                                         cspl_struct *st,
-                                         cspl_member *m)
+                                         csplat_project *p,
+                                         csplat_struct *st,
+                                         csplat_member *m)
 {
-  cspl_options *opts = NULL;
+  csplat_options *opts = NULL;
   char *tn;
   char *ptr_str = NULL;
   char *arr_str = NULL;
@@ -849,27 +867,27 @@ static void emit_header_setter_prototype(FILE *f,
   {
     for (i = 1; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[");
+      arr_str = csplat_strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
     }
   }
 
   if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = cspl_strapp(ptr_str, "*");
+      ptr_str = csplat_strapp(ptr_str, "*");
   }
 
-  if (m->source == cspl_source_type_project)
+  if (m->source == csplat_source_type_project)
   {
     fprintf(f,
             "void %s_set_%s(%s *st, %s_%s %s%s);\n",
             tn,
             m->name,
             tn,
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             m->type_name,
             ptr_str ? ptr_str : "",
             m->name);
@@ -923,13 +941,13 @@ exit:
 }
 
 static void emit_header_register_prototypes(FILE *f,
-                                            cspl_project *p,
-                                            cspl_struct *st)
+                                            csplat_project *p,
+                                            csplat_struct *st)
 {
-  cspl_options *opts = NULL;
+  csplat_options *opts = NULL;
   char *tn = NULL;
-  cspl_members *ms;
-  cspl_member *m;
+  csplat_members *ms;
+  csplat_member *m;
   int i;
   int j;
   char *ptr_str = NULL;
@@ -973,20 +991,20 @@ static void emit_header_register_prototypes(FILE *f,
       {
         for (j = 1; j < m->arrays->n; j++)
         {
-          arr_str = cspl_strapp(arr_str, "[");
+          arr_str = csplat_strapp(arr_str, "[");
           sprintf(num_str, "%d", m->arrays->array[j]->size);
-          arr_str = cspl_strapp(arr_str, num_str);
-          arr_str = cspl_strapp(arr_str, "]");
+          arr_str = csplat_strapp(arr_str, num_str);
+          arr_str = csplat_strapp(arr_str, "]");
         }
       }
 
       if (m->n_pointers)
       {
         for (j = 0; j < m->n_pointers; j++)
-          ptr_str = cspl_strapp(ptr_str, "*");
+          ptr_str = csplat_strapp(ptr_str, "*");
       }
 
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
         fprintf(f,
                 "void %s_register_set_%s_callback"
@@ -994,7 +1012,7 @@ static void emit_header_register_prototypes(FILE *f,
                 tn,
                 m->name,
                 tn,
-                cspl_options_get_proj_name(opts),
+                csplat_options_get_proj_name(opts),
                 m->type_name,
                 ptr_str ? ptr_str : "",
                 m->name);
@@ -1055,9 +1073,9 @@ exit:
   return;
 }
 
-static void emit_source_annotation(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_source_annotation(FILE *f, csplat_project *p, csplat_struct *st)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *file_name = NULL;
 
   if (!f || !p || !st) goto exit;
@@ -1067,9 +1085,9 @@ static void emit_source_annotation(FILE *f, cspl_project *p, cspl_struct *st)
 
   file_name = make_file_name(p, st, file_type_source);
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       if (!file_name) break;
 
@@ -1079,7 +1097,7 @@ static void emit_source_annotation(FILE *f, cspl_project *p, cspl_struct *st)
       fprintf(f, " *  @brief module providing struct <i>%s_%s</i> and "
                  "functions to create,\n"
                  " *  maintain, and destroy said struct.\n",
-                 cspl_options_get_proj_name(opts),
+                 csplat_options_get_proj_name(opts),
                  st->name);
       fprintf(f, " *\n");
       fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
@@ -1088,9 +1106,9 @@ static void emit_source_annotation(FILE *f, cspl_project *p, cspl_struct *st)
 
       break;
 
-    case cspl_annotation_type_none:
+    case csplat_annotation_type_none:
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "/*\n");
@@ -1099,7 +1117,7 @@ static void emit_source_annotation(FILE *f, cspl_project *p, cspl_struct *st)
       fprintf(f, " *  module providing struct <i>%s_%s</i> and functions to "
                  "create,\n"
                  " *  maintain, and destroy said struct.\n",
-                 cspl_options_get_proj_name(opts),
+                 csplat_options_get_proj_name(opts),
                  st->name);
       fprintf(f, " *\n");
       fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
@@ -1115,10 +1133,10 @@ exit:
   return;
 }
 
-static void emit_source_includes(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_source_includes(FILE *f, csplat_project *p, csplat_struct *st)
 {
-  cspl_includes *incls;
-  cspl_include *incl;
+  csplat_includes *incls;
+  csplat_include *incl;
   char *hn = NULL;
   int i;
 
@@ -1135,7 +1153,7 @@ static void emit_source_includes(FILE *f, cspl_project *p, cspl_struct *st)
     incl = incls->include[i];
     switch (incl->type)
     {
-      case cspl_include_type_system:
+      case csplat_include_type_system:
         fprintf(f, "#include <%s>\n", incl->path);
         break;
       default: break;
@@ -1154,7 +1172,7 @@ static void emit_source_includes(FILE *f, cspl_project *p, cspl_struct *st)
     incl = incls->include[i];
     switch (incl->type)
     {
-      case cspl_include_type_local:
+      case csplat_include_type_local:
         fprintf(f, "#include \"%s\"\n", incl->path);
         break;
       default: break;
@@ -1172,12 +1190,12 @@ exit:
   return;
 }
 
-static void emit_source_globals(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_source_globals(FILE *f, csplat_project *p, csplat_struct *st)
 {
-  cspl_options *opts = NULL;
+  csplat_options *opts = NULL;
   char *tn = NULL;
-  cspl_members *ms;
-  cspl_member *m;
+  csplat_members *ms;
+  csplat_member *m;
   char *ptr_str = NULL;
   char *arr_str = NULL;
   char num_str[25];
@@ -1217,27 +1235,27 @@ static void emit_source_globals(FILE *f, cspl_project *p, cspl_struct *st)
     {
       for (j = 1; j < m->arrays->n; j++)
       {
-        arr_str = cspl_strapp(arr_str, "[");
+        arr_str = csplat_strapp(arr_str, "[");
         sprintf(num_str, "%d", m->arrays->array[j]->size);
-        arr_str = cspl_strapp(arr_str, num_str);
-        arr_str = cspl_strapp(arr_str, "]");
+        arr_str = csplat_strapp(arr_str, num_str);
+        arr_str = csplat_strapp(arr_str, "]");
       }
     }
 
     if (m->n_pointers)
     {
       for (j = 0; j < m->n_pointers; j++)
-        ptr_str = cspl_strapp(ptr_str, "*");
+        ptr_str = csplat_strapp(ptr_str, "*");
     }
 
-    if (m->source == cspl_source_type_project)
+    if (m->source == csplat_source_type_project)
     {
       fprintf(f,
               "void (*%s_set_%s_cb)(%s *st, %s_%s %s%s);\n",
               tn,
               m->name,
               tn,
-              cspl_options_get_proj_name(opts),
+              csplat_options_get_proj_name(opts),
               m->type_name,
               ptr_str,
               m->name);
@@ -1294,7 +1312,7 @@ exit:
   return;
 }
 
-static void emit_source_functions(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_source_functions(FILE *f, csplat_project *p, csplat_struct *st)
 {
   if (!f || !p || !st) goto exit;
 
@@ -1307,8 +1325,8 @@ exit:
 }
 
 static void emit_source_basic_functions(FILE *f,
-                                        cspl_project *p,
-                                        cspl_struct *st)
+                                        csplat_project *p,
+                                        csplat_struct *st)
 {
   if (!f || !p || !st) goto exit;
 
@@ -1320,10 +1338,10 @@ exit:
   return;
 }
 
-static void emit_source_new_function(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_source_new_function(FILE *f, csplat_project *p, csplat_struct *st)
 {
   char *tn;
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!f || !p || !st) goto exit;
 
@@ -1333,9 +1351,9 @@ static void emit_source_new_function(FILE *f, cspl_project *p, cspl_struct *st)
   opts = p->options;
   if (!opts) goto exit;
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f, "   *  @brief creates a new st of @a %s\n", tn);
@@ -1349,9 +1367,9 @@ static void emit_source_new_function(FILE *f, cspl_project *p, cspl_struct *st)
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -1387,12 +1405,12 @@ exit:
   return;
 }
 
-static void emit_source_dup_function(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_source_dup_function(FILE *f, csplat_project *p, csplat_struct *st)
 {
   char *tn = NULL;
   char *mtn = NULL;
-  cspl_options *opts;
-  cspl_member *m;
+  csplat_options *opts;
+  csplat_member *m;
   bool did_member_dup = false;
   int i;
 
@@ -1404,9 +1422,9 @@ static void emit_source_dup_function(FILE *f, cspl_project *p, cspl_struct *st)
   opts = p->options;
   if (!opts) goto exit;
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f, "   *  @brief creates in-depth copy of @p st\n");
@@ -1419,9 +1437,9 @@ static void emit_source_dup_function(FILE *f, cspl_project *p, cspl_struct *st)
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -1456,7 +1474,7 @@ static void emit_source_dup_function(FILE *f, cspl_project *p, cspl_struct *st)
 
     switch (m->source)
     {
-      case cspl_source_type_primitive:
+      case csplat_source_type_primitive:
 
         if (m->arrays && m->arrays->n)
         {
@@ -1485,14 +1503,14 @@ static void emit_source_dup_function(FILE *f, cspl_project *p, cspl_struct *st)
 
         break;
 
-      case cspl_source_type_external:
+      case csplat_source_type_external:
         fprintf(f, "  n_st->%s = st->%s;\n", m->name, m->name);
 
         did_member_dup = true;
 
         break;
 
-      case cspl_source_type_project:
+      case csplat_source_type_project:
 
         mtn = member_type_name(p, m);
         if (!mtn) break;
@@ -1511,7 +1529,7 @@ static void emit_source_dup_function(FILE *f, cspl_project *p, cspl_struct *st)
 
         break;
 
-      case cspl_source_type_TBD:
+      case csplat_source_type_TBD:
       default:
         break;
     }
@@ -1532,12 +1550,12 @@ exit:
   return;
 }
 
-static void emit_source_free_function(FILE *f, cspl_project *p, cspl_struct *st)
+static void emit_source_free_function(FILE *f, csplat_project *p, csplat_struct *st)
 {
   char *tn = NULL;
   char *mtn = NULL;
-  cspl_options *opts;
-  cspl_member *m;
+  csplat_options *opts;
+  csplat_member *m;
   bool did_member_free = false;
   int i;
 
@@ -1549,9 +1567,9 @@ static void emit_source_free_function(FILE *f, cspl_project *p, cspl_struct *st)
   opts = p->options;
   if (!opts) goto exit;
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f, "   *  @brief frees all memory allocated to @p st\n");
@@ -1565,9 +1583,9 @@ static void emit_source_free_function(FILE *f, cspl_project *p, cspl_struct *st)
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -1597,13 +1615,13 @@ static void emit_source_free_function(FILE *f, cspl_project *p, cspl_struct *st)
 
     switch (m->source)
     {
-      case cspl_source_type_primitive:
+      case csplat_source_type_primitive:
         break;
 
-      case cspl_source_type_external:
+      case csplat_source_type_external:
         break;
 
-      case cspl_source_type_project:
+      case csplat_source_type_project:
 
         if (m->arrays && m->arrays->n) break;
         if (m->n_pointers != 1) break;
@@ -1618,7 +1636,7 @@ static void emit_source_free_function(FILE *f, cspl_project *p, cspl_struct *st)
 
         break;
 
-      case cspl_source_type_TBD:
+      case csplat_source_type_TBD:
       default:
         break;
     }
@@ -1641,11 +1659,11 @@ exit:
 }
 
 static void emit_source_getters_and_setters(FILE *f,
-                                            cspl_project *p,
-                                            cspl_struct *st)
+                                            csplat_project *p,
+                                            csplat_struct *st)
 {
-  cspl_members *ms;
-  cspl_member *m;
+  csplat_members *ms;
+  csplat_member *m;
   int i;
 
   if (!f || !p || !st) goto exit;
@@ -1666,15 +1684,15 @@ exit:
 }
 
 static void emit_source_getter_function(FILE *f,
-                                        cspl_project *p,
-                                        cspl_struct *st,
-                                        cspl_member *m)
+                                        csplat_project *p,
+                                        csplat_struct *st,
+                                        csplat_member *m)
 {
   char *tn = NULL;
   char *ptr_str = NULL;
   char *arr_str = NULL;
   char num_str[25];
-  cspl_options *opts;
+  csplat_options *opts;
   int i;
 
   if (!f || !p || !st || !m) goto exit;
@@ -1687,9 +1705,9 @@ static void emit_source_getter_function(FILE *f,
 
   memset(num_str, 0, 25);
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f, "   *  @brief returns %s from @p st\n", m->name);
@@ -1702,9 +1720,9 @@ static void emit_source_getter_function(FILE *f,
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -1725,26 +1743,26 @@ static void emit_source_getter_function(FILE *f,
   {
     for (i = 1; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[");
+      arr_str = csplat_strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
     }
 
     for (i = 1; i < m->n_pointers; i++)
-      ptr_str = cspl_strapp(ptr_str, "*");
+      ptr_str = csplat_strapp(ptr_str, "*");
   }
   else if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = cspl_strapp(ptr_str, "*");
+      ptr_str = csplat_strapp(ptr_str, "*");
   }
 
-  if (m->source == cspl_source_type_project)
+  if (m->source == csplat_source_type_project)
   {
     fprintf(f,
             "%s_%s %s%s_get_%s(%s *st)\n",
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             m->type_name,
             ptr_str ? ptr_str : "",
             tn,
@@ -1793,11 +1811,11 @@ static void emit_source_getter_function(FILE *f,
 
   if (ptr_str)
   {
-    if (m->source == cspl_source_type_project)
+    if (m->source == csplat_source_type_project)
     {
       fprintf(f,
               "  return st ? (%s_%s %s)st->%s : NULL;\n",
-              cspl_options_get_proj_name(opts),
+              csplat_options_get_proj_name(opts),
               m->type_name,
               ptr_str,
               m->name);
@@ -1824,16 +1842,16 @@ exit:
 }
 
 static void emit_source_setter_function(FILE *f,
-                                        cspl_project *p,
-                                        cspl_struct *st,
-                                        cspl_member *m)
+                                        csplat_project *p,
+                                        csplat_struct *st,
+                                        csplat_member *m)
 {
   char *tn = NULL;
   char *mtn = NULL;
   char *ptr_str = NULL;
   char *arr_str = NULL;
   char num_str[25];
-  cspl_options *opts;
+  csplat_options *opts;
   int i;
   int ndnt;
 
@@ -1847,9 +1865,9 @@ static void emit_source_setter_function(FILE *f,
 
   memset(num_str, 0, 25);
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f, "   *  @brief sets value of %s in @p st\n", m->name);
@@ -1867,9 +1885,9 @@ static void emit_source_setter_function(FILE *f,
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -1894,27 +1912,27 @@ static void emit_source_setter_function(FILE *f,
   {
     for (i = 1; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[");
+      arr_str = csplat_strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
     }
   }
 
   if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = cspl_strapp(ptr_str, "*");
+      ptr_str = csplat_strapp(ptr_str, "*");
   }
 
-  if (m->source == cspl_source_type_project)
+  if (m->source == csplat_source_type_project)
   {
     fprintf(f,
             "void %s_set_%s(%s *st, %s_%s %s%s)\n",
             tn,
             m->name,
             tn,
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             m->type_name,
             ptr_str ? ptr_str : "",
             m->name);
@@ -2015,10 +2033,10 @@ static void emit_source_setter_function(FILE *f,
 
       for (i = 0; i < m->arrays->n; i++)
       {
-        arr_str = cspl_strapp(arr_str, "[i");
+        arr_str = csplat_strapp(arr_str, "[i");
         sprintf(num_str, "%d", i + 1);
-        arr_str = cspl_strapp(arr_str, num_str);
-        arr_str = cspl_strapp(arr_str, "]");
+        arr_str = csplat_strapp(arr_str, num_str);
+        arr_str = csplat_strapp(arr_str, "]");
 
         indent(f, ndnt);
         fprintf(f,
@@ -2059,7 +2077,7 @@ static void emit_source_setter_function(FILE *f,
   {
     switch (m->source)
     {
-      case cspl_source_type_primitive:
+      case csplat_source_type_primitive:
         if (!strcmp(m->type_name, "char"))
         {
           fputs("  {\n", f);
@@ -2078,7 +2096,7 @@ static void emit_source_setter_function(FILE *f,
         }
         break;
 
-      case cspl_source_type_project:
+      case csplat_source_type_project:
 
         mtn = member_type_name(p, m);
         if (!mtn) break;
@@ -2100,7 +2118,7 @@ static void emit_source_setter_function(FILE *f,
 
         break;
 
-      case cspl_source_type_external:
+      case csplat_source_type_external:
       default:
         break;
     }
@@ -2122,11 +2140,11 @@ exit:
 }
 
 static void emit_source_register_functions(FILE *f,
-                                           cspl_project *p,
-                                           cspl_struct *st)
+                                           csplat_project *p,
+                                           csplat_struct *st)
 {
-  cspl_members *ms;
-  cspl_member *m;
+  csplat_members *ms;
+  csplat_member *m;
   int i;
 
   if (!f || !p || !st) goto exit;
@@ -2148,11 +2166,11 @@ exit:
 }
 
 static void emit_source_register_new_function(FILE *f,
-                                              cspl_project *p,
-                                              cspl_struct *st)
+                                              csplat_project *p,
+                                              csplat_struct *st)
 {
   char *tn = NULL;
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!f || !p || !st) goto exit;
 
@@ -2162,9 +2180,9 @@ static void emit_source_register_new_function(FILE *f,
   opts = p->options;
   if (!opts) goto exit;
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f,
@@ -2185,9 +2203,9 @@ static void emit_source_register_new_function(FILE *f,
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -2224,11 +2242,11 @@ exit:
 }
 
 static void emit_source_register_dup_function(FILE *f,
-                                              cspl_project *p,
-                                              cspl_struct *st)
+                                              csplat_project *p,
+                                              csplat_struct *st)
 {
   char *tn = NULL;
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!f || !p || !st) goto exit;
 
@@ -2238,9 +2256,9 @@ static void emit_source_register_dup_function(FILE *f,
   opts = p->options;
   if (!opts) goto exit;
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f,
@@ -2260,9 +2278,9 @@ static void emit_source_register_dup_function(FILE *f,
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -2298,11 +2316,11 @@ exit:
 }
 
 static void emit_source_register_free_function(FILE *f,
-                                               cspl_project *p,
-                                               cspl_struct *st)
+                                               csplat_project *p,
+                                               csplat_struct *st)
 {
   char *tn = NULL;
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!f || !p || !st) goto exit;
 
@@ -2312,9 +2330,9 @@ static void emit_source_register_free_function(FILE *f,
   opts = p->options;
   if (!opts) goto exit;
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f,
@@ -2334,9 +2352,9 @@ static void emit_source_register_free_function(FILE *f,
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -2372,12 +2390,12 @@ exit:
 }
 
 static void emit_source_register_member_set_function(FILE *f,
-                                                     cspl_project *p,
-                                                     cspl_struct *st,
-                                                     cspl_member *m)
+                                                     csplat_project *p,
+                                                     csplat_struct *st,
+                                                     csplat_member *m)
 {
   char *tn = NULL;
-  cspl_options *opts;
+  csplat_options *opts;
   char *ptr_str = NULL;
   char *arr_str = NULL;
   char num_str[25];
@@ -2393,9 +2411,9 @@ static void emit_source_register_member_set_function(FILE *f,
 
   memset(num_str, 0, 25);
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f,
@@ -2418,9 +2436,9 @@ static void emit_source_register_member_set_function(FILE *f,
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -2449,20 +2467,20 @@ static void emit_source_register_member_set_function(FILE *f,
   {
     for (i = 1; i < m->arrays->n; i++)
     {
-      arr_str = cspl_strapp(arr_str, "[");
+      arr_str = csplat_strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = cspl_strapp(arr_str, num_str);
-      arr_str = cspl_strapp(arr_str, "]");
+      arr_str = csplat_strapp(arr_str, num_str);
+      arr_str = csplat_strapp(arr_str, "]");
     }
   }
 
   if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = cspl_strapp(ptr_str, "*");
+      ptr_str = csplat_strapp(ptr_str, "*");
   }
 
-  if (m->source == cspl_source_type_project)
+  if (m->source == csplat_source_type_project)
   {
     fprintf(f,
             "void %s_register_set_%s_callback"
@@ -2470,7 +2488,7 @@ static void emit_source_register_member_set_function(FILE *f,
             tn,
             m->name,
             tn,
-            cspl_options_get_proj_name(opts),
+            csplat_options_get_proj_name(opts),
             m->type_name,
             ptr_str ? ptr_str : "",
             m->name);
@@ -2541,34 +2559,34 @@ exit:
   return;
 }
 
-static char *make_file_name(cspl_project *p, cspl_struct *st, file_type ft)
+static char *make_file_name(csplat_project *p, csplat_struct *st, file_type ft)
 {
   char *file_name = NULL;
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!p || !st) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
 
-  file_name = cspl_strapp(file_name, cspl_options_get_proj_name(opts));
-  file_name = cspl_strapp(file_name, "-");
-  file_name = cspl_strapp(file_name, st->name);
+  file_name = csplat_strapp(file_name, csplat_options_get_proj_name(opts));
+  file_name = csplat_strapp(file_name, "-");
+  file_name = csplat_strapp(file_name, st->name);
   switch (ft)
   {
-    case file_type_header: file_name = cspl_strapp(file_name, ".h"); break;
-    case file_type_source: file_name = cspl_strapp(file_name, ".c"); break;
+    case file_type_header: file_name = csplat_strapp(file_name, ".h"); break;
+    case file_type_source: file_name = csplat_strapp(file_name, ".c"); break;
   }
 
 exit:
   return file_name;
 }
 
-static bool has_stdbool(cspl_struct *st)
+static bool has_stdbool(csplat_struct *st)
 {
   bool has_one = false;
-  cspl_members *ms;
-  cspl_member *m;
+  csplat_members *ms;
+  csplat_member *m;
   int i;
 
   if (!st) goto exit;
@@ -2591,11 +2609,11 @@ exit:
   return has_one;
 }
 
-static bool has_stdint(cspl_struct *st)
+static bool has_stdint(csplat_struct *st)
 {
   bool has_one = false;
-  cspl_members *ms;
-  cspl_member *m;
+  csplat_members *ms;
+  csplat_member *m;
   int i;
 
   if (!st) goto exit;

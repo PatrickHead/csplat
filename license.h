@@ -16,7 +16,7 @@
  */
 
 /**
- *  @file cspl_license.h
+ *  @file csplat_license.h
  *  @brief utility functions for license text included in generated code
  */
 
@@ -25,8 +25,8 @@
 
 #include "license-type.h"
 
-const char *cspl_license_get_text(cspl_license_type type);
+const char *csplat_license_get_text(csplat_license_type type);
 
-void cspl_license_emit(FILE *f, cspl_license_type type);
+void csplat_license_emit(FILE *f, csplat_license_type type);
 
 #endif //CSPL_LICENSE_H

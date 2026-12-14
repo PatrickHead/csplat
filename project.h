@@ -6,17 +6,17 @@
 #include "includes.h"
 #include "declarations.h"
 
-typedef struct cspl_project cspl_project;
+typedef struct csplat_project csplat_project;
 
-struct cspl_project
+struct csplat_project
 {
-  cspl_options *options;
-  cspl_files *files;
-  cspl_includes *includes;
-  cspl_declarations *declarations;
+  csplat_options *options;
+  csplat_files *files;
+  csplat_includes *includes;
+  csplat_declarations *declarations;
 };
 
-cspl_project *cspl_project_new(void);
-void cspl_project_free(cspl_project *p);
+csplat_project *csplat_project_new(void);
+void csplat_project_free(csplat_project *p);
 
 #endif // CSPL_PROJECT_H

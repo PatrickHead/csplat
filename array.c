@@ -3,23 +3,23 @@
 
 #include "array.h"
 
-cspl_array *cspl_array_new(void)
+csplat_array *csplat_array_new(void)
 {
-  cspl_array *a = NULL;
+  csplat_array *a = NULL;
 
-  a = malloc(sizeof(cspl_array));
-  if (a) memset(a, 0, sizeof(cspl_array));
+  a = malloc(sizeof(csplat_array));
+  if (a) memset(a, 0, sizeof(csplat_array));
 
   return a;
 }
 
-cspl_array *cspl_array_dup(cspl_array *a)
+csplat_array *csplat_array_dup(csplat_array *a)
 {
-  cspl_array *new_a = NULL;
+  csplat_array *new_a = NULL;
 
   if (!a) goto exit;
 
-  new_a = cspl_array_new();
+  new_a = csplat_array_new();
   if (!new_a) goto exit;
 
   new_a->size = a->size;
@@ -28,7 +28,7 @@ exit:
   return new_a;
 }
 
-void cspl_array_free(cspl_array *a)
+void csplat_array_free(csplat_array *a)
 {
   if (!a) goto exit;
 

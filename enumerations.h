@@ -3,16 +3,16 @@
 
 #include "enumeration.h"
 
-typedef struct cspl_enumerations cspl_enumerations;
+typedef struct csplat_enumerations csplat_enumerations;
 
-struct cspl_enumerations
+struct csplat_enumerations
 {
   int n;
-  cspl_enumeration **enumeration;
+  csplat_enumeration **enumeration;
 };
   
-cspl_enumerations *cspl_enumerations_new(void);
-void cspl_enumerations_free(cspl_enumerations *es);
-void cspl_enumerations_add(cspl_enumerations *es, cspl_enumeration *e);
+csplat_enumerations *csplat_enumerations_new(void);
+void csplat_enumerations_free(csplat_enumerations *es);
+void csplat_enumerations_add(csplat_enumerations *es, csplat_enumeration *e);
 
 #endif // CSPL_ENUMERATIONS_H

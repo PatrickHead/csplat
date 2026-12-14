@@ -3,37 +3,37 @@
 
 #include "files.h"
 
-cspl_files *cspl_files_new(void)
+csplat_files *csplat_files_new(void)
 {
-  cspl_files *fs = NULL;
+  csplat_files *fs = NULL;
 
-  fs = malloc(sizeof(cspl_files));
-  if (fs) memset(fs, 0, sizeof(cspl_files));
+  fs = malloc(sizeof(csplat_files));
+  if (fs) memset(fs, 0, sizeof(csplat_files));
 
   return fs;
 }
 
-void cspl_files_free(cspl_files *fs)
+void csplat_files_free(csplat_files *fs)
 {
   int i;
 
   if (!fs) goto exit;
 
   for (i = 0; i < fs->n; i++)
-    cspl_file_free(fs->file[i]);
+    csplat_file_free(fs->file[i]);
   free(fs);
 
 exit:
   return;
 }
 
-void cspl_files_add(cspl_files *fs, cspl_file *f)
+void csplat_files_add(csplat_files *fs, csplat_file *f)
 {
-  cspl_file **tmp;
+  csplat_file **tmp;
 
   if (!fs || !f) goto exit;
 
-  tmp = realloc(fs->file, sizeof(cspl_file *) * (fs->n + 1));
+  tmp = realloc(fs->file, sizeof(csplat_file *) * (fs->n + 1));
   if (!tmp) goto exit;
   fs->file = tmp;
 

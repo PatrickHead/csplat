@@ -5,26 +5,26 @@
 #include "indent.h"
 #include "dump.h"
 
-void cspl_project_dump(cspl_project *p, unsigned int ind)
+void csplat_project_dump(csplat_project *p, unsigned int ind)
 {
   int i;
   char field[79];
   char *proj_name = NULL;
-  cspl_include_directories *ids;
+  csplat_include_directories *ids;
 
   if (!p) return;
 
   memset(field, ' ', 78);
   field[78] = 0;
 
-  proj_name = cspl_options_get_proj_name(p->options);
+  proj_name = csplat_options_get_proj_name(p->options);
 
   printf("/*\n");
 
   sprintf(field, "  project %-68.68s", proj_name ? proj_name : "[UNKNOWN]");
   printf(" *%s\n", field);
 
-  ids = cspl_options_get_include_directories(p->options);
+  ids = csplat_options_get_include_directories(p->options);
   if (ids)
   {
     sprintf(field, "  %-76.76s", "include directories:");
@@ -41,23 +41,23 @@ void cspl_project_dump(cspl_project *p, unsigned int ind)
 
   printf("\n");
 
-  if (p->includes) cspl_includes_dump(p->includes, ind);
-  if (p->declarations) cspl_declarations_dump(p->declarations, ind);
+  if (p->includes) csplat_includes_dump(p->includes, ind);
+  if (p->declarations) csplat_declarations_dump(p->declarations, ind);
 }
 
-void cspl_includes_dump(cspl_includes *is, unsigned int ind)
+void csplat_includes_dump(csplat_includes *is, unsigned int ind)
 {
   int i;
 
   if (!is) return;
 
   for (i = 0; i < is->n; i++)
-    cspl_include_dump(is->include[i], ind);
+    csplat_include_dump(is->include[i], ind);
 
   if (i) printf("\n");
 }
 
-void cspl_include_dump(cspl_include *id, unsigned int ind)
+void csplat_include_dump(csplat_include *id, unsigned int ind)
 {
   if (!id) goto exit;
   if (!id->path) goto exit;
@@ -66,10 +66,10 @@ void cspl_include_dump(cspl_include *id, unsigned int ind)
 
   switch (id->type)
   {
-    case cspl_include_type_system: printf("<%s>\n", id->path); break;
+    case csplat_include_type_system: printf("<%s>\n", id->path); break;
 
-    case cspl_include_type_local:
-    case cspl_include_type_project:
+    case csplat_include_type_local:
+    case csplat_include_type_project:
       printf("\"%s\"\n", id->path);
       break;
   }
@@ -78,7 +78,7 @@ exit:
   return;
 }
 
-void cspl_declarations_dump(cspl_declarations *ds, unsigned int ind)
+void csplat_declarations_dump(csplat_declarations *ds, unsigned int ind)
 {
   int i;
 
@@ -86,48 +86,48 @@ void cspl_declarations_dump(cspl_declarations *ds, unsigned int ind)
 
   for (i = 0; i < ds->n; i++)
   {
-    cspl_declaration_dump(ds->declaration[i], ind);
+    csplat_declaration_dump(ds->declaration[i], ind);
     printf("\n");
   }
 }
 
-void cspl_declaration_dump(cspl_declaration *d, unsigned int ind)
+void csplat_declaration_dump(csplat_declaration *d, unsigned int ind)
 {
   if (!d) return;
 
   switch (d->type)
   {
-    case cspl_declaration_type_enum: cspl_enum_dump(d->en, ind); break;
-    case cspl_declaration_type_union: cspl_union_dump(d->un, ind); break;
-    case cspl_declaration_type_struct: cspl_struct_dump(d->st, ind); break;
+    case csplat_declaration_type_enum: csplat_enum_dump(d->en, ind); break;
+    case csplat_declaration_type_union: csplat_union_dump(d->un, ind); break;
+    case csplat_declaration_type_struct: csplat_struct_dump(d->st, ind); break;
   }
 }
 
-void cspl_enum_dump(cspl_enum *ed, unsigned int ind)
+void csplat_enum_dump(csplat_enum *ed, unsigned int ind)
 {
   if (!ed) return;
 
-  cspl_indent(ind);
+  csplat_indent(ind);
   printf("enum");
 
   if (ed->name) printf(" %s", ed->name);
 
   printf("\n");
 
-  cspl_indent(ind);
+  csplat_indent(ind);
   printf("{\n");
 
   ++ind;
 
-  if (ed->enumerations) cspl_enumerations_dump(ed->enumerations, ind);
+  if (ed->enumerations) csplat_enumerations_dump(ed->enumerations, ind);
 
   --ind;
 
-  cspl_indent(ind);
+  csplat_indent(ind);
   printf("};\n");
 }
 
-void cspl_enumerations_dump(cspl_enumerations *es, unsigned int ind)
+void csplat_enumerations_dump(csplat_enumerations *es, unsigned int ind)
 {
   int i;
 
@@ -135,87 +135,87 @@ void cspl_enumerations_dump(cspl_enumerations *es, unsigned int ind)
 
   for (i = 0; i < es->n; i++)
   {
-    cspl_enumeration_dump(es->enumeration[i], ind);
+    csplat_enumeration_dump(es->enumeration[i], ind);
     if (i < (es->n - 1)) printf(",");
     printf("\n");
   }
 }
 
-void cspl_enumeration_dump(cspl_enumeration *e, unsigned int ind)
+void csplat_enumeration_dump(csplat_enumeration *e, unsigned int ind)
 {
   if (!e) return;
 
-  cspl_indent(ind);
+  csplat_indent(ind);
   printf("%s", e->name ? e->name : "[UNKNOWN]");
 
   if (e->value != ENUM_DEFAULT) printf(" = %d", e->value);
 }
 
-void cspl_union_dump(cspl_union *ud, unsigned int ind)
+void csplat_union_dump(csplat_union *ud, unsigned int ind)
 {
   if (!ud) return;
 
-  cspl_indent(ind);
+  csplat_indent(ind);
   printf("union");
 
   if (ud->name) printf(" %s", ud->name);
 
   printf("\n");
 
-  cspl_indent(ind);
+  csplat_indent(ind);
   printf("{\n");
 
   ++ind;
 
-  if (ud->members) cspl_members_dump(ud->members, ind);
+  if (ud->members) csplat_members_dump(ud->members, ind);
 
   --ind;
 
-  cspl_indent(ind);
+  csplat_indent(ind);
   printf("};\n");
 }
 
-void cspl_struct_dump(cspl_struct *sd, unsigned int ind)
+void csplat_struct_dump(csplat_struct *sd, unsigned int ind)
 {
   if (!sd) return;
 
-  cspl_indent(ind);
+  csplat_indent(ind);
   printf("struct");
 
   if (sd->name) printf(" %s", sd->name);
 
   printf("\n");
 
-  cspl_indent(ind);
+  csplat_indent(ind);
   printf("{\n");
 
   ++ind;
 
-  if (sd->members) cspl_members_dump(sd->members, ind);
+  if (sd->members) csplat_members_dump(sd->members, ind);
 
   --ind;
 
-  cspl_indent(ind);
+  csplat_indent(ind);
   printf("};\n");
 }
 
-void cspl_members_dump(cspl_members *ms, unsigned int ind)
+void csplat_members_dump(csplat_members *ms, unsigned int ind)
 {
   int i;
 
   if (!ms) return;
 
-  for (i = 0; i < ms->n; i++) cspl_member_dump(ms->member[i], ind);
+  for (i = 0; i < ms->n; i++) csplat_member_dump(ms->member[i], ind);
 }
 
-void cspl_member_dump(cspl_member *m, unsigned int ind)
+void csplat_member_dump(csplat_member *m, unsigned int ind)
 {
-  cspl_array *arr;
+  csplat_array *arr;
   int i;
 
   if (!m) return;
 
-  cspl_indent(ind);
+  csplat_indent(ind);
 
   if (!m->type_name && !m->name)
     printf("ERROR no type or name\n");
@@ -240,19 +240,19 @@ void cspl_member_dump(cspl_member *m, unsigned int ind)
     putchar(';');
     switch (m->source)
     {
-      case cspl_source_type_TBD:
+      case csplat_source_type_TBD:
         printf("  /* source is not yet determined */");
         break;
 
-      case cspl_source_type_project:
+      case csplat_source_type_project:
         printf("  /* from project */");
         break;
 
-      case cspl_source_type_external:
+      case csplat_source_type_external:
         printf("  /* from external source */");
         break;
 
-      case cspl_source_type_primitive:
+      case csplat_source_type_primitive:
         printf("  /* primitive */");
         break;
 
@@ -263,7 +263,7 @@ void cspl_member_dump(cspl_member *m, unsigned int ind)
   }
 }
 
-void cspl_comment_dump(cspl_comment *c, unsigned int ind)
+void csplat_comment_dump(csplat_comment *c, unsigned int ind)
 {
   int i;
 
@@ -271,7 +271,7 @@ void cspl_comment_dump(cspl_comment *c, unsigned int ind)
 
   if (c->n_lines)
   {
-    cspl_indent(ind);
+    csplat_indent(ind);
     printf("/*");
     if (c->n_lines > 1) printf("\n");
     else printf(" ");
@@ -280,13 +280,13 @@ void cspl_comment_dump(cspl_comment *c, unsigned int ind)
     {
       if (c->n_lines > 1)
       {
-        cspl_indent(ind);
+        csplat_indent(ind);
         printf(" *  %s\n", c->line[i]);
       }
       else printf("%s", c->line[i]);
     }
 
-    if (c->n_lines > 1) cspl_indent(ind);
+    if (c->n_lines > 1) csplat_indent(ind);
     printf(" */\n");
   }
 }

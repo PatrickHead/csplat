@@ -4,7 +4,7 @@
 
 #define INDENT_SPACES 2
 
-void cspl_indent(unsigned int indent)
+void csplat_indent(unsigned int indent)
 {
   int i;
 

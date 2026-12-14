@@ -13,17 +13,17 @@
 static bool parse_illumination(char **s);
 static void parse_comment(char **s);
 static void parse_block_comment(char **s);
-static cspl_include *parse_include(char **s);
-static cspl_enum *parse_enum(char **s);
-static cspl_enumerations *parse_cspl_enumerations(char **s);
-static cspl_enumeration *parse_cspl_enumeration(char **s);
-static cspl_union *parse_union(char **s);
-static cspl_struct *parse_struct(char **s);
-static cspl_members *parse_cspl_members(char **s);
-static cspl_member *parse_cspl_member(char **s);
+static csplat_include *parse_include(char **s);
+static csplat_enum *parse_enum(char **s);
+static csplat_enumerations *parse_csplat_enumerations(char **s);
+static csplat_enumeration *parse_csplat_enumeration(char **s);
+static csplat_union *parse_union(char **s);
+static csplat_struct *parse_struct(char **s);
+static csplat_members *parse_csplat_members(char **s);
+static csplat_member *parse_csplat_member(char **s);
 static char *parse_identifier(char **s);
 static char *parse_integer(char **s);
-static char *parse_type_name(char **s, cspl_source_type *type);
+static char *parse_type_name(char **s, csplat_source_type *type);
 static char **parse_type_words(char **s);
 static void free_type_words(char **tws);
 static char *type_words_to_type_name(char **tws);
@@ -32,29 +32,29 @@ static unsigned int type_word_to_code(char *tw);
 static uint32_t type_words_signature(char **tws);
 static char *parse_type_word(char **s);
 static unsigned int parse_pointers(char **s);
-static cspl_arrays *parse_cspl_arrays(char **s);
-static cspl_array *parse_cspl_array(char **s);
+static csplat_arrays *parse_csplat_arrays(char **s);
+static csplat_array *parse_csplat_array(char **s);
 static bool parse_open_block(char **s);
 static bool parse_close_block(char **s);
 
-static void gather_includes(cspl_project *p);
-static void assign_sources(cspl_project *p);
-static void expand_anonymous_members(cspl_project *p);
-static void synthesize_includes(cspl_project *p);
+static void gather_includes(csplat_project *p);
+static void assign_sources(csplat_project *p);
+static void expand_anonymous_members(csplat_project *p);
+static void synthesize_includes(csplat_project *p);
 
 static bool is_stdint_type(char *type_name);
-static bool has_anonymous_members(cspl_declaration *d);
-static bool type_exists_in_project(cspl_project *p, char *type_name);
-static void fix_cspl_enumeration_values(cspl_enumerations *es);
+static bool has_anonymous_members(csplat_declaration *d);
+static bool type_exists_in_project(csplat_project *p, char *type_name);
+static void fix_csplat_enumeration_values(csplat_enumerations *es);
 static char *filename_to_project_name(const char *filename);
-static char *find_path(cspl_include_directories *id, char *name);
+static char *find_path(csplat_include_directories *id, char *name);
 
 bool fatal_error = false;
 
-bool cspl_parse_files(cspl_project *proj, int n_files, char **files)
+bool csplat_parse_files(csplat_project *proj, int n_files, char **files)
 {
   int i;
-  cspl_include *id;
+  csplat_include *id;
   char *file_name;
   int errors = true;
 
@@ -64,27 +64,27 @@ bool cspl_parse_files(cspl_project *proj, int n_files, char **files)
   {
     file_name = files[i];
 
-    if (!cspl_options_get_proj_name(proj->options))
-      cspl_options_set_proj_name(proj->options,
+    if (!csplat_options_get_proj_name(proj->options))
+      csplat_options_set_proj_name(proj->options,
                                  filename_to_project_name(file_name));
       
-    if (cspl_parse_file(proj, file_name))
+    if (csplat_parse_file(proj, file_name))
     {
       fprintf(stderr, "%s: ERROR parsing\n", file_name);
       goto exit;
     }
 
-      /* add file_name to cspl_includes to block further use of it */
+      /* add file_name to csplat_includes to block further use of it */
 
-    id = cspl_include_new();
+    id = csplat_include_new();
     if (!id) goto exit;
 
-    id->type = cspl_include_type_project;
+    id->type = csplat_include_type_project;
     id->path = strdup(file_name);
     id->parsed = true;
 
-    if (!proj->includes) proj->includes = cspl_includes_new();
-    cspl_includes_add(proj->includes, id);
+    if (!proj->includes) proj->includes = csplat_includes_new();
+    csplat_includes_add(proj->includes, id);
   }
 
     /*
@@ -118,7 +118,7 @@ exit:
   return errors;
 }
 
-bool cspl_parse_file(cspl_project *proj, char *file_name)
+bool csplat_parse_file(csplat_project *proj, char *file_name)
 {
   bool errors = true;
   size_t len;
@@ -161,7 +161,7 @@ bool cspl_parse_file(cspl_project *proj, char *file_name)
 
   fclose(f);
 
-  if (cspl_parse_buffer(proj, file_name, buf))
+  if (csplat_parse_buffer(proj, file_name, buf))
   {
     fprintf(stderr, "%s: ERROR parsing\n", file_name);
     goto exit;
@@ -175,14 +175,14 @@ exit:
   return errors;
 }
 
-bool cspl_parse_buffer(cspl_project *proj, char *file_name, char *s)
+bool csplat_parse_buffer(csplat_project *proj, char *file_name, char *s)
 {
   char *t = s;
-  cspl_include *id = NULL;
-  cspl_enum *ed = NULL;
-  cspl_union *un = NULL;
-  cspl_struct *st = NULL;
-  cspl_declaration *decl = NULL;
+  csplat_include *id = NULL;
+  csplat_enum *ed = NULL;
+  csplat_union *un = NULL;
+  csplat_struct *st = NULL;
+  csplat_declaration *decl = NULL;
   char *was;
   bool errors = true;
 
@@ -216,42 +216,42 @@ bool cspl_parse_buffer(cspl_project *proj, char *file_name, char *s)
 
     if (id)
     {
-      if (!proj->includes) proj->includes = cspl_includes_new();
-      if (!cspl_include_exists(proj->includes, id->path))
-        cspl_includes_add(proj->includes, id);
+      if (!proj->includes) proj->includes = csplat_includes_new();
+      if (!csplat_include_exists(proj->includes, id->path))
+        csplat_includes_add(proj->includes, id);
       else
       {
         fprintf(stderr,
                 "%s: WARNING - %s already included\n",
                 file_name,
                 id->path);
-        cspl_include_free(id);
+        csplat_include_free(id);
       }
     }
     else if (ed || un || st)
     {
       if (!proj->declarations)
-        proj->declarations = cspl_declarations_new();
+        proj->declarations = csplat_declarations_new();
       if (!proj->declarations) goto exit;
 
-      if (!cspl_declaration_exists(proj->declarations,
+      if (!csplat_declaration_exists(proj->declarations,
                               ed ? ed->name : un ? un->name : st->name))
       {
-        decl = cspl_declaration_new();
+        decl = csplat_declaration_new();
         if (!decl) goto exit;
 
-        if (ed) decl->type = cspl_declaration_type_enum;
-        else if (un) decl->type = cspl_declaration_type_union;
-        else if (st) decl->type = cspl_declaration_type_struct;
+        if (ed) decl->type = csplat_declaration_type_enum;
+        else if (un) decl->type = csplat_declaration_type_union;
+        else if (st) decl->type = csplat_declaration_type_struct;
 
         switch (decl->type)
         {
-          case cspl_declaration_type_enum: decl->en = ed; break;
-          case cspl_declaration_type_union: decl->un = un; break;
-          case cspl_declaration_type_struct: decl->st = st; break;
+          case csplat_declaration_type_enum: decl->en = ed; break;
+          case csplat_declaration_type_union: decl->un = un; break;
+          case csplat_declaration_type_struct: decl->st = st; break;
         }
 
-        cspl_declarations_add(proj->declarations, decl);
+        csplat_declarations_add(proj->declarations, decl);
       }
       else
       {
@@ -260,9 +260,9 @@ bool cspl_parse_buffer(cspl_project *proj, char *file_name, char *s)
                 file_name,
                 ed ? ed->name : un ? un->name : st->name);
 
-        if (ed) cspl_enum_free(ed);
-        else if (un) cspl_union_free(un);
-        else if (st) cspl_struct_free(st);
+        if (ed) csplat_enum_free(ed);
+        else if (un) csplat_union_free(un);
+        else if (st) csplat_struct_free(st);
       }
     }
 
@@ -305,7 +305,7 @@ void parse_comment(char **s)
   char *t;
   char *start;
   char *line = NULL;
-  cspl_comment *comment = NULL;
+  csplat_comment *comment = NULL;
 
   if (!s) goto exit;
   if (!*s) goto exit;
@@ -329,12 +329,12 @@ void parse_comment(char **s)
     line = strndup(start, t - start);
     if (!line) goto exit;
 
-    comment = cspl_comment_new();
+    comment = csplat_comment_new();
     if (!comment) goto exit;
 
-    cspl_comment_add_line(comment, line);
+    csplat_comment_add_line(comment, line);
 
-    cspl_comment_suspense_suspend(comment);
+    csplat_comment_suspense_suspend(comment);
   }
 
   *s = t;
@@ -354,7 +354,7 @@ void parse_block_comment(char **s)
   char *line = NULL;
   char *lines = NULL;
   bool first_line = true;
-  cspl_comment *comment = NULL;
+  csplat_comment *comment = NULL;
 
   if (!s) return;
 
@@ -383,7 +383,7 @@ void parse_block_comment(char **s)
 
     end_of_lines = start + strlen(lines);
 
-    comment = cspl_comment_new();
+    comment = csplat_comment_new();
     if (!comment) goto exit;
 
     while (start < end_of_lines)
@@ -402,7 +402,7 @@ void parse_block_comment(char **s)
       if (!line) break;
 
       if (!first_line || strlen(line))
-        cspl_comment_add_line(comment, line);
+        csplat_comment_add_line(comment, line);
 
       free(line);
 
@@ -411,7 +411,7 @@ void parse_block_comment(char **s)
       first_line = false;
     }
 
-    cspl_comment_suspense_suspend(comment);
+    csplat_comment_suspense_suspend(comment);
   }
 
   *s = t;
@@ -422,9 +422,9 @@ exit:
   return;
 }
 
-cspl_include *parse_include(char **s)
+csplat_include *parse_include(char **s)
 {
-  cspl_include *id = NULL;
+  csplat_include *id = NULL;
   char terminator = '\0';
   char *path = NULL;
   char addend[2];
@@ -461,7 +461,7 @@ cspl_include *parse_include(char **s)
   while (*t && (*t != terminator))
   {
     addend[0] = *t;
-    path = cspl_strapp(path, addend);
+    path = csplat_strapp(path, addend);
     ++t;
   }
  
@@ -474,19 +474,19 @@ cspl_include *parse_include(char **s)
   
   ++t;
 
-  id = cspl_include_new();
+  id = csplat_include_new();
   if (!id) goto exit;
 
   id->path = path;
-  id->type = (terminator == '"') ? cspl_include_type_local : cspl_include_type_system;
+  id->type = (terminator == '"') ? csplat_include_type_local : csplat_include_type_system;
 
-  if (id->type == cspl_include_type_local)
+  if (id->type == csplat_include_type_local)
   {
     ext = strrchr(path, '.');
     if (ext)
     {
       ++ext;
-      if (!strcmp(ext, "decl")) id->type = cspl_include_type_project;
+      if (!strcmp(ext, "decl")) id->type = csplat_include_type_project;
     }
   }
 
@@ -498,12 +498,12 @@ exit:
   return id;
 }
 
-cspl_enum *parse_enum(char **s)
+csplat_enum *parse_enum(char **s)
 {
-  cspl_enum *ed = NULL;
+  csplat_enum *ed = NULL;
   char *t = NULL;
   char *name = NULL;
-  cspl_comment *comment = NULL;
+  csplat_comment *comment = NULL;
 
   if (!s) goto exit;
   if (!*s) goto exit;
@@ -512,12 +512,12 @@ cspl_enum *parse_enum(char **s)
 
   parse_illumination(&t);
 
-  comment = cspl_comment_suspense_pending();
-  if (comment) comment = cspl_comment_dup(comment);
+  comment = csplat_comment_suspense_pending();
+  if (comment) comment = csplat_comment_dup(comment);
 
   if (!strncmp(t, "enum", 4))
   {
-    cspl_comment_suspense_clear();
+    csplat_comment_suspense_clear();
 
     t += 4;
 
@@ -530,26 +530,26 @@ cspl_enum *parse_enum(char **s)
 
     if (!parse_open_block(&t)) goto exit;
 
-    ed = cspl_enum_new();
+    ed = csplat_enum_new();
     if (!ed) goto exit;
     ed->name = name;
 
     parse_illumination(&t);
     if (!*t) goto exit;
 
-    ed->enumerations = parse_cspl_enumerations(&t);
+    ed->enumerations = parse_csplat_enumerations(&t);
   }
 
   parse_illumination(&t);
 
   if (!parse_close_block(&t))
   {
-    cspl_enum_free(ed);
+    csplat_enum_free(ed);
     ed = NULL;
     goto exit;
   }
 
-  cspl_comment_suspense_clear();
+  csplat_comment_suspense_clear();
 
   ed->comment = comment;
   comment = NULL;
@@ -558,29 +558,29 @@ cspl_enum *parse_enum(char **s)
 
   *s = t;
 
-  if (ed) fix_cspl_enumeration_values(ed->enumerations);
+  if (ed) fix_csplat_enumeration_values(ed->enumerations);
 
 exit:
-  if (comment) cspl_comment_free(comment);
+  if (comment) csplat_comment_free(comment);
 
   return ed;
 }
 
-cspl_enumerations *parse_cspl_enumerations(char **s)
+csplat_enumerations *parse_csplat_enumerations(char **s)
 {
-  cspl_enumerations *es = NULL;
-  cspl_enumeration *e;
+  csplat_enumerations *es = NULL;
+  csplat_enumeration *e;
   char *t;
 
   t = *s;
 
   parse_illumination(&t);
 
-  while ((e = parse_cspl_enumeration(&t)))
+  while ((e = parse_csplat_enumeration(&t)))
   {
-    if (!es) es = cspl_enumerations_new();
+    if (!es) es = csplat_enumerations_new();
     if (!es) goto exit;
-    cspl_enumerations_add(es, e);
+    csplat_enumerations_add(es, e);
   }
 
   parse_illumination(&t);
@@ -591,10 +591,10 @@ exit:
   return es;
 }
 
-cspl_enumeration *parse_cspl_enumeration(char **s)
+csplat_enumeration *parse_csplat_enumeration(char **s)
 {
-  cspl_enumeration *e = NULL;
-  cspl_comment *comment = NULL;
+  csplat_enumeration *e = NULL;
+  csplat_comment *comment = NULL;
   char *name;
   char *value;
   char *t;
@@ -608,7 +608,7 @@ cspl_enumeration *parse_cspl_enumeration(char **s)
   name = parse_identifier(&t);
   if (!name) goto exit;
 
-  e = cspl_enumeration_new();
+  e = csplat_enumeration_new();
   if (!e)
   {
     free(name);
@@ -637,7 +637,7 @@ cspl_enumeration *parse_cspl_enumeration(char **s)
 
   if ((*t != ',') && (*t != '}'))
   {
-    cspl_enumeration_free(e);
+    csplat_enumeration_free(e);
     e = NULL;
     goto exit;
   }
@@ -646,11 +646,11 @@ cspl_enumeration *parse_cspl_enumeration(char **s)
 
   parse_illumination(&t);
 
-  if ((comment = cspl_comment_suspense_pending()))
+  if ((comment = csplat_comment_suspense_pending()))
   {
-    comment = cspl_comment_dup(comment);
+    comment = csplat_comment_dup(comment);
     e->comment = comment;
-    cspl_comment_suspense_clear();
+    csplat_comment_suspense_clear();
   }
 
   *s = t;
@@ -659,12 +659,12 @@ exit:
   return e;
 }
 
-cspl_union *parse_union(char **s)
+csplat_union *parse_union(char **s)
 {
-  cspl_union *un = NULL;
+  csplat_union *un = NULL;
   char *t = NULL;
   char *name = NULL;
-  cspl_comment *comment = NULL;
+  csplat_comment *comment = NULL;
 
   if (!s) goto exit;
   if (!*s) goto exit;
@@ -673,12 +673,12 @@ cspl_union *parse_union(char **s)
 
   parse_illumination(&t);
 
-  comment = cspl_comment_suspense_pending();
-  if (comment) comment = cspl_comment_dup(comment);
+  comment = csplat_comment_suspense_pending();
+  if (comment) comment = csplat_comment_dup(comment);
 
   if (!strncmp(t, "union", 5))
   {
-    cspl_comment_suspense_clear();
+    csplat_comment_suspense_clear();
 
     t += 5;
 
@@ -691,26 +691,26 @@ cspl_union *parse_union(char **s)
 
     if (!parse_open_block(&t)) goto exit;
 
-    un = cspl_union_new();
+    un = csplat_union_new();
     if (!un) goto exit;
     un->name = name;
 
     parse_illumination(&t);
     if (!*t) goto exit;
 
-    un->members = parse_cspl_members(&t);
+    un->members = parse_csplat_members(&t);
   }
 
   parse_illumination(&t);
 
   if (!parse_close_block(&t))
   {
-    cspl_union_free(un);
+    csplat_union_free(un);
     un = NULL;
     goto exit;
   }
 
-  cspl_comment_suspense_clear();
+  csplat_comment_suspense_clear();
 
   un->comment = comment;
   comment = NULL;
@@ -723,12 +723,12 @@ exit:
   return un;
 }
 
-cspl_struct *parse_struct(char **s)
+csplat_struct *parse_struct(char **s)
 {
-  cspl_struct *st = NULL;
+  csplat_struct *st = NULL;
   char *t = NULL;
   char *name = NULL;
-  cspl_comment *comment = NULL;
+  csplat_comment *comment = NULL;
 
   if (!s) goto exit;
   if (!*s) goto exit;
@@ -737,12 +737,12 @@ cspl_struct *parse_struct(char **s)
 
   parse_illumination(&t);
 
-  comment = cspl_comment_suspense_pending();
-  if (comment) comment = cspl_comment_dup(comment);
+  comment = csplat_comment_suspense_pending();
+  if (comment) comment = csplat_comment_dup(comment);
 
   if (!strncmp(t, "struct", 6))
   {
-    cspl_comment_suspense_clear();
+    csplat_comment_suspense_clear();
 
     t += 6;
 
@@ -755,14 +755,14 @@ cspl_struct *parse_struct(char **s)
 
     if (!parse_open_block(&t)) goto exit;
 
-    st = cspl_struct_new();
+    st = csplat_struct_new();
     if (!st) goto exit;
     st->name = name;
 
     parse_illumination(&t);
     if (!*t) goto exit;
 
-    st->members = parse_cspl_members(&t);
+    st->members = parse_csplat_members(&t);
     if (!st->members)
     {
       fatal_error = true;
@@ -778,7 +778,7 @@ cspl_struct *parse_struct(char **s)
     goto exit;
   }
 
-  cspl_comment_suspense_clear();
+  csplat_comment_suspense_clear();
 
   st->comment = comment;
   comment = NULL;
@@ -790,28 +790,28 @@ cspl_struct *parse_struct(char **s)
 exit:
   if (fatal_error)
   {
-    cspl_struct_free(st);
+    csplat_struct_free(st);
     st = NULL;
   }
 
   return st;
 }
 
-cspl_members *parse_cspl_members(char **s)
+csplat_members *parse_csplat_members(char **s)
 {
-  cspl_members *ms = NULL;
-  cspl_member *m;
+  csplat_members *ms = NULL;
+  csplat_member *m;
   char *t;
 
   t = *s;
 
   parse_illumination(&t);
 
-  while ((m = parse_cspl_member(&t)))
+  while ((m = parse_csplat_member(&t)))
   {
-    if (!ms) ms = cspl_members_new();
+    if (!ms) ms = csplat_members_new();
     if (!ms) goto exit;
-    cspl_members_add(ms, m);
+    csplat_members_add(ms, m);
   }
 
   parse_illumination(&t);
@@ -822,16 +822,16 @@ exit:
   return ms;
 }
 
-cspl_member *parse_cspl_member(char **s)
+csplat_member *parse_csplat_member(char **s)
 {
-  cspl_member *m = NULL;
-  cspl_comment *comment = NULL;
+  csplat_member *m = NULL;
+  csplat_comment *comment = NULL;
   char *type_name;
   char *name = NULL;
   int n_pointers = 0;
   char *t;
-  cspl_arrays *as = NULL;
-  cspl_source_type source = cspl_source_type_primitive;
+  csplat_arrays *as = NULL;
+  csplat_source_type source = csplat_source_type_primitive;
 
   t = *s;
 
@@ -855,7 +855,7 @@ cspl_member *parse_cspl_member(char **s)
     name = parse_identifier(&t);
     if (!name) goto exit;
 
-    as = parse_cspl_arrays(&t);
+    as = parse_csplat_arrays(&t);
   }
 
   parse_illumination(&t);
@@ -864,7 +864,7 @@ cspl_member *parse_cspl_member(char **s)
 
   ++t;
 
-  m = cspl_member_new();
+  m = csplat_member_new();
   if (!m)
   {
     free(type_name);
@@ -882,11 +882,11 @@ cspl_member *parse_cspl_member(char **s)
 
   parse_illumination(&t);
 
-  if ((comment = cspl_comment_suspense_pending()))
+  if ((comment = csplat_comment_suspense_pending()))
   {
-    comment = cspl_comment_dup(comment);
+    comment = csplat_comment_dup(comment);
     m->comment = comment;
-    cspl_comment_suspense_clear();
+    csplat_comment_suspense_clear();
   }
 
   *s = t;
@@ -911,7 +911,7 @@ char *parse_identifier(char **s)
   if ((*t != '_') && !isalpha(*t)) goto exit;
 
   newch[0] = *t;
-  id = cspl_strapp(id, newch);
+  id = csplat_strapp(id, newch);
   if (!id) goto exit;
 
   ++t;
@@ -921,7 +921,7 @@ char *parse_identifier(char **s)
     if ((*t != '_') && !isalnum(*t)) break;
 
     newch[0] = *t;
-    id = cspl_strapp(id, newch);
+    id = csplat_strapp(id, newch);
     if (!id) goto exit;
 
     ++t;
@@ -951,7 +951,7 @@ char *parse_integer(char **s)
     if (!isdigit(*t)) break;
 
     newch[0] = *t;
-    integer = cspl_strapp(integer, newch);
+    integer = csplat_strapp(integer, newch);
     if (!integer) goto exit;
 
     ++t;
@@ -965,7 +965,7 @@ exit:
   return integer;
 }
 
-char *parse_type_name(char **s, cspl_source_type *type)
+char *parse_type_name(char **s, csplat_source_type *type)
 {
   char **type_words = NULL;
   char *type_name = NULL;
@@ -976,7 +976,7 @@ char *parse_type_name(char **s, cspl_source_type *type)
   t = *s;
   if (!*t) goto exit;
 
-  *type = cspl_source_type_primitive;
+  *type = csplat_source_type_primitive;
 
   parse_illumination(&t);
 
@@ -989,7 +989,7 @@ char *parse_type_name(char **s, cspl_source_type *type)
   }
   else
   {
-    *type = cspl_source_type_TBD;
+    *type = csplat_source_type_TBD;
     type_name = parse_identifier(&t);
     if (!type_name) goto exit;
   }
@@ -1662,21 +1662,21 @@ exit:
   return n_pointers;
 }
 
-cspl_arrays *parse_cspl_arrays(char **s)
+csplat_arrays *parse_csplat_arrays(char **s)
 {
-  cspl_arrays *as = NULL;
-  cspl_array *a;
+  csplat_arrays *as = NULL;
+  csplat_array *a;
   char *t;
 
   t = *s;
 
   parse_illumination(&t);
 
-  while ((a = parse_cspl_array(&t)))
+  while ((a = parse_csplat_array(&t)))
   {
-    if (!as) as = cspl_arrays_new();
+    if (!as) as = csplat_arrays_new();
     if (!as) goto exit;
-    cspl_arrays_add(as, a);
+    csplat_arrays_add(as, a);
   }
 
   *s = t;
@@ -1685,9 +1685,9 @@ exit:
   return as;
 }
 
-cspl_array *parse_cspl_array(char **s)
+csplat_array *parse_csplat_array(char **s)
 {
-  cspl_array *a = NULL;
+  csplat_array *a = NULL;
   char *value;
   char *t;
 
@@ -1714,7 +1714,7 @@ cspl_array *parse_cspl_array(char **s)
 
   *s = t;
 
-  a = cspl_array_new();
+  a = csplat_array_new();
   if (!a)
   {
     free(value);
@@ -1785,10 +1785,10 @@ exit:
   return found_it;
 }
 
-static void gather_includes(cspl_project *p)
+static void gather_includes(csplat_project *p)
 {
-  cspl_includes *is;
-  cspl_include *id;
+  csplat_includes *is;
+  csplat_include *id;
   int i;
   char *path;
   size_t len;
@@ -1806,9 +1806,9 @@ static void gather_includes(cspl_project *p)
   for (i = 0; i < is->n; i++)
   {
     id = is->include[i];
-    if ((id->type == cspl_include_type_project) && !id->parsed)
+    if ((id->type == csplat_include_type_project) && !id->parsed)
     {
-      path = find_path(cspl_options_get_include_directories(p->options),
+      path = find_path(csplat_options_get_include_directories(p->options),
                        id->path);
       if (!path) continue;
 
@@ -1844,7 +1844,7 @@ static void gather_includes(cspl_project *p)
 
       fclose(f);
 
-      if (cspl_parse_buffer(p, path, buf))
+      if (csplat_parse_buffer(p, path, buf))
       {
         fprintf(stderr, "%s: ERROR parsing\n", path);
         fatal_error = true;
@@ -1862,14 +1862,14 @@ exit:
   return;
 }
 
-static void assign_sources(cspl_project *p)
+static void assign_sources(csplat_project *p)
 {
   int i;
   int j;
-  cspl_declarations *ds;
-  cspl_declaration *d;
-  cspl_members *ms;
-  cspl_member *m;
+  csplat_declarations *ds;
+  csplat_declaration *d;
+  csplat_members *ms;
+  csplat_member *m;
 
   if (!p || !p->declarations) return;
 
@@ -1881,26 +1881,26 @@ static void assign_sources(cspl_project *p)
 
     switch (d->type)
     {
-      case cspl_declaration_type_enum: break;
+      case csplat_declaration_type_enum: break;
 
-      case cspl_declaration_type_union:
-      case cspl_declaration_type_struct:
+      case csplat_declaration_type_union:
+      case csplat_declaration_type_struct:
         switch (d->type)
         {
-          case cspl_declaration_type_union: ms = d->un->members; break;
-          case cspl_declaration_type_struct: ms = d->st->members; break;
+          case csplat_declaration_type_union: ms = d->un->members; break;
+          case csplat_declaration_type_struct: ms = d->st->members; break;
           default: break;
         }
 
         for (j = 0; j < ms->n; j++)
         {
           m = ms->member[j];
-          if (m->source == cspl_source_type_TBD)
+          if (m->source == csplat_source_type_TBD)
           {
             if (type_exists_in_project(p, m->type_name))
-              m->source = cspl_source_type_project;
+              m->source = csplat_source_type_project;
             else
-              m->source = cspl_source_type_external;
+              m->source = csplat_source_type_external;
           }
         }
 
@@ -1909,18 +1909,18 @@ static void assign_sources(cspl_project *p)
   }
 }
 
-static void expand_anonymous_members(cspl_project *p)
+static void expand_anonymous_members(csplat_project *p)
 {
-  cspl_declarations *ds;
-  cspl_declaration *d;
-  cspl_declaration *ref_d;
-  cspl_members *ms;
-  cspl_members *new_ms;
-  cspl_members *ref_ms;
-  cspl_member *m;
-  cspl_member *ref_m;
-  cspl_member *new_m;
-  cspl_struct *st;
+  csplat_declarations *ds;
+  csplat_declaration *d;
+  csplat_declaration *ref_d;
+  csplat_members *ms;
+  csplat_members *new_ms;
+  csplat_members *ref_ms;
+  csplat_member *m;
+  csplat_member *ref_m;
+  csplat_member *new_m;
+  csplat_struct *st;
   int i;
   int j;
   int start_again;
@@ -1945,7 +1945,7 @@ static void expand_anonymous_members(cspl_project *p)
     {
       switch (d->type)
       {
-        case cspl_declaration_type_struct:
+        case csplat_declaration_type_struct:
           st = d->st;
           ms = st->members;
           break;
@@ -1955,15 +1955,15 @@ static void expand_anonymous_members(cspl_project *p)
 
       if (!ms) goto outer;
 
-      m = cspl_members_find_anonymous(ms);
+      m = csplat_members_find_anonymous(ms);
       if (!m) goto outer;
 
-      ref_d = cspl_declarations_find(ds, m->type_name);
+      ref_d = csplat_declarations_find(ds, m->type_name);
       if (!ref_d) goto outer;
 
       switch (ref_d->type)
       {
-        case cspl_declaration_type_struct:
+        case csplat_declaration_type_struct:
           st = d->st;
           ms = st->members;
           break;
@@ -1982,34 +1982,34 @@ static void expand_anonymous_members(cspl_project *p)
       ref_ms = ref_d->un->members;
       if (!ref_ms) goto outer;
 
-      new_ms = cspl_members_new();
+      new_ms = csplat_members_new();
       if (!new_ms) goto outer;
 
       for (j = 0; j < ms->n; j++)
       {
         if (ms->member[j] == m) break;
-        new_m = cspl_member_dup(ms->member[j]);
+        new_m = csplat_member_dup(ms->member[j]);
         if (!new_m) break;
-        cspl_members_add(new_ms, new_m);
+        csplat_members_add(new_ms, new_m);
       }
       start_again = j + 1;
 
       for (j = 0; j < ref_ms->n; j++)
       {
         ref_m = ref_ms->member[j];
-        new_m = cspl_member_dup(ref_m);
+        new_m = csplat_member_dup(ref_m);
         if (!new_m) break;
-        cspl_members_add(new_ms, new_m);
+        csplat_members_add(new_ms, new_m);
       }
 
       for (j = start_again; j < ms->n; j++)
       {
         if (ms->member[j] == m) break;
-        new_m = cspl_member_dup(ms->member[j]);
+        new_m = csplat_member_dup(ms->member[j]);
         if (!new_m) break;
-        cspl_members_add(new_ms, new_m);
+        csplat_members_add(new_ms, new_m);
       }
-      cspl_members_free(d->un->members);
+      csplat_members_free(d->un->members);
       d->un->members = new_ms;
     }
 
@@ -2020,15 +2020,15 @@ exit:
   return;
 }
 
-static void synthesize_includes(cspl_project *p)
+static void synthesize_includes(csplat_project *p)
 {
-  cspl_declarations *ds = NULL;
-  cspl_declaration *d = NULL;
-  cspl_members *ms = NULL;
-  cspl_member *m = NULL;
-  cspl_includes **p_is = NULL;
-  cspl_include *incl = NULL;
-  cspl_options *opts;
+  csplat_declarations *ds = NULL;
+  csplat_declaration *d = NULL;
+  csplat_members *ms = NULL;
+  csplat_member *m = NULL;
+  csplat_includes **p_is = NULL;
+  csplat_include *incl = NULL;
+  csplat_options *opts;
   char *agg_name = NULL;
   char *include_name = NULL;
   int i;
@@ -2053,7 +2053,7 @@ static void synthesize_includes(cspl_project *p)
 
     switch (d->type)
     {
-      case cspl_declaration_type_union:
+      case csplat_declaration_type_union:
         if (d->un)
         {
           ms = d->un->members;
@@ -2062,7 +2062,7 @@ static void synthesize_includes(cspl_project *p)
         }
         break;
 
-      case cspl_declaration_type_struct:
+      case csplat_declaration_type_struct:
         if (d->st)
         {
           ms = d->st->members;
@@ -2085,28 +2085,28 @@ static void synthesize_includes(cspl_project *p)
 
       if (!strcmp(m->type_name, agg_name)) continue;
 
-      if (m->source == cspl_source_type_project)
+      if (m->source == csplat_source_type_project)
       {
-        include_name = cspl_strapp(include_name,
-                                   cspl_options_get_proj_name(opts));
-        include_name = cspl_strapp(include_name, "-");
-        include_name = cspl_strapp(include_name, m->type_name);
-        include_name = cspl_strapp(include_name, ".h");
-        if (cspl_include_exists(*p_is, include_name))
+        include_name = csplat_strapp(include_name,
+                                   csplat_options_get_proj_name(opts));
+        include_name = csplat_strapp(include_name, "-");
+        include_name = csplat_strapp(include_name, m->type_name);
+        include_name = csplat_strapp(include_name, ".h");
+        if (csplat_include_exists(*p_is, include_name))
         {
           free(include_name);
           include_name = NULL;
           continue;
         }
 
-        if (!*p_is) *p_is = cspl_includes_new();
+        if (!*p_is) *p_is = csplat_includes_new();
         if (!*p_is) break;
-        incl = cspl_include_new();
+        incl = csplat_include_new();
         if (!incl) break;
-        incl->type = cspl_include_type_project;
+        incl->type = csplat_include_type_project;
         incl->path = include_name;
         incl->parsed = true;
-        cspl_includes_add(*p_is, incl);
+        csplat_includes_add(*p_is, incl);
 
         include_name = NULL;
       }
@@ -2154,30 +2154,30 @@ exit:
   return is_stdint;
 }
 
-static bool has_anonymous_members(cspl_declaration *d)
+static bool has_anonymous_members(csplat_declaration *d)
 {
   bool result = false;
-  cspl_union *un = NULL;
-  cspl_struct *st = NULL;
-  cspl_members *ms = NULL;
-  cspl_member *m = NULL;
+  csplat_union *un = NULL;
+  csplat_struct *st = NULL;
+  csplat_members *ms = NULL;
+  csplat_member *m = NULL;
   int i;
 
   if (!d) goto exit;
 
   switch (d->type)
   {
-    case cspl_declaration_type_union:
+    case csplat_declaration_type_union:
       un = d->un;
       ms = un->members;
       break;
 
-    case cspl_declaration_type_struct:
+    case csplat_declaration_type_struct:
       st = d->st;
       ms = st->members;
       break;
 
-    case cspl_declaration_type_enum:
+    case csplat_declaration_type_enum:
     default:
       break;
   }
@@ -2187,7 +2187,7 @@ static bool has_anonymous_members(cspl_declaration *d)
   for (i = 0; i < ms->n; i++)
   {
     m = ms->member[i];
-    if (!m->name && (m->source == cspl_source_type_project))
+    if (!m->name && (m->source == csplat_source_type_project))
     {
       result = true;
       break;
@@ -2198,10 +2198,10 @@ exit:
   return result;
 }
 
-bool type_exists_in_project(cspl_project *p, char *type_name)
+bool type_exists_in_project(csplat_project *p, char *type_name)
 {
-  cspl_declarations *ds;
-  cspl_declaration *d;
+  csplat_declarations *ds;
+  csplat_declaration *d;
   char *name = NULL;
   int i;
 
@@ -2216,9 +2216,9 @@ bool type_exists_in_project(cspl_project *p, char *type_name)
 
     switch (d->type)
     {
-      case cspl_declaration_type_enum: name = d->en->name; break;
-      case cspl_declaration_type_union: name = d->un->name; break;
-      case cspl_declaration_type_struct: name = d->st->name; break;
+      case csplat_declaration_type_enum: name = d->en->name; break;
+      case csplat_declaration_type_union: name = d->un->name; break;
+      case csplat_declaration_type_struct: name = d->st->name; break;
     }
 
     if (name && !strcmp(name, type_name)) return true;
@@ -2227,9 +2227,9 @@ bool type_exists_in_project(cspl_project *p, char *type_name)
   return false;
 }
 
-void fix_cspl_enumeration_values(cspl_enumerations *es)
+void fix_csplat_enumeration_values(csplat_enumerations *es)
 {
-  cspl_enumeration *e;
+  csplat_enumeration *e;
   int count = 0;
   int i;
 
@@ -2272,7 +2272,7 @@ exit:
   return pname;
 }
 
-char *find_path(cspl_include_directories *id, char *name)
+char *find_path(csplat_include_directories *id, char *name)
 {
   char *path = NULL;
   int i;

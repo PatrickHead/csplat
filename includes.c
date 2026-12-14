@@ -4,24 +4,24 @@
 
 #include "includes.h"
 
-cspl_includes *cspl_includes_new(void)
+csplat_includes *csplat_includes_new(void)
 {
-  cspl_includes *is = NULL;
+  csplat_includes *is = NULL;
 
-  is = malloc(sizeof(cspl_includes));
-  if (is) memset(is, 0, sizeof(cspl_includes));
+  is = malloc(sizeof(csplat_includes));
+  if (is) memset(is, 0, sizeof(csplat_includes));
 
   return is;
 }
 
-void cspl_includes_free(cspl_includes *is)
+void csplat_includes_free(csplat_includes *is)
 {
   int i;
 
   if (!is) goto exit;
 
   for (i = 0; i < is->n; i++)
-    cspl_include_free(is->include[i]);
+    csplat_include_free(is->include[i]);
   if (is->include) free(is->include);
   free(is);
 
@@ -29,13 +29,13 @@ exit:
   return;
 }
 
-void cspl_includes_add(cspl_includes *is, cspl_include *id)
+void csplat_includes_add(csplat_includes *is, csplat_include *id)
 {
-  cspl_include **tmp;
+  csplat_include **tmp;
 
   if (!is || !id) goto exit;
 
-  tmp = realloc(is->include, sizeof(cspl_include *) * (is->n + 1));
+  tmp = realloc(is->include, sizeof(csplat_include *) * (is->n + 1));
   if (!tmp) goto exit;
   is->include = tmp;
 
@@ -47,7 +47,7 @@ exit:
   return;
 }
 
-bool cspl_include_exists(cspl_includes *is, const char *path)
+bool csplat_include_exists(csplat_includes *is, const char *path)
 {
   int i;
 

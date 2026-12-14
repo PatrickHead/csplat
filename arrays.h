@@ -3,17 +3,17 @@
 
 #include "array.h"
 
-typedef struct cspl_arrays cspl_arrays;
+typedef struct csplat_arrays csplat_arrays;
 
-struct cspl_arrays
+struct csplat_arrays
 {
   int n;
-  cspl_array **array;
+  csplat_array **array;
 };
 
-cspl_arrays *cspl_arrays_new(void);
-cspl_arrays *cspl_arrays_dup(cspl_arrays *as);
-void cspl_arrays_free(cspl_arrays *as);
-void cspl_arrays_add(cspl_arrays *as, cspl_array *a);
+csplat_arrays *csplat_arrays_new(void);
+csplat_arrays *csplat_arrays_dup(csplat_arrays *as);
+void csplat_arrays_free(csplat_arrays *as);
+void csplat_arrays_add(csplat_arrays *as, csplat_array *a);
 
 #endif // CSPL_ARRAYS_H

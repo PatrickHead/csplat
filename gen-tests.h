@@ -5,6 +5,6 @@
 
 #include "project.h"
 
-bool cspl_generate_tests(cspl_project *proj);
+bool csplat_generate_tests(csplat_project *proj);
 
 #endif // CSPL_GEN_TESTS_H

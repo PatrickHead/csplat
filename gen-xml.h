@@ -5,6 +5,6 @@
 
 #include "project.h"
 
-bool cspl_generate_xml(cspl_project *proj, cspl_declaration *decl);
+bool csplat_generate_xml(csplat_project *proj, csplat_declaration *decl);
 
 #endif // CSPL_GEN_XML_H

@@ -16,13 +16,13 @@
  */
 
 /**
- *  @file cspl_copyright.h
+ *  @file csplat_copyright.h
  *  @brief utility functions for copyright text included in generated code
  */
 
 #ifndef CSPL_COPYRIGHT_H
 #define CSPL_COPYRIGHT_H
 
-void cspl_copyright_emit(FILE *f, const char *text);
+void csplat_copyright_emit(FILE *f, const char *text);
 
 #endif //CSPL_COPYRIGHT_H

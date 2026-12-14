@@ -5,6 +5,6 @@
 
 #include "project.h"
 
-bool cspl_generate_list(cspl_project *proj, cspl_declaration *decl);
+bool csplat_generate_list(csplat_project *proj, csplat_declaration *decl);
 
 #endif // CSPL_GEN_LIST_H

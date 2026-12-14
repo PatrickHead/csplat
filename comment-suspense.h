@@ -3,11 +3,11 @@
 
 #include "comment.h"
 
-void cspl_comment_suspense_init(void);
-void cspl_comment_suspense_cleanup(void);
-void cspl_comment_suspense_clear(void);
+void csplat_comment_suspense_init(void);
+void csplat_comment_suspense_cleanup(void);
+void csplat_comment_suspense_clear(void);
 
-cspl_comment *cspl_comment_suspense_pending(void);
-void cspl_comment_suspense_suspend(cspl_comment *c);
+csplat_comment *csplat_comment_suspense_pending(void);
+void csplat_comment_suspense_suspend(csplat_comment *c);
 
 #endif // CSPL_COMMENT_SUSPENSE_H

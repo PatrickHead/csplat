@@ -20,14 +20,14 @@ int main(int argc, char **argv)
 {
   int rv = 0;
   struct stat st;
-  cspl_project *proj = NULL;
+  csplat_project *proj = NULL;
 
-  cspl_comment_suspense_init();
+  csplat_comment_suspense_init();
 
-  proj = cspl_project_new();
+  proj = csplat_project_new();
   if (!proj) goto exit;
 
-  proj->options = cspl_options_parse(argc, argv);
+  proj->options = csplat_options_parse(argc, argv);
   if (!proj->options)
   {
     usage();
@@ -35,7 +35,7 @@ int main(int argc, char **argv)
     goto exit;
   }
 
-  if (cspl_options_get_help_requested(proj->options))
+  if (csplat_options_get_help_requested(proj->options))
   {
     usage();
     rv = 1;
@@ -51,19 +51,19 @@ int main(int argc, char **argv)
     goto exit;
   }
 
-  if (cspl_parse_files(proj, argc - optind, &argv[optind]))
+  if (csplat_parse_files(proj, argc - optind, &argv[optind]))
   {
     rv = 1;
     fprintf(stderr, "csplat: ERROR parsing files\n");
     goto exit;
   }
 
-  if (cspl_options_get_dump(proj->options)) cspl_project_dump(proj, 0);
-  else cspl_generate(proj);
+  if (csplat_options_get_dump(proj->options)) csplat_project_dump(proj, 0);
+  else csplat_generate(proj);
 
 exit:
-  if (proj) cspl_project_free(proj);
-  cspl_comment_suspense_cleanup();
+  if (proj) csplat_project_free(proj);
+  csplat_comment_suspense_cleanup();
 
   return rv;
 }
@@ -71,7 +71,7 @@ exit:
 static void usage(void)
 {
   printf("csplat -h\n");
-  printf("csplat [-p <cspl_project-name>]\n"
+  printf("csplat [-p <csplat_project-name>]\n"
          "       [[-I <include-directory>] ...]\n"
          "       <decl file> ...\n");
 }

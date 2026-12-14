@@ -2,23 +2,23 @@
 
 #include "comment-suspense.h"
 
-static cspl_comment *pending = NULL;
+static csplat_comment *pending = NULL;
 
-void cspl_comment_suspense_init(void) { cspl_comment_suspense_clear(); }
+void csplat_comment_suspense_init(void) { csplat_comment_suspense_clear(); }
 
-void cspl_comment_suspense_cleanup(void) { cspl_comment_suspense_clear(); }
+void csplat_comment_suspense_cleanup(void) { csplat_comment_suspense_clear(); }
 
-void cspl_comment_suspense_clear(void)
+void csplat_comment_suspense_clear(void)
 {
-  cspl_comment_free(pending);
+  csplat_comment_free(pending);
   pending = NULL;
 }
 
-cspl_comment *cspl_comment_suspense_pending(void) { return pending; }
+csplat_comment *csplat_comment_suspense_pending(void) { return pending; }
 
-void cspl_comment_suspense_suspend(cspl_comment *c)
+void csplat_comment_suspense_suspend(csplat_comment *c)
 {
-  if (pending) cspl_comment_free(pending);
+  if (pending) csplat_comment_free(pending);
   pending = c;
 }
 

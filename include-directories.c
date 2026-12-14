@@ -3,17 +3,17 @@
 
 #include "include-directories.h"
 
-cspl_include_directories *cspl_include_directories_new(void)
+csplat_include_directories *csplat_include_directories_new(void)
 {
-  cspl_include_directories *ids = NULL;
+  csplat_include_directories *ids = NULL;
 
-  ids = malloc(sizeof(cspl_include_directories));
-  if (ids) memset(ids, 0, sizeof(cspl_include_directories));
+  ids = malloc(sizeof(csplat_include_directories));
+  if (ids) memset(ids, 0, sizeof(csplat_include_directories));
 
   return ids;
 }
 
-void cspl_include_directories_free(cspl_include_directories *ids)
+void csplat_include_directories_free(csplat_include_directories *ids)
 {
   int i;
 
@@ -27,7 +27,7 @@ exit:
   return;
 }
 
-void cspl_include_directories_add(cspl_include_directories *ids, char *d)
+void csplat_include_directories_add(csplat_include_directories *ids, char *d)
 {
   char **tmp;
 

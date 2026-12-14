@@ -23,12 +23,12 @@
  *        doxygen
  */
 
-bool cspl_generate(cspl_project *proj)
+bool csplat_generate(csplat_project *proj)
 {
   bool errors = true;
-  cspl_options *opts;
-  cspl_declarations *ds;
-  cspl_declaration *d;
+  csplat_options *opts;
+  csplat_declarations *ds;
+  csplat_declaration *d;
   int i;
 
   if (!proj || !proj->declarations || !proj->options) goto exit;
@@ -39,7 +39,7 @@ bool cspl_generate(cspl_project *proj)
   opts = proj->options;
   if (!opts) goto exit;
 
-  cspl_generate_output_directory(proj);
+  csplat_generate_output_directory(proj);
 
     /*
      *  generate code for each declaration
@@ -54,22 +54,22 @@ bool cspl_generate(cspl_project *proj)
        * always generate basic type code
        */
 
-    cspl_generate_declaration(proj, d);
+    csplat_generate_declaration(proj, d);
 
       /*
        * generate optional components
        */
 
-    if (cspl_options_get_gen_vector(opts)) cspl_generate_vector(proj, d);
-    if (cspl_options_get_gen_list(opts)) cspl_generate_list(proj, d);
-    if (cspl_options_get_gen_avl(opts)) cspl_generate_avl(proj, d);
-    if (cspl_options_get_gen_xml(opts)) cspl_generate_xml(proj, d);
-    if (cspl_options_get_gen_json(opts)) cspl_generate_json(proj, d);
+    if (csplat_options_get_gen_vector(opts)) csplat_generate_vector(proj, d);
+    if (csplat_options_get_gen_list(opts)) csplat_generate_list(proj, d);
+    if (csplat_options_get_gen_avl(opts)) csplat_generate_avl(proj, d);
+    if (csplat_options_get_gen_xml(opts)) csplat_generate_xml(proj, d);
+    if (csplat_options_get_gen_json(opts)) csplat_generate_json(proj, d);
   }
 
-  if (cspl_options_get_gen_dump(opts)) cspl_generate_dump(proj);
-  cspl_generate_tests(proj);
-  if (cspl_options_get_gen_makefile(opts)) cspl_generate_makefile(proj);
+  if (csplat_options_get_gen_dump(opts)) csplat_generate_dump(proj);
+  csplat_generate_tests(proj);
+  if (csplat_options_get_gen_makefile(opts)) csplat_generate_makefile(proj);
 
   errors = false;
   
@@ -77,10 +77,10 @@ exit:
   return errors;
 }
 
-bool cspl_generate_output_directory(cspl_project *proj)
+bool csplat_generate_output_directory(csplat_project *proj)
 {
   bool failed = true;
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!proj || !proj->options) goto exit;
 

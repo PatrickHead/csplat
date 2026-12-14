@@ -3,24 +3,24 @@
 
 #include "members.h"
 
-cspl_members *cspl_members_new(void)
+csplat_members *csplat_members_new(void)
 {
-  cspl_members *es = NULL;
+  csplat_members *es = NULL;
 
-  es = malloc(sizeof(cspl_members));
-  if (es) memset(es, 0, sizeof(cspl_members));
+  es = malloc(sizeof(csplat_members));
+  if (es) memset(es, 0, sizeof(csplat_members));
 
   return es;
 }
 
-void cspl_members_free(cspl_members *ms)
+void csplat_members_free(csplat_members *ms)
 {
   int i;
 
   if (!ms) goto exit;
 
   for (i = 0; ms->member && (i < ms->n); i++)
-    cspl_member_free(ms->member[i]);
+    csplat_member_free(ms->member[i]);
   if (ms->member) free(ms->member);
   free(ms);
 
@@ -28,13 +28,13 @@ exit:
   return;
 }
 
-void cspl_members_add(cspl_members *ms, cspl_member *m)
+void csplat_members_add(csplat_members *ms, csplat_member *m)
 {
-  cspl_member **tmp;
+  csplat_member **tmp;
 
   if (!ms || !m) goto exit;
 
-  tmp = realloc(ms->member, sizeof(cspl_member *) * (ms->n + 1));
+  tmp = realloc(ms->member, sizeof(csplat_member *) * (ms->n + 1));
   if (!tmp) goto exit;
   ms->member = tmp;
 
@@ -46,9 +46,9 @@ exit:
   return;
 }
 
-cspl_member *cspl_members_find_anonymous(cspl_members *ms)
+csplat_member *csplat_members_find_anonymous(csplat_members *ms)
 {
-  cspl_member *m = NULL;
+  csplat_member *m = NULL;
   int i;
 
   if (!ms) goto exit;

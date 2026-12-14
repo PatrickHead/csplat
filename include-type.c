@@ -2,43 +2,43 @@
 
 #include "include-type.h"
 
-const char *cspl_include_type_to_string(cspl_include_type type)
+const char *csplat_include_type_to_string(csplat_include_type type)
 {
   switch (type)
   {
-    case cspl_include_type_system:
-      return "cspl_include_type_system";
+    case csplat_include_type_system:
+      return "csplat_include_type_system";
       break;
 
-    case cspl_include_type_local:
-      return "cspl_include_type_local";
+    case csplat_include_type_local:
+      return "csplat_include_type_local";
       break;
 
-    case cspl_include_type_project:
-      return "cspl_include_type_project";
+    case csplat_include_type_project:
+      return "csplat_include_type_project";
       break;
   }
 
   return "[UNKNOWN]";
 }
 
-cspl_include_type cspl_include_type_from_string(const char *s)
+csplat_include_type csplat_include_type_from_string(const char *s)
 {
   if (!s) goto exit;
 
-  if (!strncasecmp(s, "cspl_include_type_system", 24) ||
+  if (!strncasecmp(s, "csplat_include_type_system", 24) ||
       !strncasecmp(s, "system", 6))
-    return cspl_include_type_system;
+    return csplat_include_type_system;
 
-  if (!strncasecmp(s, "cspl_include_type_local", 23) ||
+  if (!strncasecmp(s, "csplat_include_type_local", 23) ||
       !strncasecmp(s, "local", 5))
-    return cspl_include_type_local;
+    return csplat_include_type_local;
 
-  if (!strncasecmp(s, "cspl_include_type_project", 25) ||
+  if (!strncasecmp(s, "csplat_include_type_project", 25) ||
       !strncasecmp(s, "project", 7))
-    return cspl_include_type_project;
+    return csplat_include_type_project;
 
 exit:
-  return cspl_include_type_system;
+  return csplat_include_type_system;
 }
 

@@ -1,6 +1,6 @@
 #include "gen-avl.h"
 
-bool cspl_generate_avl(cspl_project *proj, cspl_declaration *decl)
+bool csplat_generate_avl(csplat_project *proj, csplat_declaration *decl)
 {
 return true;
 }

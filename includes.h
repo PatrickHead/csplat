@@ -5,17 +5,17 @@
 
 #include "include.h"
 
-typedef struct cspl_includes cspl_includes;
+typedef struct csplat_includes csplat_includes;
 
-struct cspl_includes
+struct csplat_includes
 {
   int n;
-  cspl_include **include;
+  csplat_include **include;
 };
 
-cspl_includes *cspl_includes_new(void);
-void cspl_includes_free(cspl_includes *is);
-void cspl_includes_add(cspl_includes *is, cspl_include *id);
-bool cspl_include_exists(cspl_includes *is, const char *path);
+csplat_includes *csplat_includes_new(void);
+void csplat_includes_free(csplat_includes *is);
+void csplat_includes_add(csplat_includes *is, csplat_include *id);
+bool csplat_include_exists(csplat_includes *is, const char *path);
 
 #endif // CSPL_INCLUDES_H

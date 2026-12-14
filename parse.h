@@ -24,8 +24,8 @@
 #include "strapp.h"
 #include "comment-suspense.h"
 
-bool cspl_parse_files(cspl_project *proj, int n_files, char **files);
-bool cspl_parse_file(cspl_project *proj, char *file_name);
-bool cspl_parse_buffer(cspl_project *proj, char *file_name, char *s);
+bool csplat_parse_files(csplat_project *proj, int n_files, char **files);
+bool csplat_parse_file(csplat_project *proj, char *file_name);
+bool csplat_parse_buffer(csplat_project *proj, char *file_name, char *s);
 
 #endif // CSPL_PARSE_H

@@ -3,19 +3,19 @@
 
 #include "declaration.h"
 
-typedef struct cspl_declarations cspl_declarations;
+typedef struct csplat_declarations csplat_declarations;
 
-struct cspl_declarations
+struct csplat_declarations
 {
   int n;
-  cspl_declaration **declaration;
+  csplat_declaration **declaration;
 };
 
-cspl_declarations *cspl_declarations_new(void);
-void cspl_declarations_free(cspl_declarations *ds);
-void cspl_declarations_add(cspl_declarations *ds, cspl_declaration *d);
-cspl_declaration *cspl_declarations_find(cspl_declarations *ds,
+csplat_declarations *csplat_declarations_new(void);
+void csplat_declarations_free(csplat_declarations *ds);
+void csplat_declarations_add(csplat_declarations *ds, csplat_declaration *d);
+csplat_declaration *csplat_declarations_find(csplat_declarations *ds,
                                          const char *name);
-bool cspl_declaration_exists(cspl_declarations *ds, const char *name);
+bool csplat_declaration_exists(csplat_declarations *ds, const char *name);
 
 #endif // CSPL_DECLARATIONS_H

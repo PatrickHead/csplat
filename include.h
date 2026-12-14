@@ -3,16 +3,16 @@
 
 #include "include-type.h"
 
-typedef struct cspl_include cspl_include;
+typedef struct csplat_include csplat_include;
 
-struct cspl_include
+struct csplat_include
 {
-  cspl_include_type type;
+  csplat_include_type type;
   char *path;
   bool parsed;
 };
 
-cspl_include *cspl_include_new(void);
-void cspl_include_free(cspl_include *id);
+csplat_include *csplat_include_new(void);
+void csplat_include_free(csplat_include *id);
 
 #endif // CSPL_INCLUDE_H

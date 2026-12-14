@@ -3,13 +3,13 @@
 
 typedef enum
 {
-  cspl_source_type_primitive,
-  cspl_source_type_external,
-  cspl_source_type_project,
-  cspl_source_type_TBD
-} cspl_source_type;
+  csplat_source_type_primitive,
+  csplat_source_type_external,
+  csplat_source_type_project,
+  csplat_source_type_TBD
+} csplat_source_type;
 
-const char *cspl_source_type_to_string(cspl_source_type type);
-cspl_source_type cspl_source_type_from_string(const char *s);
+const char *csplat_source_type_to_string(csplat_source_type type);
+csplat_source_type csplat_source_type_from_string(const char *s);
 
 #endif // CSPL_SOURCE_TYPE_H

@@ -4,17 +4,17 @@
 
 #include "include.h"
 
-cspl_include *cspl_include_new(void)
+csplat_include *csplat_include_new(void)
 {
-  cspl_include *id = NULL;
+  csplat_include *id = NULL;
 
-  id = malloc(sizeof(cspl_include));
-  if (id) memset(id, 0, sizeof(cspl_include));
+  id = malloc(sizeof(csplat_include));
+  if (id) memset(id, 0, sizeof(csplat_include));
 
   return id;
 }
 
-void cspl_include_free(cspl_include *id)
+void csplat_include_free(csplat_include *id)
 {
   if (!id) return;
   if (id->path) free(id->path);

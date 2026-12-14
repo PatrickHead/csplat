@@ -5,6 +5,6 @@
 
 #include "project.h"
 
-bool cspl_generate_dump(cspl_project *proj);
+bool csplat_generate_dump(csplat_project *proj);
 
 #endif // CSPL_GEN_DUMP_H

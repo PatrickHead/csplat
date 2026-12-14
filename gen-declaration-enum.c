@@ -22,37 +22,37 @@ typedef enum
   file_type_source
 } file_type;
 
-static char *header_name(cspl_project *p, cspl_enum *en);
-static char *type_name(cspl_project *p, cspl_enum *en);
+static char *header_name(csplat_project *p, csplat_enum *en);
+static char *type_name(csplat_project *p, csplat_enum *en);
 
-static void header(cspl_project *p, cspl_enum *en);
-static void source(cspl_project *p, cspl_enum *en);
+static void header(csplat_project *p, csplat_enum *en);
+static void source(csplat_project *p, csplat_enum *en);
 
-static void emit_header_annotation(FILE *f, cspl_project *p, cspl_enum *en);
-static void emit_header_includes(FILE *f, cspl_project *p, cspl_enum *en);
-static void emit_header_prototypes(FILE *f, cspl_project *p, cspl_enum *en);
-static void emit_header_typedef(FILE *f, cspl_project *p, cspl_enum *en);
-static void emit_header_enum(FILE *f, cspl_project *p, cspl_enum *en);
-static void emit_header_enumerations(FILE *f, cspl_project *p, cspl_enum *en);
+static void emit_header_annotation(FILE *f, csplat_project *p, csplat_enum *en);
+static void emit_header_includes(FILE *f, csplat_project *p, csplat_enum *en);
+static void emit_header_prototypes(FILE *f, csplat_project *p, csplat_enum *en);
+static void emit_header_typedef(FILE *f, csplat_project *p, csplat_enum *en);
+static void emit_header_enum(FILE *f, csplat_project *p, csplat_enum *en);
+static void emit_header_enumerations(FILE *f, csplat_project *p, csplat_enum *en);
 static void emit_header_enumeration(FILE *f,
-                                    cspl_project *p,
-                                    cspl_enum *en,
-                                    cspl_enumeration *m,
+                                    csplat_project *p,
+                                    csplat_enum *en,
+                                    csplat_enumeration *m,
                                     bool more);
 
-static void emit_source_annotation(FILE *f, cspl_project *p, cspl_enum *en);
-static void emit_source_includes(FILE *f, cspl_project *p, cspl_enum *en);
-static void emit_source_functions(FILE *f, cspl_project *p, cspl_enum *en);
+static void emit_source_annotation(FILE *f, csplat_project *p, csplat_enum *en);
+static void emit_source_includes(FILE *f, csplat_project *p, csplat_enum *en);
+static void emit_source_functions(FILE *f, csplat_project *p, csplat_enum *en);
 static void emit_source_to_string_function(FILE *f,
-                                           cspl_project *p,
-                                           cspl_enum *en);
+                                           csplat_project *p,
+                                           csplat_enum *en);
 static void emit_source_from_string_function(FILE *f,
-                                             cspl_project *p,
-                                             cspl_enum *en);
+                                             csplat_project *p,
+                                             csplat_enum *en);
 
-static char *make_file_name(cspl_project *p, cspl_enum *en, file_type ft);
+static char *make_file_name(csplat_project *p, csplat_enum *en, file_type ft);
 
-bool cspl_generate_declaration_enum(cspl_project *proj, cspl_enum *en)
+bool csplat_generate_declaration_enum(csplat_project *proj, csplat_enum *en)
 {
   bool errors = true;
 
@@ -65,10 +65,10 @@ exit:
   return errors;
 }
 
-static char *header_name(cspl_project *p, cspl_enum *en)
+static char *header_name(csplat_project *p, csplat_enum *en)
 {
   char *hn = NULL;
-  cspl_options *opts;
+  csplat_options *opts;
   char *s;
 
   if (!p || !en) goto exit;
@@ -76,10 +76,10 @@ static char *header_name(cspl_project *p, cspl_enum *en)
   opts = p->options;
   if (!opts) goto exit;
 
-  hn = cspl_strapp(hn, cspl_options_get_proj_name(opts));
-  hn = cspl_strapp(hn, "_");
-  hn = cspl_strapp(hn, en->name);
-  hn = cspl_strapp(hn, "_h");
+  hn = csplat_strapp(hn, csplat_options_get_proj_name(opts));
+  hn = csplat_strapp(hn, "_");
+  hn = csplat_strapp(hn, en->name);
+  hn = csplat_strapp(hn, "_h");
 
   s = hn;
   while (*s)
@@ -92,9 +92,9 @@ exit:
   return hn;
 }
 
-static char *type_name(cspl_project *p, cspl_enum *en)
+static char *type_name(csplat_project *p, csplat_enum *en)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *tn = NULL;
 
   if (!p || !en) goto exit;
@@ -102,20 +102,20 @@ static char *type_name(cspl_project *p, cspl_enum *en)
   opts = p->options;
   if (!opts) goto exit;
 
-  tn = cspl_strapp(tn, cspl_options_get_proj_name(opts));
-  tn = cspl_strapp(tn, "_");
-  tn = cspl_strapp(tn, en->name);
-  tn = cspl_strapp(tn, "_type");
+  tn = csplat_strapp(tn, csplat_options_get_proj_name(opts));
+  tn = csplat_strapp(tn, "_");
+  tn = csplat_strapp(tn, en->name);
+  tn = csplat_strapp(tn, "_type");
 
 exit:
   return tn;
 }
 
-static void header(cspl_project *p, cspl_enum *en)
+static void header(csplat_project *p, csplat_enum *en)
 {
   char *out_name = NULL;
   char *tmp;
-  cspl_options *opts;
+  csplat_options *opts;
   FILE *outf = NULL;
   char *hn = NULL;
 
@@ -127,9 +127,9 @@ static void header(cspl_project *p, cspl_enum *en)
   tmp = make_file_name(p, en, file_type_header);
   if (!tmp) goto exit;
 
-  out_name = cspl_strapp(out_name, cspl_options_get_output_dir(opts));
-  out_name = cspl_strapp(out_name, "/");
-  out_name = cspl_strapp(out_name, tmp);
+  out_name = csplat_strapp(out_name, csplat_options_get_output_dir(opts));
+  out_name = csplat_strapp(out_name, "/");
+  out_name = csplat_strapp(out_name, tmp);
   free(tmp);
 
   outf = fopen(out_name, "wb");
@@ -137,17 +137,17 @@ static void header(cspl_project *p, cspl_enum *en)
 
   hn = header_name(p, en);
 
-  cspl_copyright_emit(outf, cspl_options_get_copyright(opts));
+  csplat_copyright_emit(outf, csplat_options_get_copyright(opts));
 
-  cspl_license_emit(outf, cspl_options_get_license_type(opts));
+  csplat_license_emit(outf, csplat_options_get_license_type(opts));
 
   emit_header_annotation(outf, p, en);
 
-  cspl_header_emit_guard_start(outf, hn);
+  csplat_header_emit_guard_start(outf, hn);
 
   emit_header_includes(outf, p, en);
 
-  cspl_header_emit_cpp_compat_start(outf, p);
+  csplat_header_emit_cpp_compat_start(outf, p);
 
   emit_header_typedef(outf, p, en);
 
@@ -155,9 +155,9 @@ static void header(cspl_project *p, cspl_enum *en)
 
   emit_header_prototypes(outf, p, en);
 
-  cspl_header_emit_cpp_compat_end(outf, p);
+  csplat_header_emit_cpp_compat_end(outf, p);
 
-  cspl_header_emit_guard_end(outf, hn);
+  csplat_header_emit_guard_end(outf, hn);
 
 exit:
   if (out_name) free(out_name);
@@ -167,11 +167,11 @@ exit:
   return;
 }
 
-static void source(cspl_project *p, cspl_enum *en)
+static void source(csplat_project *p, csplat_enum *en)
 {
   char *out_name = NULL;
   char *tmp;
-  cspl_options *opts;
+  csplat_options *opts;
   FILE *outf = NULL;
   char *hn = NULL;
 
@@ -183,17 +183,17 @@ static void source(cspl_project *p, cspl_enum *en)
   tmp = make_file_name(p, en, file_type_source);
   if (!tmp) goto exit;
 
-  out_name = cspl_strapp(out_name, cspl_options_get_output_dir(opts));
-  out_name = cspl_strapp(out_name, "/");
-  out_name = cspl_strapp(out_name, tmp);
+  out_name = csplat_strapp(out_name, csplat_options_get_output_dir(opts));
+  out_name = csplat_strapp(out_name, "/");
+  out_name = csplat_strapp(out_name, tmp);
   free(tmp);
 
   outf = fopen(out_name, "wb");
   if (!outf) goto exit;
 
-  cspl_copyright_emit(outf, cspl_options_get_copyright(opts));
+  csplat_copyright_emit(outf, csplat_options_get_copyright(opts));
 
-  cspl_license_emit(outf, cspl_options_get_license_type(opts));
+  csplat_license_emit(outf, csplat_options_get_license_type(opts));
 
   emit_source_annotation(outf, p, en);
 
@@ -209,9 +209,9 @@ exit:
   return;
 }
 
-static void emit_header_annotation(FILE *f, cspl_project *p, cspl_enum *en)
+static void emit_header_annotation(FILE *f, csplat_project *p, csplat_enum *en)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *file_name = NULL;
 
   if (!f || !p || !en) goto exit;
@@ -221,9 +221,9 @@ static void emit_header_annotation(FILE *f, cspl_project *p, cspl_enum *en)
 
   file_name = make_file_name(p, en, file_type_source);
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
       if (!file_name) break;
 
       fprintf(f, "/**\n");
@@ -232,7 +232,7 @@ static void emit_header_annotation(FILE *f, cspl_project *p, cspl_enum *en)
       fprintf(f, " *  @brief module providing enum <i>%s_%s_type</i> and "
                  "functions to convert\n"
                  " *  enumerations to and from a string.\n",
-                 cspl_options_get_proj_name(opts),
+                 csplat_options_get_proj_name(opts),
                  en->name);
       fprintf(f, " *\n");
       fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
@@ -240,9 +240,9 @@ static void emit_header_annotation(FILE *f, cspl_project *p, cspl_enum *en)
       fprintf(f, "\n");
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
       fprintf(f, "/*\n");
       fprintf(f, " *  %s\n", file_name);
@@ -250,7 +250,7 @@ static void emit_header_annotation(FILE *f, cspl_project *p, cspl_enum *en)
       fprintf(f, " *  module providing enum <i>%s_%s_type</i> and functions to "
                  "convert enumerations\n"
                  " *  to and from a string.\n",
-                 cspl_options_get_proj_name(opts),
+                 csplat_options_get_proj_name(opts),
                  en->name);
       fprintf(f, " *\n");
       fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
@@ -269,10 +269,10 @@ exit:
    *  for enum headers, then includes are simply the non-project includes
    */
 
-static void emit_header_includes(FILE *f, cspl_project *p, cspl_enum *en)
+static void emit_header_includes(FILE *f, csplat_project *p, csplat_enum *en)
 {
-  cspl_includes *incls;
-  cspl_include *incl;
+  csplat_includes *incls;
+  csplat_include *incl;
   bool did_one = false;
   int i;
 
@@ -286,17 +286,17 @@ static void emit_header_includes(FILE *f, cspl_project *p, cspl_enum *en)
     incl = incls->include[i];
     switch (incl->type)
     {
-      case cspl_include_type_system:
+      case csplat_include_type_system:
         fprintf(f, "#include <%s>\n", incl->path);
         did_one = true;
         break;
 
-      case cspl_include_type_local:
+      case csplat_include_type_local:
         fprintf(f, "#include \"%s\"\n", incl->path);
         did_one = true;
         break;
 
-      case cspl_include_type_project: break;
+      case csplat_include_type_project: break;
     }
   }
 
@@ -306,9 +306,9 @@ exit:
   return;
 }
 
-static void emit_header_prototypes(FILE *f, cspl_project *p, cspl_enum *en)
+static void emit_header_prototypes(FILE *f, csplat_project *p, csplat_enum *en)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *tn;
 
   if (!f || !p || !en) goto exit;
@@ -336,9 +336,9 @@ exit:
   return;
 }
 
-static void emit_header_typedef(FILE *f, cspl_project *p, cspl_enum *en)
+static void emit_header_typedef(FILE *f, csplat_project *p, csplat_enum *en)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *tn = NULL;
 
   if (!f || !p || !en) goto exit;
@@ -349,9 +349,9 @@ static void emit_header_typedef(FILE *f, cspl_project *p, cspl_enum *en)
   tn = type_name(p, en);
   if (!tn) goto exit;
   
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f, "   *  typedef enum %s %s\n", tn, tn);
@@ -362,9 +362,9 @@ static void emit_header_typedef(FILE *f, cspl_project *p, cspl_enum *en)
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -385,9 +385,9 @@ exit:
   return;
 }
 
-static void emit_header_enum(FILE *f, cspl_project *p, cspl_enum *en)
+static void emit_header_enum(FILE *f, csplat_project *p, csplat_enum *en)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *tn = NULL;
   int i;
 
@@ -401,9 +401,9 @@ static void emit_header_enum(FILE *f, cspl_project *p, cspl_enum *en)
   
   if (en->comment)
   {
-    switch (cspl_options_get_annotation_type(opts))
+    switch (csplat_options_get_annotation_type(opts))
     {
-      case cspl_annotation_type_doxygen:
+      case csplat_annotation_type_doxygen:
         fprintf(f, "  /**\n");
         fprintf(f, "   *  @enum %s\n", tn);
         fprintf(f, "   *\n");
@@ -415,9 +415,9 @@ static void emit_header_enum(FILE *f, cspl_project *p, cspl_enum *en)
         fprintf(f, "\n");
         break;
 
-      case cspl_annotation_type_none: break;
+      case csplat_annotation_type_none: break;
 
-      case cspl_annotation_type_plain:
+      case csplat_annotation_type_plain:
       default:
         fprintf(f, "  /*\n");
         fprintf(f, "   *  enum %s\n", tn);
@@ -445,11 +445,11 @@ exit:
   return;
 }
 
-static void emit_header_enumerations(FILE *f, cspl_project *p, cspl_enum *en)
+static void emit_header_enumerations(FILE *f, csplat_project *p, csplat_enum *en)
 {
   int i;
-  cspl_enumerations *es;
-  cspl_enumeration *e;
+  csplat_enumerations *es;
+  csplat_enumeration *e;
 
   if (!f || !p || !en) goto exit;
 
@@ -468,13 +468,13 @@ exit:
 }
 
 static void emit_header_enumeration(FILE *f,
-                                    cspl_project *p,
-                                    cspl_enum *en,
-                                    cspl_enumeration *m,
+                                    csplat_project *p,
+                                    csplat_enum *en,
+                                    csplat_enumeration *m,
                                     bool more)
 {
   char *tn;
-  cspl_options *opts;
+  csplat_options *opts;
   int en_len;
   char *comment = NULL;
 
@@ -495,22 +495,22 @@ static void emit_header_enumeration(FILE *f,
 
   if (m->comment)
   {
-    switch (cspl_options_get_annotation_type(opts))
+    switch (csplat_options_get_annotation_type(opts))
     {
-      case cspl_annotation_type_doxygen:
+      case csplat_annotation_type_doxygen:
         comment = format_comment_lines(m->comment,
                                        en_len,
-                                       cspl_annotation_type_doxygen);
+                                       csplat_annotation_type_doxygen);
         fprintf(f, comment);
         break;
 
-      case cspl_annotation_type_none: break;
+      case csplat_annotation_type_none: break;
 
-      case cspl_annotation_type_plain:
+      case csplat_annotation_type_plain:
       default:
         comment = format_comment_lines(m->comment,
                                        en_len,
-                                       cspl_annotation_type_plain);
+                                       csplat_annotation_type_plain);
         fprintf(f, comment);
         break;
     }
@@ -523,9 +523,9 @@ exit:
   return;
 }
 
-static void emit_source_annotation(FILE *f, cspl_project *p, cspl_enum *en)
+static void emit_source_annotation(FILE *f, csplat_project *p, csplat_enum *en)
 {
-  cspl_options *opts;
+  csplat_options *opts;
   char *file_name = NULL;
 
   if (!f || !p || !en) goto exit;
@@ -535,9 +535,9 @@ static void emit_source_annotation(FILE *f, cspl_project *p, cspl_enum *en)
 
   file_name = make_file_name(p, en, file_type_source);
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
       if (!file_name) break;
 
       fprintf(f, "/**\n");
@@ -546,7 +546,7 @@ static void emit_source_annotation(FILE *f, cspl_project *p, cspl_enum *en)
       fprintf(f, " *  @brief module providing enum <i>%s_%s_type</i> and "
                  "functions to convert\n"
                  " *  enumerations to and from a string.\n",
-                 cspl_options_get_proj_name(opts),
+                 csplat_options_get_proj_name(opts),
                  en->name);
       fprintf(f, " *\n");
       fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
@@ -554,8 +554,8 @@ static void emit_source_annotation(FILE *f, cspl_project *p, cspl_enum *en)
       fprintf(f, "\n");
       break;
 
-    case cspl_annotation_type_plain:
-    case cspl_annotation_type_none:
+    case csplat_annotation_type_plain:
+    case csplat_annotation_type_none:
     default:
       fprintf(f, "/*\n");
       fprintf(f, " *  %s\n", file_name);
@@ -563,7 +563,7 @@ static void emit_source_annotation(FILE *f, cspl_project *p, cspl_enum *en)
       fprintf(f, " *  module providing enum <i>%s_%s_type</i> and functions to "
                  "convert enumerations\n"
                  " *  to and from a string.\n",
-                 cspl_options_get_proj_name(opts),
+                 csplat_options_get_proj_name(opts),
                  en->name);
       fprintf(f, " *\n");
       fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
@@ -578,10 +578,10 @@ exit:
   return;
 }
 
-static void emit_source_includes(FILE *f, cspl_project *p, cspl_enum *en)
+static void emit_source_includes(FILE *f, csplat_project *p, csplat_enum *en)
 {
-  cspl_includes *incls;
-  cspl_include *incl;
+  csplat_includes *incls;
+  csplat_include *incl;
   char *hn = NULL;
   int i;
 
@@ -598,7 +598,7 @@ static void emit_source_includes(FILE *f, cspl_project *p, cspl_enum *en)
     incl = incls->include[i];
     switch (incl->type)
     {
-      case cspl_include_type_system:
+      case csplat_include_type_system:
         fprintf(f, "#include <%s>\n", incl->path);
         break;
       default: break;
@@ -616,7 +616,7 @@ static void emit_source_includes(FILE *f, cspl_project *p, cspl_enum *en)
     incl = incls->include[i];
     switch (incl->type)
     {
-      case cspl_include_type_local:
+      case csplat_include_type_local:
         fprintf(f, "#include \"%s\"\n", incl->path);
         break;
       default: break;
@@ -634,7 +634,7 @@ exit:
   return;
 }
 
-static void emit_source_functions(FILE *f, cspl_project *p, cspl_enum *en)
+static void emit_source_functions(FILE *f, csplat_project *p, csplat_enum *en)
 {
   if (!f || !p || !en) goto exit;
 
@@ -647,13 +647,13 @@ exit:
 }
 
 static void emit_source_to_string_function(FILE *f,
-                                           cspl_project *p,
-                                           cspl_enum *en)
+                                           csplat_project *p,
+                                           csplat_enum *en)
 {
   char *tn = NULL;
-  cspl_enumerations *es;
-  cspl_enumeration *e;
-  cspl_options *opts = NULL;
+  csplat_enumerations *es;
+  csplat_enumeration *e;
+  csplat_options *opts = NULL;
   int i;
 
   if (!f || !p || !en) goto exit;
@@ -668,9 +668,9 @@ static void emit_source_to_string_function(FILE *f,
      *  emit function annotation, if any
      */
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f, "   *  @fn const char *%s_to_string(%s type)\n", tn, tn);
@@ -685,9 +685,9 @@ static void emit_source_to_string_function(FILE *f,
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /*\n");
@@ -740,13 +740,13 @@ exit:
 }
 
 static void emit_source_from_string_function(FILE *f,
-                                             cspl_project *p,
-                                             cspl_enum *en)
+                                             csplat_project *p,
+                                             csplat_enum *en)
 {
   char *tn = NULL;
-  cspl_enumerations *es;
-  cspl_enumeration *e;
-  cspl_options *opts = NULL;
+  csplat_enumerations *es;
+  csplat_enumeration *e;
+  csplat_options *opts = NULL;
   int i;
 
   if (!f || !p || !en) goto exit;
@@ -761,9 +761,9 @@ static void emit_source_from_string_function(FILE *f,
      *  emit function annotation, if any
      */
 
-  switch (cspl_options_get_annotation_type(opts))
+  switch (csplat_options_get_annotation_type(opts))
   {
-    case cspl_annotation_type_doxygen:
+    case csplat_annotation_type_doxygen:
 
       fprintf(f, "  /**\n");
       fprintf(f, "   *  @fn %s %s_from_string(const char *s)\n", tn, tn);
@@ -780,9 +780,9 @@ static void emit_source_from_string_function(FILE *f,
 
       break;
 
-    case cspl_annotation_type_none: break;
+    case csplat_annotation_type_none: break;
 
-    case cspl_annotation_type_plain:
+    case csplat_annotation_type_plain:
     default:
 
       fprintf(f, "  /**\n");
@@ -836,23 +836,23 @@ exit:
   return;
 }
 
-static char *make_file_name(cspl_project *p, cspl_enum *en, file_type ft)
+static char *make_file_name(csplat_project *p, csplat_enum *en, file_type ft)
 {
   char *file_name = NULL;
-  cspl_options *opts;
+  csplat_options *opts;
 
   if (!p || !en) goto exit;
 
   opts = p->options;
   if (!opts) goto exit;
 
-  file_name = cspl_strapp(file_name, cspl_options_get_proj_name(opts));
-  file_name = cspl_strapp(file_name, "-");
-  file_name = cspl_strapp(file_name, en->name);
+  file_name = csplat_strapp(file_name, csplat_options_get_proj_name(opts));
+  file_name = csplat_strapp(file_name, "-");
+  file_name = csplat_strapp(file_name, en->name);
   switch (ft)
   {
-    case file_type_header: file_name = cspl_strapp(file_name, ".h"); break;
-    case file_type_source: file_name = cspl_strapp(file_name, ".c"); break;
+    case file_type_header: file_name = csplat_strapp(file_name, ".h"); break;
+    case file_type_source: file_name = csplat_strapp(file_name, ".c"); break;
   }
 
 exit:

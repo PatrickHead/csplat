@@ -39,7 +39,7 @@
   * @return pointer to newly formed string
   */
 
-char *cspl_strapp(char *s1, char *s2)
+char *csplat_strapp(char *s1, char *s2)
 {
   int len1, len2;
   char *tmp;

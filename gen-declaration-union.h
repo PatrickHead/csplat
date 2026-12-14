@@ -6,6 +6,6 @@
 #include "project.h"
 #include "union.h"
 
-bool cspl_generate_declaration_union(cspl_project *proj, cspl_union *un);
+bool csplat_generate_declaration_union(csplat_project *proj, csplat_union *un);
 
 #endif // CSPL_GEN_DECLARATION_UNION_H

@@ -3,22 +3,22 @@
 
 #include "enum.h"
 
-cspl_enum *cspl_enum_new(void)
+csplat_enum *csplat_enum_new(void)
 {
-  cspl_enum *e = NULL;
+  csplat_enum *e = NULL;
 
-  e = malloc(sizeof(cspl_enum));
-  if (e) memset(e, 0, sizeof(cspl_enum));
+  e = malloc(sizeof(csplat_enum));
+  if (e) memset(e, 0, sizeof(csplat_enum));
 
   return e;
 }
 
-void cspl_enum_free(cspl_enum *e)
+void csplat_enum_free(csplat_enum *e)
 {
   if (!e) return;
   if (e->name) free(e->name);
-  if (e->comment) cspl_comment_free(e->comment);
-  if (e->enumerations) cspl_enumerations_free(e->enumerations);
+  if (e->comment) csplat_comment_free(e->comment);
+  if (e->enumerations) csplat_enumerations_free(e->enumerations);
   free(e);
 }
 

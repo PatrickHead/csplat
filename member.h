@@ -7,25 +7,25 @@
 #include "arrays.h"
 #include "comment.h"
 
-typedef struct cspl_member cspl_member;
+typedef struct csplat_member csplat_member;
 
-struct cspl_member
+struct csplat_member
 {
   char *type_name;
   char *name;
-  cspl_source_type source;
+  csplat_source_type source;
   int n_pointers;
-  cspl_arrays *arrays;
-  cspl_comment *comment;
+  csplat_arrays *arrays;
+  csplat_comment *comment;
   bool has_stdbool;
   bool has_stdint;
 };
 
-cspl_member *cspl_member_new(void);
-cspl_member *cspl_member_dup(cspl_member *m);
-void cspl_member_free(cspl_member *m);
-char *cspl_member_variable_decl(cspl_member *m);
-char *cspl_member_parameter_decl(cspl_member *m);
-char *cspl_member_anonymous_parameter_decl(cspl_member *m);
+csplat_member *csplat_member_new(void);
+csplat_member *csplat_member_dup(csplat_member *m);
+void csplat_member_free(csplat_member *m);
+char *csplat_member_variable_decl(csplat_member *m);
+char *csplat_member_parameter_decl(csplat_member *m);
+char *csplat_member_anonymous_parameter_decl(csplat_member *m);
 
 #endif // CSPL_MEMBER_H

@@ -6,6 +6,6 @@
 #include "project.h"
 #include "enum.h"
 
-bool cspl_generate_declaration_enum(cspl_project *proj, cspl_enum *en);
+bool csplat_generate_declaration_enum(csplat_project *proj, csplat_enum *en);
 
 #endif // CSPL_GEN_DECLARATION_ENUM_H

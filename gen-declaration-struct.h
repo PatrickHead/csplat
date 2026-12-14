@@ -6,6 +6,6 @@
 #include "project.h"
 #include "struct.h"
 
-bool cspl_generate_declaration_struct(cspl_project *proj, cspl_struct *st);
+bool csplat_generate_declaration_struct(csplat_project *proj, csplat_struct *st);
 
 #endif // CSPL_GEN_DECLARATION_STRUCT_H

@@ -4,24 +4,24 @@
 
 #include "declarations.h"
 
-cspl_declarations *cspl_declarations_new(void)
+csplat_declarations *csplat_declarations_new(void)
 {
-  cspl_declarations *ds = NULL;
+  csplat_declarations *ds = NULL;
 
-  ds = malloc(sizeof(cspl_declarations));
-  if (ds) memset(ds, 0, sizeof(cspl_declarations));
+  ds = malloc(sizeof(csplat_declarations));
+  if (ds) memset(ds, 0, sizeof(csplat_declarations));
 
   return ds;
 }
 
-void cspl_declarations_free(cspl_declarations *ds)
+void csplat_declarations_free(csplat_declarations *ds)
 {
   int i;
 
   if (!ds) goto exit;
 
   for (i = 0; i < ds->n; i++)
-    cspl_declaration_free(ds->declaration[i]);
+    csplat_declaration_free(ds->declaration[i]);
   if (ds->declaration) free(ds->declaration);
   free(ds);
 
@@ -29,13 +29,13 @@ exit:
   return;
 }
 
-void cspl_declarations_add(cspl_declarations *ds, cspl_declaration *d)
+void csplat_declarations_add(csplat_declarations *ds, csplat_declaration *d)
 {
-  cspl_declaration **tmp;
+  csplat_declaration **tmp;
 
   if (!ds || !d) goto exit;
 
-  tmp = realloc(ds->declaration, sizeof(cspl_declaration *) * (ds->n + 1));
+  tmp = realloc(ds->declaration, sizeof(csplat_declaration *) * (ds->n + 1));
   if (!tmp) goto exit;
   ds->declaration = tmp;
 
@@ -47,7 +47,7 @@ exit:
   return;
 }
 
-bool cspl_declaration_exists(cspl_declarations *ds, const char *name)
+bool csplat_declaration_exists(csplat_declarations *ds, const char *name)
 {
   int i;
 
@@ -61,7 +61,7 @@ exit:
   return false;
 }
 
-cspl_declaration *cspl_declarations_find(cspl_declarations *ds, const char *name)
+csplat_declaration *csplat_declarations_find(csplat_declarations *ds, const char *name)
 {
   int i;
 

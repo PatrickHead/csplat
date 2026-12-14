@@ -16,7 +16,7 @@
  */
 
 /**
- *  @file cspl_license.c
+ *  @file csplat_license.c
  *  @brief utility functions for license text included in generated code
  */
 
@@ -28,54 +28,54 @@
 #include "license.h"
 
   /**
-   *  @fn char *cspl_license_get_text(cspl_license_type type);
+   *  @fn char *csplat_license_get_text(csplat_license_type type);
    *
-   *  @brief returns cspl_license text for @p type
+   *  @brief returns csplat_license text for @p type
    *
-   *  @param type - cspl_license_type of text to return
+   *  @param type - csplat_license_type of text to return
    *
-   *  @returns string containing text of @p type cspl_license
+   *  @returns string containing text of @p type csplat_license
    */
 
 #include "gplv3.txt.h"
 #include "lgplv3.txt.h"
 #include "publicdomain.txt.h"
   
-const char *cspl_license_get_text(cspl_license_type type)
+const char *csplat_license_get_text(csplat_license_type type)
 {
   switch (type)
   {
-    case cspl_license_type_none: return NULL;
-    case cspl_license_type_GPL_v3: return _gplv3;
-    case cspl_license_type_LGPL_v3: return _lgplv3;
-    case cspl_license_type_public_domain: return _publicdomain;
+    case csplat_license_type_none: return NULL;
+    case csplat_license_type_GPL_v3: return _gplv3;
+    case csplat_license_type_LGPL_v3: return _lgplv3;
+    case csplat_license_type_public_domain: return _publicdomain;
   }
 
   return NULL;
 }
 
   /**
-   *  @fn void cspl_license_emit(FILE *f)
+   *  @fn void csplat_license_emit(FILE *f)
    *
-   *  @brief outputs the currently selected cspl_license text
+   *  @brief outputs the currently selected csplat_license text
    *
    *  @param f - open FILE * for output
-   *  @param p - pointer to @a cspl_project struct
+   *  @param p - pointer to @a csplat_project struct
    *
    *  @par Returns
    *  Nothing.
    */
 
-void cspl_license_emit(FILE *f, cspl_license_type type)
+void csplat_license_emit(FILE *f, csplat_license_type type)
 {
-  const char *cspl_license_text = NULL;
+  const char *csplat_license_text = NULL;
 
   if (!f) f = stdout;
 
-  cspl_license_text = cspl_license_get_text(type);
-  if (!cspl_license_text) goto exit;
+  csplat_license_text = csplat_license_get_text(type);
+  if (!csplat_license_text) goto exit;
 
-  fputs(cspl_license_text, f);
+  fputs(csplat_license_text, f);
   fputs("\n", f);
 
 exit:

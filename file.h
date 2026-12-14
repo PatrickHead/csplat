@@ -1,14 +1,14 @@
 #ifndef CSPL_FILE_H
 #define CSPL_FILE_H
 
-typedef struct cspl_file cspl_file;
+typedef struct csplat_file csplat_file;
 
-struct cspl_file
+struct csplat_file
 {
   char *path;
 };
 
-cspl_file *cspl_file_new(void);
-void cspl_file_free(cspl_file *f);
+csplat_file *csplat_file_new(void);
+void csplat_file_free(csplat_file *f);
 
 #endif // CSPL_FILE_H

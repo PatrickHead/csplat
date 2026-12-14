@@ -15,7 +15,7 @@
 #include "gen-tests.h"
 #include "gen-makefile.h"
 
-bool cspl_generate(cspl_project *proj);
-bool cspl_generate_output_directory(cspl_project *proj);
+bool csplat_generate(csplat_project *proj);
+bool csplat_generate_output_directory(csplat_project *proj);
 
 #endif // CSPL_GENERATE_H

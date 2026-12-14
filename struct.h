@@ -5,17 +5,17 @@
 #include "members.h"
 #include "includes.h"
 
-typedef struct cspl_struct cspl_struct;
+typedef struct csplat_struct csplat_struct;
 
-struct cspl_struct
+struct csplat_struct
 {
   char *name;
-  cspl_comment *comment;
-  cspl_members *members;
-  cspl_includes *includes;
+  csplat_comment *comment;
+  csplat_members *members;
+  csplat_includes *includes;
 };
 
-cspl_struct *cspl_struct_new(void);
-void cspl_struct_free(cspl_struct *s);
+csplat_struct *csplat_struct_new(void);
+void csplat_struct_free(csplat_struct *s);
 
 #endif // CSPL_STRUCT_H

@@ -1,6 +1,6 @@
 #include "gen-vector.h"
 
-bool cspl_generate_vector(cspl_project *proj, cspl_declaration *decl)
+bool csplat_generate_vector(csplat_project *proj, csplat_declaration *decl)
 {
 return true;
 }

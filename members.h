@@ -3,17 +3,17 @@
 
 #include "member.h"
 
-typedef struct cspl_members cspl_members;
+typedef struct csplat_members csplat_members;
 
-struct cspl_members
+struct csplat_members
 {
   int n;
-  cspl_member **member;
+  csplat_member **member;
 };
 
-cspl_members *cspl_members_new(void);
-void cspl_members_free(cspl_members *ms);
-void cspl_members_add(cspl_members *es, cspl_member *m);
-cspl_member *cspl_members_find_anonymous(cspl_members *ms);
+csplat_members *csplat_members_new(void);
+void csplat_members_free(csplat_members *ms);
+void csplat_members_add(csplat_members *es, csplat_member *m);
+csplat_member *csplat_members_find_anonymous(csplat_members *ms);
 
 #endif // CSPL_MEMBERS_H

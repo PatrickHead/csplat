@@ -6,25 +6,25 @@
 #include "union.h"
 #include "struct.h"
 
-typedef struct cspl_member cspl_member;
+typedef struct csplat_member csplat_member;
 
-typedef struct cspl_declaration cspl_declaration;
+typedef struct csplat_declaration csplat_declaration;
 
-struct cspl_declaration
+struct csplat_declaration
 {
-  cspl_declaration_type type;
+  csplat_declaration_type type;
   union
   {
-    cspl_enum *en;
-    cspl_union *un;
-    cspl_struct *st;
+    csplat_enum *en;
+    csplat_union *un;
+    csplat_struct *st;
   };
 };
 
-cspl_declaration *cspl_declaration_new(void);
-cspl_declaration *cspl_declaration_dup(cspl_declaration *d);
-void cspl_declaration_free(cspl_declaration *d);
-cspl_member *cspl_declaration_find_anonymous(cspl_declaration *d);
-char *cspl_declaration_get_name(cspl_declaration *d);
+csplat_declaration *csplat_declaration_new(void);
+csplat_declaration *csplat_declaration_dup(csplat_declaration *d);
+void csplat_declaration_free(csplat_declaration *d);
+csplat_member *csplat_declaration_find_anonymous(csplat_declaration *d);
+char *csplat_declaration_get_name(csplat_declaration *d);
 
 #endif // CSPL_DECLARATION_H

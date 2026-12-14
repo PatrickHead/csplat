@@ -16,7 +16,7 @@
  */
 
 /**
- *  @file cspl_copyright.c
+ *  @file csplat_copyright.c
  *  @brief utility functions for copyright text included in generated code
  */
 
@@ -28,9 +28,9 @@
 #include "copyright.h"
 
   /**
-   *  @fn void cspl_copyright_emit(FILE *f, const char *text)
+   *  @fn void csplat_copyright_emit(FILE *f, const char *text)
    *
-   *  @brief outputs the currently selected cspl_copyright text
+   *  @brief outputs the currently selected csplat_copyright text
    *
    *  @param f - open FILE * for output
    *  @param text - copyright text to be included in comment section
@@ -39,7 +39,7 @@
    *  Nothing.
    */
 
-void cspl_copyright_emit(FILE *f, const char *text)
+void csplat_copyright_emit(FILE *f, const char *text)
 {
   char *start, *eol;
 

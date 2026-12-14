@@ -3,17 +3,17 @@
 
 #include "file.h"
 
-typedef struct cspl_files cspl_files;
+typedef struct csplat_files csplat_files;
 
-struct cspl_files
+struct csplat_files
 {
   int n;
-  cspl_file **file;
+  csplat_file **file;
 };
 
-cspl_files *cspl_files_new(void);
+csplat_files *csplat_files_new(void);
 
-void cspl_files_free(cspl_files *fs);
-void cspl_files_add(cspl_files *fs, cspl_file *f);
+void csplat_files_free(csplat_files *fs);
+void csplat_files_add(csplat_files *fs, csplat_file *f);
 
 #endif // CSPL_FILES_H

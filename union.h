@@ -5,17 +5,17 @@
 #include "members.h"
 #include "includes.h"
 
-typedef struct cspl_union cspl_union;
+typedef struct csplat_union csplat_union;
 
-struct cspl_union
+struct csplat_union
 {
   char *name;
-  cspl_comment *comment;
-  cspl_members *members;
-  cspl_includes *includes;
+  csplat_comment *comment;
+  csplat_members *members;
+  csplat_includes *includes;
 };
 
-cspl_union *cspl_union_new(void);
-void cspl_union_free(cspl_union *u);
+csplat_union *csplat_union_new(void);
+void csplat_union_free(csplat_union *u);
 
 #endif // CSPL_UNION_H
