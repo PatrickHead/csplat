@@ -17,6 +17,7 @@
 
 /**
  *  @file copyright.h
+ *
  *  @brief utility functions for copyright text included in generated code
  */
 
