@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file struct.h
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to handle an struct decl
  */
 
 #ifndef STRUCT_H
@@ -27,14 +27,22 @@
 #include "members.h"
 #include "includes.h"
 
+  /**
+   *  @brief create type for 'struct csplat_struct'
+   */
+
 typedef struct csplat_struct csplat_struct;
+
+  /**
+   *  @brief data that defines a struct declaration
+   */
 
 struct csplat_struct
 {
-  char *name;
-  csplat_comment *comment;
-  csplat_members *members;
-  csplat_includes *includes;
+  char *name;                 /**<  name of this struct                 */
+  csplat_comment *comment;    /**<  comment associated with this decl   */
+  csplat_members *members;    /**<  list of members of this struct      */
+  csplat_includes *includes;  /**<  list of includes used by this decl  */
 };
 
 csplat_struct *csplat_struct_new(void);

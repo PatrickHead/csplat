@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file gen-dump.h
  *
- *  @brief DESCRIPTION
+ *  @brief generate functions to dump contents of all project data structs
  */
 
 #ifndef GEN_DUMP_H

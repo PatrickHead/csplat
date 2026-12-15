@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file generate.h
  *
- *  @brief DESCRIPTION
+ *  @brief master function that generates all configured code modules
  */
 
 #ifndef GENERATE_H

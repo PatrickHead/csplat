@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file include-directories.h
  *
- *  @brief DESCRIPTION
+ *  @brief a list of directories for include files and generated Makefiles
  */
 
 #ifndef INCLUDE_DIRECTORIES_H
@@ -25,10 +25,14 @@
 
 typedef struct csplat_include_directories csplat_include_directories;
 
+  /*
+   *  @brief data to track an array of directory paths
+   */
+
 struct csplat_include_directories
 {
-  int n;
-  char **dir;
+  int n;       /**<  number of items in list          */
+  char **dir;  /**<  array of directory path strings  */
 };
 
 csplat_include_directories *csplat_include_directories_new(void);

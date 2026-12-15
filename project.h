@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file project.h
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage csplat project
  */
 
 #ifndef PROJECT_H
@@ -28,14 +28,23 @@
 #include "includes.h"
 #include "declarations.h"
 
+  /**
+   *  @brief create a type for a 'struct csplat_project'
+   */
+
 typedef struct csplat_project csplat_project;
+
+  /**
+   *  @brief aggregate of all data used during code generation
+   */
 
 struct csplat_project
 {
-  csplat_options *options;
-  csplat_files *files;
-  csplat_includes *includes;
-  csplat_declarations *declarations;
+  csplat_options *options;            /**< project options                  */
+  csplat_files *files;                /**< all files encountered in project */
+  csplat_includes *includes;          /**< list of include files declared   */
+                                      /**< and encountered during parseing  */
+  csplat_declarations *declarations;  /**< parsed type declarations         */
 };
 
 csplat_project *csplat_project_new(void);

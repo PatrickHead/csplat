@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file gen-avl.h
  *
- *  @brief DESCRIPTION
+ *  @brief generate API functions providing AVL tree code
  */
 
 #ifndef GEN_AVL_H

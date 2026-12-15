@@ -15,15 +15,23 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file license-type.h
  *
- *  @brief DESCRIPTION
+ *  @brief enum to identify license type that is include in generated code
  */
 
 #ifndef LICENSE_TYPE_H
 #define LICENSE_TYPE_H
 
+  /**
+   *  @brief create a type for 'enum csplat_license_type'
+   */
+
 typedef enum csplat_license_type csplat_license_type;
+
+  /**
+   *  @brief  available license types
+   */
 
 enum csplat_license_type
 {

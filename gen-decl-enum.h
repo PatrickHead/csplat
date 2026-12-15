@@ -15,13 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file gen-decl-enum.h
  *
- *  @brief DESCRIPTION
+ *  @brief generate API functions for an enum declaration
  */
 
-#ifndef GEN_DECLARATION_ENUM_H
-#define GEN_DECLARATION_ENUM_H
+#ifndef GEN_DECL_ENUM_H
+#define GEN_DECL_ENUM_H
 
 #include <stdbool.h>
 
@@ -30,4 +30,4 @@
 
 bool csplat_generate_declaration_enum(csplat_project *proj, csplat_enum *en);
 
-#endif // GEN_DECLARATION_ENUM_H
+#endif // GEN_DECL_ENUM_H

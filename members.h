@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file members.h
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage a list of @a member structs
  */
 
 #ifndef MEMBERS_H
@@ -25,12 +25,20 @@
 
 #include "member.h"
 
+  /**
+   *  @brief create a type for 'struct csplat_members'
+   */
+
 typedef struct csplat_members csplat_members;
+
+  /**
+   *  @brief data to manage an array of @a member structs
+   */
 
 struct csplat_members
 {
-  int n;
-  csplat_member **member;
+  int n;                   /**<  size of array               */
+  csplat_member **member;  /**<  array of @a member structs  */
 };
 
 csplat_members *csplat_members_new(void);

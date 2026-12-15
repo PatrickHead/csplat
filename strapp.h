@@ -17,7 +17,8 @@
 
 /** @file strapp.h
  *
- *  @brief A function to auto allocate and append a string to an existing string.
+ *  @brief A function to auto allocate and append a string to an existing
+ *         string.
  */
 
 #ifndef STRAPP_H

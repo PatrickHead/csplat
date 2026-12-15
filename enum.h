@@ -36,9 +36,9 @@ typedef struct csplat_enum csplat_enum;
 
 struct csplat_enum
 {
-  char *name;                         /**<  name of enum decl                 */
-  csplat_comment *comment;            /**<  comment associated with enum decl */
-  csplat_enumerations *enumerations;  /**<  list of @a enumeration            */
+  char *name;                        /**<  name of enum decl                 */
+  csplat_comment *comment;           /**<  comment associated with enum decl */
+  csplat_enumerations *enumerations; /**<  list of @a enumeration            */
 };
 
 csplat_enum *csplat_enum_new(void);

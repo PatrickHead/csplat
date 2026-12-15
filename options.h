@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file options.h
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage project options
  */
 
 #ifndef OPTIONS_H
@@ -29,27 +29,41 @@
 #include "annotation-type.h"
 #include "license-type.h"
 
+  /**
+   *  @brief create a type for 'struct csplat_options'
+   */
+
 typedef struct csplat_options csplat_options;
+
+  /**
+   *  @brief contains options settings for project
+   */
 
 struct csplat_options
 {
-  char *proj_name;
-  csplat_include_directories *include_directories;
-  char *output_dir;
-  bool gen_single_file;
-  bool gen_makefile;
-  bool gen_vector;
-  bool gen_list;
-  bool gen_avl;
-  bool gen_xml;
-  bool gen_json;
-  bool gen_dump;
-  bool help_requested;
-  bool dump;
-  csplat_annotation_type annotation;
-  csplat_license_type license;
-  bool cpp_compatible;
-  char *copyright;
+  char *proj_name;                    /**<  project name                    */
+  csplat_include_directories *include_directories;  /**<  list of search    */
+                                                    /**<   directories for  */
+                                                    /**<   include files    */
+  char *output_dir;                   /**<  directory where generated       */
+                                      /**<   files are placed               */
+  bool gen_single_file;               /**<  flag, output a single source    */
+                                      /**<   file if true                   */
+  bool gen_makefile;                  /**<  flag, generate Makefile(s)      */
+  bool gen_vector;                    /**<  flag, generate C++ style        */
+                                      /**<   vector API                     */
+  bool gen_list;                      /**<  flag, generate linked list API  */
+  bool gen_avl;                       /**<  flag, generate AVL  tree API    */
+  bool gen_xml;                       /**<  flag, generate XML API          */
+  bool gen_json;                      /**<  flag, generate JSON API         */
+  bool gen_dump;                      /**<  flag, generate internals dump   */
+                                      /**<   functions                      */
+  bool help_requested;                /**<  flag, output help message       */
+  bool dump;                          /**<  flag, dump internals during run */
+  csplat_annotation_type annotation;  /**<  annotation style to generate    */
+  csplat_license_type license;        /**<  license style to generate       */
+  bool cpp_compatible;                /**<  flag, emit C++ directives       */
+  char *copyright;                    /**<  text of copyright to generate   */
 };
 
 csplat_options *csplat_options_parse(int argc, char **argv);

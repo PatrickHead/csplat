@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file includes.h
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage a list of @a include structs
  */
 
 #ifndef INCLUDES_H
@@ -27,12 +27,20 @@
 
 #include "include.h"
 
+  /**
+   *  @brief create a type for <i>struct csplat_includes</i>
+   */
+
 typedef struct csplat_includes csplat_includes;
+
+  /**
+   *  @brief data that tracks an array of @a include structs
+   */
 
 struct csplat_includes
 {
-  int n;
-  csplat_include **include;
+  int n;                     /**<  length of array            */
+  csplat_include **include;  /**<  array of @include structs  */
 };
 
 csplat_includes *csplat_includes_new(void);

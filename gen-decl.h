@@ -15,16 +15,16 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file gen-decl.h
  *
- *  @brief DESCRIPTION
+ *  @brief generic declaration function generator
  */
 
-#ifndef GEN_DECLARATION_H
-#define GEN_DECLARATION_H
+#ifndef GEN_DECL_H
+#define GEN_DECL_H
 
 #include <stdbool.h>
 
 bool csplat_generate_declaration(csplat_project *proj, csplat_declaration *decl);
 
-#endif // GEN_DECLARATION_H
+#endif // GEN_DECL_H

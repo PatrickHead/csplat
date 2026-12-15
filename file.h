@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file file.h
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage a file path
  */
 
 #ifndef FILE_H

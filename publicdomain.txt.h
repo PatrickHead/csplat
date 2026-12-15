@@ -1,26 +1,4 @@
 /*
- *  Copyright 2026 Patrick Head
- *
- *  This program is free software: you can redistribute it and/or modify it
- *  under the terms of the GNU General Public License as published by the
- *  Free Software Foundation, either version 3 of the License, or
- *  (at your option) any later version.
- *
- *  This program is distributed in the hope that it will be useful, but WITHOUT
- *  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
- *  FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
- *  for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program. If not, see <https://www.gnu.org/licenses/>.
- */
-
-/** @file FILENAME.h
- *
- *  @brief DESCRIPTION
- */
-
-/*
  *  This program is free software: you can redistribute it and/or modify it
  *  under the terms of the GNU General Public License as published by the
  *  Free Software Foundation, either version 3 of the License, or (at your
@@ -37,9 +15,13 @@
 
 /**
  *  @file publicdomain.txt.h
+ *
  *  @brief defines a string that contains the text of a public domain
  *         non-license as used in source code files
  */
+
+#ifndef PUBLICDOMAIN_TXT_H
+#define PUBLICDOMAIN_TXT_H
 
 const char *_publicdomain =   /**<  public domain non-license text */
   "/*\n"
@@ -69,3 +51,4 @@ const char *_publicdomain =   /**<  public domain non-license text */
   " *  For more information, please refer to <https://unlicense.org/>\n"
   " */\n";
 
+#endif // PUBLICDOMAIN_TXT_H

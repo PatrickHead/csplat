@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file include-type.h
  *
- *  @brief DESCRIPTION
+ *  @brief enum that identifies available include file types (sources)
  */
 
 #ifndef INCLUDE_TYPE_H
@@ -25,9 +25,9 @@
 
 typedef enum
 {
-  csplat_include_type_system,
-  csplat_include_type_local,
-  csplat_include_type_project
+  csplat_include_type_system,  /**<  standard system include         */
+  csplat_include_type_local,   /**<  local include file              */
+  csplat_include_type_project  /**<  project generated include file  */
 } csplat_include_type;
 
 const char *csplat_include_type_to_string(csplat_include_type type);

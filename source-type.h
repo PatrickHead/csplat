@@ -15,20 +15,25 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file source-type.h
  *
- *  @brief DESCRIPTION
+ *  @brief enum to identify source type of declarations
  */
 
 #ifndef SOURCE_TYPE_H
 #define SOURCE_TYPE_H
 
+  /**
+   *  @brief available source types,  TBD is used when type has not yet been
+   *         confirmed
+   */
+
 typedef enum
 {
-  csplat_source_type_primitive,
-  csplat_source_type_external,
-  csplat_source_type_project,
-  csplat_source_type_TBD
+  csplat_source_type_primitive,  /**<  C language primitive type  */
+  csplat_source_type_external,   /**<  externally defined type    */
+  csplat_source_type_project,    /**<  type internal to project   */
+  csplat_source_type_TBD         /**<  not yet determined         */
 } csplat_source_type;
 
 const char *csplat_source_type_to_string(csplat_source_type type);

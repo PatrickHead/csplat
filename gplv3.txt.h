@@ -1,26 +1,4 @@
 /*
- *  Copyright 2026 Patrick Head
- *
- *  This program is free software: you can redistribute it and/or modify it
- *  under the terms of the GNU General Public License as published by the
- *  Free Software Foundation, either version 3 of the License, or
- *  (at your option) any later version.
- *
- *  This program is distributed in the hope that it will be useful, but WITHOUT
- *  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
- *  FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
- *  for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program. If not, see <https://www.gnu.org/licenses/>.
- */
-
-/** @file FILENAME.h
- *
- *  @brief DESCRIPTION
- */
-
-/*
  *  This program is free software: you can redistribute it and/or modify it
  *  under the terms of the GNU General Public License as published by the
  *  Free Software Foundation, either version 3 of the License, or (at your
@@ -37,9 +15,13 @@
 
 /**
  *  @file gplv3.txt.h
+ *
  *  @brief defines a string that contains the text of GPLv3 as used in source
  *         code files
  */
+
+#ifndef GPLV3_TXT_H
+#define GPLV3_TXT_H
 
 const char *_gplv3 =   /**< GPLv3 text */
   "/*\n"
@@ -57,3 +39,4 @@ const char *_gplv3 =   /**< GPLv3 text */
   " *  with this program. If not, see <https://www.gnu.org/licenses/>.\n"
   " */\n" ;
 
+#endif // GPLV3_TXT_H

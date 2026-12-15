@@ -15,10 +15,11 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file union.h
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to handle an union decl
  */
+
 
 #ifndef UNION_H
 #define UNION_H
@@ -27,14 +28,22 @@
 #include "members.h"
 #include "includes.h"
 
+  /**
+   *  @brief create a type for 'struct csplat_union'
+   */
+
 typedef struct csplat_union csplat_union;
+
+  /**
+   *  @brief data that defines a union declaration
+   */
 
 struct csplat_union
 {
-  char *name;
-  csplat_comment *comment;
-  csplat_members *members;
-  csplat_includes *includes;
+  char *name;                 /**<  name of this union                  */
+  csplat_comment *comment;    /**<  comment associated with this decl   */
+  csplat_members *members;    /**<  list of members of this union       */
+  csplat_includes *includes;  /**<  list of includes used by this decl  */
 };
 
 csplat_union *csplat_union_new(void);

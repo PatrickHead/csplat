@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file gen-vector.h
  *
- *  @brief DESCRIPTION
+ *  @brief generate API functions providing C++-like vector code
  */
 
 #ifndef GEN_VECTOR_H

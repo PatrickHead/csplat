@@ -15,9 +15,10 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file member.h
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage members of a struct or union
+ *         declaration
  */
 
 #ifndef MEMBER_H
@@ -29,18 +30,26 @@
 #include "arrays.h"
 #include "comment.h"
 
+  /**
+   *  @brief create type for 'struct csplat_member'
+   */
+
 typedef struct csplat_member csplat_member;
+
+  /**
+   *  @brief data that describes a struct or union member
+   */
 
 struct csplat_member
 {
-  char *type_name;
-  char *name;
-  csplat_source_type source;
-  int n_pointers;
-  csplat_arrays *arrays;
-  csplat_comment *comment;
-  bool has_stdbool;
-  bool has_stdint;
+  char *type_name;            /**<  string defining member C type   */
+  char *name;                 /**<  name of member                  */
+  csplat_source_type source;  /**<  source member's type            */
+  int n_pointers;             /**<  number of '*'s in member decl   */
+  csplat_arrays *arrays;      /**<  list of array levels in member  */
+  csplat_comment *comment;    /**<  comment associated with member  */
+  bool has_stdbool;           /**<  flag, if type is stdbool type   */
+  bool has_stdint;            /**<  flag, if type is stdint type    */
 };
 
 csplat_member *csplat_member_new(void);

@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file files.h
  *
- *  @brief DESCRIPTION
+ *  @brief struct and function to handle a list of @a file
  */
 
 #ifndef FILES_H
@@ -27,10 +27,14 @@
 
 typedef struct csplat_files csplat_files;
 
+  /*
+   *  @brief  data for handling an array of @a file
+   */
+
 struct csplat_files
 {
-  int n;
-  csplat_file **file;
+  int n;               /**<  number of @a file structs in list  */
+  csplat_file **file;  /**<  array of @a file structs           */
 };
 
 csplat_files *csplat_files_new(void);

@@ -15,9 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file include.h
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to track project include files
+ *
+ *         NOTE:  include files can be explicitly called out in the
+ *                declaration configuration file, or ones that are generated
+ *                by the project
  */
 
 #ifndef INCLUDE_H
@@ -27,11 +31,15 @@
 
 typedef struct csplat_include csplat_include;
 
+  /*
+   *  @brief data describing include file
+   */
+
 struct csplat_include
 {
-  csplat_include_type type;
-  char *path;
-  bool parsed;
+  csplat_include_type type;  /**<  source type of include file            */
+  char *path;                /**<  pathname of include file               */
+  bool parsed;               /**<  flag, true if already parsed           */
 };
 
 csplat_include *csplat_include_new(void);

@@ -15,13 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file gen-decl-union.h
  *
- *  @brief DESCRIPTION
+ *  @brief generate API functions for a union declaration
  */
 
-#ifndef GEN_DECLARATION_UNION_H
-#define GEN_DECLARATION_UNION_H
+#ifndef GEN_DECL_UNION_H
+#define GEN_DECL_UNION_H
 
 #include <stdbool.h>
 
@@ -30,4 +30,4 @@
 
 bool csplat_generate_declaration_union(csplat_project *proj, csplat_union *un);
 
-#endif // GEN_DECLARATION_UNION_H
+#endif // GEN_DECL_UNION_H

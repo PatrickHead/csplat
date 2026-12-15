@@ -15,9 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/** @file header.h
  *
- *  @brief DESCRIPTION
+ *  @brief functions to assist in generating header files
  */
 
 #ifndef HEADER_H
