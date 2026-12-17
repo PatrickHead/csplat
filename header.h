@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file header.h
+/**
+ *  @file header.h
  *
  *  @brief functions to assist in generating header files
  */

@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file members.h
+/**
+ *  @file members.h
  *
  *  @brief struct and functions to manage a list of @a member structs
  */

@@ -16,7 +16,8 @@
  */
 
 /**
- *  @file csplat_copyright.c
+ *  @file copyright.c
+ *
  *  @brief utility functions for copyright text included in generated code
  */
 

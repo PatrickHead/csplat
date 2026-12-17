@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file declarations.c
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage an array of @a declaration
  */
+
+#warning add internal annotation
 
 #include <stdbool.h>
 #include <stdlib.h>

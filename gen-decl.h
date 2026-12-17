@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file gen-decl.h
+/**
+ *  @file gen-decl.h
  *
  *  @brief generic declaration function generator
  */

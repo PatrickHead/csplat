@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file comment.h
+/**
+ *  @file comment.h
  *
  *  @brief struct and functions to hold code comments
  */

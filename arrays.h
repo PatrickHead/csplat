@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file arrays.h
+/**
+ *  @file arrays.h
  *
  *  @brief struct and functions to manage an array of @a array
  */

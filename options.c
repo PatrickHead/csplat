@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file options.c
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage project options
  */
+
+#warning add internal annotation
 
 #include <stdlib.h>
 #include <stdio.h>

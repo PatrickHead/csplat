@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file include-directories.c
  *
- *  @brief DESCRIPTION
+ *  @brief a list of directories for include files and generated Makefiles
  */
+
+#warning add internal annotation
 
 #include <stdlib.h>
 #include <string.h>

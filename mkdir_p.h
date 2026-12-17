@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file mkdir_p.h
+/**
+ *  @file mkdir_p.h
  *
  *  @brief Header file for "mkdir -p" like function.
  */

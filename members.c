@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file members.c
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage a list of @a member structs
  */
+
+#warning add internal annotation
 
 #include <stdlib.h>
 #include <string.h>

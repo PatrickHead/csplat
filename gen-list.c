@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file gen-list.c
  *
- *  @brief DESCRIPTION
+ *  @brief generate API functions providing list code
  */
+
+#warning add internal annotation
 
 #include "gen-list.h"
 

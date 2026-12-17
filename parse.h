@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file parse.h
+/**
+ *  @file parse.h
  *
  *  @brief C syntax parsing module, targetting just what is needed to parse
  *         enums, structs, and unions

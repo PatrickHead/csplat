@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file gen-dump.c
  *
- *  @brief DESCRIPTION
+ *  @brief generate functions to dump contents of all project data structs
  */
+
+#warning add internal annotation
 
 #include "gen-dump.h"
 

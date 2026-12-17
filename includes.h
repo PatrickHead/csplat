@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file includes.h
+/**
+ *  @file includes.h
  *
  *  @brief struct and functions to manage a list of @a include structs
  */

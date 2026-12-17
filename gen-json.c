@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file gen-json.c
  *
- *  @brief DESCRIPTION
+ *  @brief generate functions to create JSON data from a declaration
  */
+
+#warning add internal annotation
 
 #include "gen-json.h"
 

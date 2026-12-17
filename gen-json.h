@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file gen-json.h
+/**
+ *  @file gen-json.h
  *
  *  @brief generate functions to create JSON data from a declaration
  */

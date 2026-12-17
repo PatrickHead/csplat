@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file include-type.h
+/**
+ *  @file include-type.h
  *
  *  @brief enum that identifies available include file types (sources)
  */

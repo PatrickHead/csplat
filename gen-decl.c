@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file gen-decl.h
  *
- *  @brief DESCRIPTION
+ *  @brief generic declaration function generator
  */
+
+#warning add internal annotation
 
 #include "project.h"
 #include "gen-decl.h"

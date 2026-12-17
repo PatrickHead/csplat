@@ -15,10 +15,14 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file comment-suspense.h
  *
- *  @brief DESCRIPTION
+ *  @brief functions to handle list of comments accumulated ("suspended") for
+ *         next emitted comment section
  */
+
+#warning add internal annotation
 
 #include <stddef.h>
 

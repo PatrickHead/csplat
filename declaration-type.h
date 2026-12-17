@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file declaration-type.h
+/**
+ *  @file declaration-type.h
  *
  *  @brief enum and functions that identify type of @a declaration
  */

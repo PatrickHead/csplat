@@ -15,10 +15,17 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file include.c
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to track project include files
+ *
+ *         NOTE:  include files can be explicitly called out in the
+ *                declaration configuration file, or ones that are generated
+ *                by the project
  */
+
+#warning add internal annotation
 
 #include <stdbool.h>
 #include <stdlib.h>

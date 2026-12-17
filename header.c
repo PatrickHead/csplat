@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file header.c
  *
- *  @brief DESCRIPTION
+ *  @brief functions to assist in generating header files
  */
+
+#warning add internal annotation
 
 #include "header.h"
 

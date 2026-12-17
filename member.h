@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file member.h
+/**
+ *  @file member.h
  *
  *  @brief struct and functions to manage members of a struct or union
  *         declaration

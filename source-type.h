@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file source-type.h
+/**
+ *  @file source-type.h
  *
  *  @brief enum to identify source type of declarations
  */

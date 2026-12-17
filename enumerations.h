@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file enumerations.h
+/**
+ *  @file enumerations.h
  *
  *  @brief struct and functions to handle an array of @a enumeration
  */

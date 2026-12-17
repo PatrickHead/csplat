@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file csplat.c
  *
- *  @brief DESCRIPTION
+ *  @brief entry point of <b>csplat</b> application
  */
+
+#warning add internal annotation
 
 #include <stdbool.h>
 #include <stdint.h>

@@ -15,10 +15,14 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file declaration.c
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage a C language declaration for
+ *         enum, struct, or union
  */
+
+#warning add internal annotation
 
 #include <stdlib.h>
 #include <string.h>

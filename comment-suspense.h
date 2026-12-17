@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file comment-suspense.h
+/**
+ *  @file comment-suspense.h
  *
  *  @brief functions to handle list of comments accumulated ("suspended") for
  *         next emitted comment section

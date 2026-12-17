@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file enumeration.h
+/**
+ *  @file enumeration.h
  *
  *  @brief struct and functions to handle an individual named value in an enum
  */

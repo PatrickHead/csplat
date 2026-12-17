@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file license-type.c
  *
- *  @brief DESCRIPTION
+ *  @brief enum to identify license type that is include in generated code
  */
+
+#warning add internal annotation
 
 #include <string.h>
 

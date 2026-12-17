@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file include-directories.h
+/**
+ *  @file include-directories.h
  *
  *  @brief a list of directories for include files and generated Makefiles
  */

@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file enum.h
+/**
+ *  @file enum.h
  *
  *  @brief struct and functions to handle an enum decl
  */

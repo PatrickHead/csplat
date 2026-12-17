@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file gen-decl-union.h
+/**
+ *  @file gen-decl-union.h
  *
  *  @brief generate API functions for a union declaration
  */

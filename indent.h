@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file indent.h
+/**
+ *  @file indent.h
  *
  *  @brief helper function to indent generated output
  */

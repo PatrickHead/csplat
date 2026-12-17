@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file annotation-type.c
  *
- *  @brief DESCRIPTION
+ *  @brief enum and functions that identify style of code annotation
  */
+
+#warning add internal annotation
 
 #include <string.h>
 

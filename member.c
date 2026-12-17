@@ -15,16 +15,18 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file member.c
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage members of a struct or union
+ *         declaration
  */
+
+#warning add internal annotation
 
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-
-#warning add internal annotation
 
 #include "strapp.h"
 #include "member.h"

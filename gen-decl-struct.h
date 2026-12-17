@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file gen-decl-struct.h
+/**
+ *  @file gen-decl-struct.h
  *
  *  @brief generate API functions for a struct declaration
  */

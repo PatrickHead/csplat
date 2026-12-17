@@ -15,10 +15,14 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file parse.c
  *
- *  @brief DESCRIPTION
+ *  @brief C syntax parsing module, targetting just what is needed to parse
+ *         enums, structs, and unions
  */
+
+#warning add internal annotation
 
 #include <stdbool.h>
 #include <stdint.h>

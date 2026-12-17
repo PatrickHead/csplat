@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file gen-xml.c
  *
- *  @brief DESCRIPTION
+ *  @brief generate API functions providing XML code
  */
+
+#warning add internal annotation
 
 #include "gen-xml.h"
 

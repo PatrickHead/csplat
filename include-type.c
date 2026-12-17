@@ -15,9 +15,10 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file include-type.c
  *
- *  @brief DESCRIPTION
+ *  @brief enum that identifies available include file types (sources)
  */
 
 #include <string.h>

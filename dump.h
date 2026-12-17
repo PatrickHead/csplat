@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file dump.h
+/**
+ *  @file dump.h
  *
  *  @brief functions to display contents of all components of a parsed project
  */

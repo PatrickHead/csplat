@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file gen-decl-union.c
  *
- *  @brief DESCRIPTION
+ *  @brief generate API functions for a union declaration
  */
+
+#warning add internal annotation
 
 #include <stdio.h>
 
@@ -37,8 +40,6 @@
 
 #include "comment-suspense.h"
 #include "gen-decl-union.h"
-
-#warning add internal annotation
 
 #define N_SPACES 2
 

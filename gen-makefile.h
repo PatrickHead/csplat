@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file gen-makefile.h
+/**
+ *  @file gen-makefile.h
  *
  *  @brief generate API functions to create Makefile(s) for project
  */

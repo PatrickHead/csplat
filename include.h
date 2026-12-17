@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file include.h
+/**
+ *  @file include.h
  *
  *  @brief struct and functions to track project include files
  *

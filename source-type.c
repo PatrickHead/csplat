@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file source-type.h
  *
- *  @brief DESCRIPTION
+ *  @brief enum to identify source type of declarations
  */
+
+#warning add internal annotation
 
 #include <string.h>
 

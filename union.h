@@ -15,11 +15,11 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file union.h
+/**
+ *  @file union.h
  *
  *  @brief struct and functions to handle an union decl
  */
-
 
 #ifndef UNION_H
 #define UNION_H

@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file arrays.c
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to manage an array of @a array
  */
+
+#warning add internal annotation
 
 #include <stdlib.h>
 #include <string.h>

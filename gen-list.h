@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file gen-list.h
+/**
+ *  @file gen-list.h
  *
  *  @brief generate API functions providing list code
  */

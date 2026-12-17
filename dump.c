@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file dump.c
  *
- *  @brief DESCRIPTION
+ *  @brief functions to display contents of all components of a parsed project
  */
+
+#warning add internal annotation
 
 #include <stdbool.h>
 #include <stdio.h>

@@ -16,7 +16,8 @@
  */
 
 /**
- *  @file csplat_license.c
+ *  @file license.c
+ *
  *  @brief utility functions for license text included in generated code
  */
 

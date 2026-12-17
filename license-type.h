@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file license-type.h
+/**
+ *  @file license-type.h
  *
  *  @brief enum to identify license type that is include in generated code
  */

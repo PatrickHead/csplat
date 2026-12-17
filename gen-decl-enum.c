@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file gen-decl-enum.c
  *
- *  @brief DESCRIPTION
+ *  @brief generate API functions for an enum declaration
  */
+
+#warning add internal annotation
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -35,8 +38,6 @@
 
 #include "comment-suspense.h"
 #include "gen-decl-enum.h"
-
-#warning add internal annotation
 
 typedef enum
 {

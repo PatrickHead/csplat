@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file gen-makefile.c
  *
- *  @brief DESCRIPTION
+ *  @brief generate API functions to create Makefile(s) for project
  */
+
+#warning add internal annotation
 
 #include "gen-makefile.h"
 

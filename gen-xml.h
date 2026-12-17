@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file gen-xml.h
+/**
+ *  @file gen-xml.h
  *
  *  @brief generate API functions providing XML code
  */

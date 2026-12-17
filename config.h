@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file config.h
+/**
+ *  @file config.h
  *
  *  @brief configuration items global to entire project
  */

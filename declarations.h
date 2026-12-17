@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file declarations.h
+/**
+ *  @file declarations.h
  *
  *  @brief struct and functions to manage an array of @a declaration
  */

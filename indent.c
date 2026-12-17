@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file indent.c
  *
- *  @brief DESCRIPTION
+ *  @brief helper function to indent generated output
  */
+
+#warning add internal annotation
 
 #include <stdio.h>
 

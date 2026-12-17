@@ -15,7 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file strapp.c
+/**
+ * @file strapp.c
+ *
  *  @brief A function to auto allocate and append a string to an existing string.
  */
 

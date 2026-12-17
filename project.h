@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file project.h
+/**
+ *  @file project.h
  *
  *  @brief struct and functions to manage csplat project
  */

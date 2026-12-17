@@ -15,7 +15,8 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file annotation-type.h
+/**
+ *  @file annotation-type.h
  *
  *  @brief enum and functions that identify style of code annotation
  */

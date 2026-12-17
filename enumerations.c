@@ -15,10 +15,13 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/** @file FILENAME.h
+/**
+ *  @file enumerations.c
  *
- *  @brief DESCRIPTION
+ *  @brief struct and functions to handle an array of @a enumeration
  */
+
+#warning add internal annotation
 
 #include <stdlib.h>
 #include <string.h>
