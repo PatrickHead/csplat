@@ -21,7 +21,6 @@
  *  @brief struct and functions to handle an union decl
  */
 
-
 #warning add internal annotation
 
 #include <stdlib.h>
