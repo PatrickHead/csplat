@@ -31,6 +31,7 @@
 #include "config.h"
 
 #include "strapp.h"
+#include "indent.h"
 #include "project.h"
 #include "header.h"
 #include "license.h"
@@ -38,8 +39,6 @@
 
 #include "comment-suspense.h"
 #include "gen-decl-union.h"
-
-#define N_SPACES 2  /**<  defines spaces per indent  */
 
   /**
    *  @brief identifies type of file to generate
@@ -54,8 +53,6 @@ typedef enum
   /*
    *  module specific function prototypes
    */
-
-static void indent(FILE *f, int n);
 
 static char *header_name(csplat_project *p, csplat_union *un);
 static char *type_name(csplat_project *p, csplat_union *un);
@@ -144,15 +141,6 @@ exit:
   /*
    *  module specific functions
    */
-
-static void indent(FILE *f, int n)
-{
-  int i;
-
-  if (!f) return;
-
-  for (i = 0; i < n * N_SPACES; i++) fputc(' ', f);
-}
 
 static char *header_name(csplat_project *p, csplat_union *un)
 {
@@ -1607,7 +1595,7 @@ static void emit_source_setter_function(FILE *f,
       arr_str = csplat_strapp(arr_str, num_str);
       arr_str = csplat_strapp(arr_str, "]");
 
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f,
               "for (i%d = 0; i%d < %d; i%d++)\n",
               i + 1,
@@ -1615,13 +1603,13 @@ static void emit_source_setter_function(FILE *f,
               m->arrays->array[i]->size,
               i + 1);
 
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "{\n");
 
       ++ndnt;
     }
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "un->%s%s = %s%s;\n",
             m->name,
@@ -1633,7 +1621,7 @@ static void emit_source_setter_function(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "}\n");
 
       --ndnt;

@@ -27,18 +27,16 @@
 #include <stdio.h>
 
 #include "strapp.h"
+#include "indent.h"
 #include "copyright.h"
 #include "license.h"
 
 #include "gen-tests.h"
 
-#define N_SPACES 2  /**<  defines number of spaces per indent  */
-
   /*
    *  module specific function prototypes
    */
 
-static void indent(FILE *f, int n);
 static void tests(csplat_project *p, csplat_declaration *d);
 static char *make_file_name(csplat_project *p, csplat_declaration *d);;
 static void emit_annotation(FILE *f, csplat_project *p, csplat_declaration *d);
@@ -129,15 +127,6 @@ exit:
   /*
    * module specific functions
    */
-
-static void indent(FILE *f, int n)
-{
-  int i;
-
-  if (!f) return;
-
-  for (i = 0; i < n * N_SPACES; i++) fputc(' ', f);
-}
 
 static void tests(csplat_project *p, csplat_declaration *d)
 {
@@ -1059,20 +1048,20 @@ static void emit_ut_union_getter(FILE *f,
   {
     ndnt = 1;
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "test_buf = malloc(sizeof(%s));\n",
             m->type_name);
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f,
               "for (i%d = 0; i%d < %d; i%d++)\n",
               i + 1,
               i + 1,
               m->arrays->array[i]->size,
               i + 1);
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "{\n");
       ++ndnt;
     }
@@ -1097,27 +1086,27 @@ static void emit_ut_union_getter(FILE *f,
       }
     }
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "memset(test_buf, (uint8_t)i%d, sizeof(%s));\n",
             i,
             m->type_name);
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "memcpy(&un.%s%s, test_buf, sizeof(%s));\n",
             m->name,
             arr_str ? arr_str : "",
             m->type_name);
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "val_ptr = %s_%s_get_%s(&un);\n",
             proj_name,
             d->un->name,
             m->name);
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "if (memcmp(&val_ptr%s, &un.%s%s, sizeof(%s)))\n",
             arr_str ? arr_str : "",
@@ -1127,7 +1116,7 @@ static void emit_ut_union_getter(FILE *f,
 
     ++ndnt;
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "goto error;\n");
 
     if (arr_str) free(arr_str);
@@ -1138,19 +1127,19 @@ static void emit_ut_union_getter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "}\n");
       --ndnt;
     }
     ++ndnt;
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "err = false;\n");
 
     fputc('\n', f);
     fprintf(f, "error:\n");
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "free(test_buf);\n");
   }
   else /* concrete type */
@@ -1481,7 +1470,7 @@ static void emit_ut_union_setter(FILE *f,
   {
     ndnt = 1;
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "test_buf = malloc(sizeof(uint8_t) * sizeof(%s));\n",
             m->type_name);
@@ -1490,14 +1479,14 @@ static void emit_ut_union_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f,
               "for (i%d = 0; i%d < %d; i%d++)\n",
               i + 1,
               i + 1,
               m->arrays->array[i]->size,
               i + 1);
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "{\n");
       ++ndnt;
     }
@@ -1513,7 +1502,7 @@ static void emit_ut_union_setter(FILE *f,
       arr_str = csplat_strapp(arr_str, "]");
     }
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "memset(&val%s, (uint8_t)i%d, sizeof(uint8_t) * sizeof(%s));\n",
             arr_str,
@@ -1527,13 +1516,13 @@ static void emit_ut_union_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "}\n");
       --ndnt;
     }
     ++ndnt;
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "%s_%s_set_%s(&un, val);\n",
             proj_name,
             d->un->name,
@@ -1541,14 +1530,14 @@ static void emit_ut_union_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f,
               "for (i%d = 0; i%d < %d; i%d++)\n",
               i + 1,
               i + 1,
               m->arrays->array[i]->size,
               i + 1);
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "{\n");
       ++ndnt;
     }
@@ -1564,13 +1553,13 @@ static void emit_ut_union_setter(FILE *f,
       arr_str = csplat_strapp(arr_str, "]");
     }
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "memset(test_buf, (uint8_t)i%d, sizeof(uint8_t) * sizeof(%s));\n",
             i,
             m->type_name);
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "if (memcmp(&un.%s%s, test_buf, sizeof(uint8_t) * sizeof(%s)))\n",
             m->name,
@@ -1581,7 +1570,7 @@ static void emit_ut_union_setter(FILE *f,
     arr_str = NULL;
 
     ++ndnt;
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "goto error;\n");
     --ndnt;
 
@@ -1589,7 +1578,7 @@ static void emit_ut_union_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "}\n");
       --ndnt;
     }
@@ -1597,13 +1586,13 @@ static void emit_ut_union_setter(FILE *f,
 
     fputc('\n', f);
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "err = false;\n");
 
     fputc('\n', f);
     fprintf(f, "error:\n");
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "free(test_buf);\n");
   }
   else /* concrete type */
@@ -2205,20 +2194,20 @@ static void emit_ut_struct_getter(FILE *f,
   {
     ndnt = 1;
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "test_buf = malloc(sizeof(%s));\n",
             m->type_name);
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f,
               "for (i%d = 0; i%d < %d; i%d++)\n",
               i + 1,
               i + 1,
               m->arrays->array[i]->size,
               i + 1);
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "{\n");
       ++ndnt;
     }
@@ -2243,27 +2232,27 @@ static void emit_ut_struct_getter(FILE *f,
       }
     }
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "memset(test_buf, (uint8_t)i%d, sizeof(%s));\n",
             i,
             m->type_name);
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "memcpy(&st.%s%s, test_buf, sizeof(%s));\n",
             m->name,
             arr_str ? arr_str : "",
             m->type_name);
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "val_ptr = %s_%s_get_%s(&st);\n",
             proj_name,
             d->st->name,
             m->name);
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "if (memcmp(&val_ptr%s, &st.%s%s, sizeof(%s)))\n",
             arr_str ? arr_str : "",
@@ -2273,7 +2262,7 @@ static void emit_ut_struct_getter(FILE *f,
 
     ++ndnt;
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "goto error;\n");
 
     if (arr_str) free(arr_str);
@@ -2284,19 +2273,19 @@ static void emit_ut_struct_getter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "}\n");
       --ndnt;
     }
     ++ndnt;
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "err = false;\n");
 
     fputc('\n', f);
     fprintf(f, "error:\n");
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "free(test_buf);\n");
   }
   else /* concrete type */
@@ -2627,7 +2616,7 @@ static void emit_ut_struct_setter(FILE *f,
   {
     ndnt = 1;
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "test_buf = malloc(sizeof(uint8_t) * sizeof(%s));\n",
             m->type_name);
@@ -2636,14 +2625,14 @@ static void emit_ut_struct_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f,
               "for (i%d = 0; i%d < %d; i%d++)\n",
               i + 1,
               i + 1,
               m->arrays->array[i]->size,
               i + 1);
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "{\n");
       ++ndnt;
     }
@@ -2659,7 +2648,7 @@ static void emit_ut_struct_setter(FILE *f,
       arr_str = csplat_strapp(arr_str, "]");
     }
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "memset(&val%s, (uint8_t)i%d, sizeof(uint8_t) * sizeof(%s));\n",
             arr_str,
@@ -2673,13 +2662,13 @@ static void emit_ut_struct_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "}\n");
       --ndnt;
     }
     ++ndnt;
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "%s_%s_set_%s(&st, val);\n",
             proj_name,
             d->st->name,
@@ -2687,14 +2676,14 @@ static void emit_ut_struct_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f,
               "for (i%d = 0; i%d < %d; i%d++)\n",
               i + 1,
               i + 1,
               m->arrays->array[i]->size,
               i + 1);
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "{\n");
       ++ndnt;
     }
@@ -2710,13 +2699,13 @@ static void emit_ut_struct_setter(FILE *f,
       arr_str = csplat_strapp(arr_str, "]");
     }
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "memset(test_buf, (uint8_t)i%d, sizeof(uint8_t) * sizeof(%s));\n",
             i,
             m->type_name);
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f,
             "if (memcmp(&st.%s%s, test_buf, sizeof(uint8_t) * sizeof(%s)))\n",
             m->name,
@@ -2727,7 +2716,7 @@ static void emit_ut_struct_setter(FILE *f,
     arr_str = NULL;
 
     ++ndnt;
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "goto error;\n");
     --ndnt;
 
@@ -2735,7 +2724,7 @@ static void emit_ut_struct_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      indent(f, ndnt);
+      findent(f, ndnt);
       fprintf(f, "}\n");
       --ndnt;
     }
@@ -2743,13 +2732,13 @@ static void emit_ut_struct_setter(FILE *f,
 
     fputc('\n', f);
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "err = false;\n");
 
     fputc('\n', f);
     fprintf(f, "error:\n");
 
-    indent(f, ndnt);
+    findent(f, ndnt);
     fprintf(f, "free(test_buf);\n");
   }
   else /* concrete type */

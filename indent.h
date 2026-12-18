@@ -24,6 +24,9 @@
 #ifndef INDENT_H
 #define INDENT_H
 
-void csplat_indent(unsigned int indent);
+#include <stdio.h>
+
+void indent(unsigned int indent);
+void findent(FILE *f, int indent);
 
 #endif // INDENT_H

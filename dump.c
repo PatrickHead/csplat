@@ -190,14 +190,14 @@ void csplat_enum_dump(csplat_enum *ed, unsigned int ind)
 {
   if (!ed) return;
 
-  csplat_indent(ind);
+  indent(ind);
   printf("enum");
 
   if (ed->name) printf(" %s", ed->name);
 
   printf("\n");
 
-  csplat_indent(ind);
+  indent(ind);
   printf("{\n");
 
   ++ind;
@@ -206,7 +206,7 @@ void csplat_enum_dump(csplat_enum *ed, unsigned int ind)
 
   --ind;
 
-  csplat_indent(ind);
+  indent(ind);
   printf("};\n");
 }
 
@@ -248,7 +248,7 @@ void csplat_enumeration_dump(csplat_enumeration *e, unsigned int ind)
 {
   if (!e) return;
 
-  csplat_indent(ind);
+  indent(ind);
   printf("%s", e->name ? e->name : "[UNKNOWN]");
 
   if (e->value != ENUM_DEFAULT) printf(" = %d", e->value);
@@ -268,14 +268,14 @@ void csplat_union_dump(csplat_union *ud, unsigned int ind)
 {
   if (!ud) return;
 
-  csplat_indent(ind);
+  indent(ind);
   printf("union");
 
   if (ud->name) printf(" %s", ud->name);
 
   printf("\n");
 
-  csplat_indent(ind);
+  indent(ind);
   printf("{\n");
 
   ++ind;
@@ -284,7 +284,7 @@ void csplat_union_dump(csplat_union *ud, unsigned int ind)
 
   --ind;
 
-  csplat_indent(ind);
+  indent(ind);
   printf("};\n");
 }
 
@@ -302,14 +302,14 @@ void csplat_struct_dump(csplat_struct *sd, unsigned int ind)
 {
   if (!sd) return;
 
-  csplat_indent(ind);
+  indent(ind);
   printf("struct");
 
   if (sd->name) printf(" %s", sd->name);
 
   printf("\n");
 
-  csplat_indent(ind);
+  indent(ind);
   printf("{\n");
 
   ++ind;
@@ -318,7 +318,7 @@ void csplat_struct_dump(csplat_struct *sd, unsigned int ind)
 
   --ind;
 
-  csplat_indent(ind);
+  indent(ind);
   printf("};\n");
 }
 
@@ -358,7 +358,7 @@ void csplat_member_dump(csplat_member *m, unsigned int ind)
 
   if (!m) return;
 
-  csplat_indent(ind);
+  indent(ind);
 
   if (!m->type_name && !m->name)
     printf("ERROR no type or name\n");
@@ -424,7 +424,7 @@ void csplat_comment_dump(csplat_comment *c, unsigned int ind)
 
   if (c->n_lines)
   {
-    csplat_indent(ind);
+    indent(ind);
     printf("/*");
     if (c->n_lines > 1) printf("\n");
     else printf(" ");
@@ -433,13 +433,13 @@ void csplat_comment_dump(csplat_comment *c, unsigned int ind)
     {
       if (c->n_lines > 1)
       {
-        csplat_indent(ind);
+        indent(ind);
         printf(" *  %s\n", c->line[i]);
       }
       else printf("%s", c->line[i]);
     }
 
-    if (c->n_lines > 1) csplat_indent(ind);
+    if (c->n_lines > 1) indent(ind);
     printf(" */\n");
   }
 }

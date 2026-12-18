@@ -28,18 +28,28 @@
 #define INDENT_SPACES 2  /**<  spaces per indent  */
 
   /**
-   *  @brief  emits INDENT_SPACES @p indent number of times
+   *  @brief  emits INDENT_SPACES @p indent number of times to stdout
    *
-   *  @param indent - number of indents
+   *  @param n - number of indents
    *
    *  @par Returns
    *         Nothing.
    */
 
-void csplat_indent(unsigned int indent)
-{
-  int i;
+void indent(unsigned int n) { findent(stdout, n); }
 
-  for (i = 0; i < indent * INDENT_SPACES; i++) putchar(' ');
+  /**
+   *  @brief  emits INDENT_SPACES @p indent number of times to @p f
+   *
+   *  @param f - @a FILE pointer
+   *  @param n - number of indents
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
+void findent(FILE *f, int n)
+{
+  for (int i = 0; f && (i < n * INDENT_SPACES); i++) fputc(' ', f);
 }
 
