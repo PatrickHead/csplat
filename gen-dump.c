@@ -21,9 +21,17 @@
  *  @brief generate functions to dump contents of all project data structs
  */
 
-#warning add internal annotation
-
 #include "gen-dump.h"
+
+  /**
+   *  @brief API to generate dump functions for @p decl
+   *
+   *  these functions are mostly useful for development and debugging
+   *
+   *  @param proj - pointer to @a csplat_project struct
+   *
+   *  @return true if errors, false on success
+   */
 
 bool csplat_generate_dump(csplat_project *proj)
 {

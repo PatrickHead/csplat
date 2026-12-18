@@ -21,9 +21,16 @@
  *  @brief generate API functions providing AVL tree code
  */
 
-#warning add internal annotation
-
 #include "gen-avl.h"
+
+  /**
+   *  @brief generates API functions to manage an AVL tree for @p decl
+   *
+   *  @param proj - pointer to @a csplat_project struct
+   *  @param decl - pointer to @a csplat_declaration struct
+   *
+   *  @return true if errors, false on success
+   */
 
 bool csplat_generate_avl(csplat_project *proj, csplat_declaration *decl)
 {

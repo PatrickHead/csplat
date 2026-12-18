@@ -21,9 +21,17 @@
  *  @brief functions to assist in generating header files
  */
 
-#warning add internal annotation
-
 #include "header.h"
+
+  /**
+   *  @brief  emits starting header guard
+   *
+   *  @param f - pointer to open @a FILE
+   *  @param guard_name - macro name of header guard
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_header_emit_guard_start(FILE *f, const char *guard_name)
 {
@@ -37,6 +45,16 @@ exit:
   return;
 }
 
+  /**
+   *  @brief  emits end of header guard
+   *
+   *  @param f - pointer to open @a FILE
+   *  @param guard_name - macro name of header guard
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_header_emit_guard_end(FILE *f, const char *guard_name)
 {
   if (!f || !guard_name) goto exit;
@@ -46,6 +64,16 @@ void csplat_header_emit_guard_end(FILE *f, const char *guard_name)
 exit:
   return;
 }
+
+  /**
+   *  @brief  emits starting C++ compability directives
+   *
+   *  @param f - pointer to open @a FILE
+   *  @param guard_name - macro name of header guard
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_header_emit_cpp_compat_start(FILE *f, csplat_project *p)
 {
@@ -67,6 +95,16 @@ void csplat_header_emit_cpp_compat_start(FILE *f, csplat_project *p)
 exit:
   return;
 }
+
+  /**
+   *  @brief  emits end of C++ compability directives
+   *
+   *  @param f - pointer to open @a FILE
+   *  @param guard_name - macro name of header guard
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_header_emit_cpp_compat_end(FILE *f, csplat_project *p)
 {

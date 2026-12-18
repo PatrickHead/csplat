@@ -21,9 +21,15 @@
  *  @brief generate API functions to create Makefile(s) for project
  */
 
-#warning add internal annotation
-
 #include "gen-makefile.h"
+
+  /**
+   *  @brief generates Makefile(s) for @p proj
+   *
+   *  @param proj - pointer to @a csplat_project struct
+   *
+   *  @return true if errors, false on success
+   */
 
 bool csplat_generate_makefile(csplat_project *proj)
 {

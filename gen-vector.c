@@ -21,9 +21,16 @@
  *  @brief generate API functions providing C++-like vector code
  */
 
-#warning add internal annotation
-
 #include "gen-vector.h"
+
+  /**
+   *  @brief generates API functions to manage a C++ like vector for @p decl
+   *
+   *  @param proj - pointer to @a csplat_project struct
+   *  @param decl - pointer to @a csplat_declaration struct
+   *
+   *  @return true if errors, false on success
+   */
 
 bool csplat_generate_vector(csplat_project *proj, csplat_declaration *decl)
 {

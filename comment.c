@@ -21,14 +21,21 @@
  *  @brief struct and functions to hold code comments
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
 
 #include "strapp.h"
 #include "comment.h"
+
+  /**
+   *  @brief creates a new instance of a @a csplat_comment struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to new @a csplat_comment struct
+   */
 
 csplat_comment *csplat_comment_new(void)
 {
@@ -39,6 +46,14 @@ csplat_comment *csplat_comment_new(void)
 
   return c;
 }
+
+  /**
+   *  @brief creates a copy of a @p c
+   *
+   *  @param c - pointer to @a csplat_comment to copy
+   *
+   *  @return pointer to new @a csplat_comment struct
+   */
 
 csplat_comment *csplat_comment_dup(csplat_comment *c)
 {
@@ -56,6 +71,15 @@ exit:
   return nc;
 }
 
+  /**
+   *  @brief frees all memory allocated to @p c
+   *
+   *  @param c - pointer to @a csplat_comment to copy
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_comment_free(csplat_comment *c)
 {
   int i;
@@ -65,6 +89,16 @@ void csplat_comment_free(csplat_comment *c)
   if (c->line) free(c->line);
   free(c);
 }
+
+  /**
+   *  @brief appends @p line to @p c
+   *
+   *  @param c - pointer to @a csplat_comment to copy
+   *  @param line - string containing new comment line to add
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_comment_add_line(csplat_comment *c, char *line)
 {
@@ -83,6 +117,20 @@ void csplat_comment_add_line(csplat_comment *c, char *line)
 exit:
   return;
 }
+
+  /**
+   *  @brief formats comment lines contained in @p c
+   *
+   *  uses @p field_width to control where comment fields are wrapped
+   *  considers @p a_type for output, ie. regular vs doxygen style comments
+   *  the caller owns the string returned by this function
+   *
+   *  @param c - pointer to @a csplat_comment to copy
+   *  @param field_width - comment wrapping hint
+   *  @param a_type - @a csplat_annotation_type
+   *
+   *  @return  string containing formatted comment
+   */
 
 char *format_comment_lines(csplat_comment *c,
                            int field_width,

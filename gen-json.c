@@ -21,9 +21,16 @@
  *  @brief generate functions to create JSON data from a declaration
  */
 
-#warning add internal annotation
-
 #include "gen-json.h"
+
+  /**
+   *  @brief API to generate JSON representation of data in @p decl
+   *
+   *  @param proj - pointer to @a csplat_project struct
+   *  @param decl - pointer to @a csplat_declaration struct
+   *
+   *  @return true if errors, false on success
+   */
 
 bool csplat_generate_json(csplat_project *proj, csplat_declaration *decl)
 {

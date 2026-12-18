@@ -20,27 +20,80 @@
  *
  *  @brief functions to handle list of comments accumulated ("suspended") for
  *         next emitted comment section
+ *
+ *  A suspended comment is a global buffer used to accumulate parsed comments
+ *  into a single comment for use later.
  */
-
-#warning add internal annotation
 
 #include <stddef.h>
 
 #include "comment-suspense.h"
 
-static csplat_comment *pending = NULL;
+static csplat_comment *pending = NULL;  /**<  GLOBAL: holds cumulative comment */
+
+  /**
+   *  @brief  initialized comment suspense module, must be called before other
+   *          functions are called
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_comment_suspense_init(void) { csplat_comment_suspense_clear(); }
 
+  /**
+   *  @brief  cleanup comment suspense module, should be called when suspended
+   *          comments are no longer tracked
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_comment_suspense_cleanup(void) { csplat_comment_suspense_clear(); }
+
+  /**
+   *  @brief  clears and resets the global suspended comment
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_comment_suspense_clear(void)
 {
-  csplat_comment_free(pending);
+  if (pending) csplat_comment_free(pending);
   pending = NULL;
 }
 
+  /**
+   *  @brief  returns the currently pending comment, if any
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a csplat_comment struct
+   */
+
 csplat_comment *csplat_comment_suspense_pending(void) { return pending; }
+
+  /**
+   *  @brief  sets suspended comment
+   *
+   *          NOTE:  this replaces any existing pending comment in its entirety
+   *
+   *  @param c - pointer to @a csplat_comment struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_comment_suspense_suspend(csplat_comment *c)
 {

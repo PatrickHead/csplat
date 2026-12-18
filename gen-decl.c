@@ -21,13 +21,24 @@
  *  @brief generic declaration function generator
  */
 
-#warning add internal annotation
-
 #include "project.h"
 #include "gen-decl.h"
 #include "gen-decl-enum.h"
 #include "gen-decl-union.h"
 #include "gen-decl-struct.h"
+
+  /**
+   *  @brief  generates API functions to manage an instance an enum, struct, 
+   *          or union
+   *
+   *          NOTE:  This function dispatches to specific code generator each
+   *                 type of declaration
+   *
+   *  @param proj - pointer to @a cspl_project struct
+   *  @param decl - pointer to @a cspl_declaration struct
+   *
+   *  @return true on error, false on success
+   */
 
 bool csplat_generate_declaration(csplat_project *proj, csplat_declaration *decl)
 {

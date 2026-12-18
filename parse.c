@@ -22,8 +22,6 @@
  *         enums, structs, and unions
  */
 
-#warning add internal annotation
-
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -35,6 +33,10 @@
 #include <ctype.h>
 
 #include "parse.h"
+
+  /*
+   *  module specific function prototypes
+   */
 
 static bool parse_illumination(char **s);
 static void parse_comment(char **s);
@@ -75,7 +77,17 @@ static void fix_csplat_enumeration_values(csplat_enumerations *es);
 static char *filename_to_project_name(const char *filename);
 static char *find_path(csplat_include_directories *id, char *name);
 
-bool fatal_error = false;
+bool fatal_error = false;  /**<  true to stop further parsing  */
+
+  /**
+   *  @brief  parses a list of files
+   *
+   *  @param proj - pointer to @a cspl_project struct
+   *  @param n_files - number of strings in @p files
+   *  @param files - array of string pointers, each containing a file name
+   *
+   *  @return true on error, false on success
+   */
 
 bool csplat_parse_files(csplat_project *proj, int n_files, char **files)
 {
@@ -144,6 +156,15 @@ exit:
   return errors;
 }
 
+  /**
+   *  @brief  parses a single file
+   *
+   *  @param proj - pointer to @a cspl_project struct
+   *  @param file_name - string containing file name
+   *
+   *  @return true on error, false on success
+   */
+
 bool csplat_parse_file(csplat_project *proj, char *file_name)
 {
   bool errors = true;
@@ -200,6 +221,18 @@ exit:
 
   return errors;
 }
+
+  /**
+   *  @brief  parses a string containing valid C language declarations
+   *
+   *  NOTE:  only parses enum, struct, and union declarations
+   *
+   *  @param proj - pointer to @a cspl_project struct
+   *  @param file_name - string containing file name
+   *  @param s - string buffer to parse
+   *
+   *  @return true on error, false on success
+   */
 
 bool csplat_parse_buffer(csplat_project *proj, char *file_name, char *s)
 {
@@ -302,6 +335,10 @@ bool csplat_parse_buffer(csplat_project *proj, char *file_name, char *s)
 exit:
   return errors;
 }
+
+  /*
+   *  module specific functions
+   */
 
 bool parse_illumination(char **s)
 {

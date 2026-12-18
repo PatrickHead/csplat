@@ -21,9 +21,16 @@
  *  @brief generate API functions providing XML code
  */
 
-#warning add internal annotation
-
 #include "gen-xml.h"
+
+  /**
+   *  @brief API to generate XML representation of data in @p decl
+   *
+   *  @param proj - pointer to @a csplat_project struct
+   *  @param decl - pointer to @a csplat_declaration struct
+   *
+   *  @return true if errors, false on success
+   */
 
 bool csplat_generate_xml(csplat_project *proj, csplat_declaration *decl)
 {

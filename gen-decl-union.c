@@ -21,8 +21,6 @@
  *  @brief generate API functions for a union declaration
  */
 
-#warning add internal annotation
-
 #include <stdio.h>
 
 #include <stdlib.h>
@@ -41,13 +39,21 @@
 #include "comment-suspense.h"
 #include "gen-decl-union.h"
 
-#define N_SPACES 2
+#define N_SPACES 2  /**<  defines spaces per indent  */
+
+  /**
+   *  @brief identifies type of file to generate
+   */
 
 typedef enum
 {
-  file_type_header,
-  file_type_source
+  file_type_header,  /**<  header file generation  */
+  file_type_source   /**<  source file generation  */
 } file_type;
+
+  /*
+   *  module specific function prototypes
+   */
 
 static void indent(FILE *f, int n);
 
@@ -113,6 +119,15 @@ static char *make_file_name(csplat_project *p, csplat_union *un, file_type ft);
 static bool has_stdbool(csplat_union *un);
 static bool has_stdint(csplat_union *un);
 
+  /**
+   *  @brief  generates API functions to manage an instance of @p un
+   *
+   *  @param proj - pointer to @a cspl_project struct
+   *  @param st - pointer to @a cspl_union struct
+   *
+   *  @return true on error, false on success
+   */
+
 bool csplat_generate_declaration_union(csplat_project *proj, csplat_union *un)
 {
   bool errors = false;
@@ -125,6 +140,10 @@ bool csplat_generate_declaration_union(csplat_project *proj, csplat_union *un)
 exit:
   return errors;
 }
+
+  /*
+   *  module specific functions
+   */
 
 static void indent(FILE *f, int n)
 {

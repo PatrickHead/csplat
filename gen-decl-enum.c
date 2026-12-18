@@ -21,8 +21,6 @@
  *  @brief generate API functions for an enum declaration
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -39,11 +37,19 @@
 #include "comment-suspense.h"
 #include "gen-decl-enum.h"
 
+  /**
+   *  @brief identifies type of file to generate
+   */
+
 typedef enum
 {
-  file_type_header,
-  file_type_source
+  file_type_header,  /**<  header file generation  */
+  file_type_source   /**<  source file generation  */
 } file_type;
+
+  /*
+   *  module specific function prototyes
+   */
 
 static char *header_name(csplat_project *p, csplat_enum *en);
 static char *type_name(csplat_project *p, csplat_enum *en);
@@ -75,6 +81,15 @@ static void emit_source_from_string_function(FILE *f,
 
 static char *make_file_name(csplat_project *p, csplat_enum *en, file_type ft);
 
+  /**
+   *  @brief  generates API functions to manage an instance of @p en
+   *
+   *  @param proj - pointer to @a cspl_project struct
+   *  @param st - pointer to @a cspl_enum struct
+   *
+   *  @return true on error, false on success
+   */
+
 bool csplat_generate_declaration_enum(csplat_project *proj, csplat_enum *en)
 {
   bool errors = true;
@@ -87,6 +102,10 @@ bool csplat_generate_declaration_enum(csplat_project *proj, csplat_enum *en)
 exit:
   return errors;
 }
+
+  /*
+   *  module specific functions
+   */
 
 static char *header_name(csplat_project *p, csplat_enum *en)
 {

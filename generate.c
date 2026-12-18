@@ -21,8 +21,6 @@
  *  @brief master function that generates all configured code modules
  */
 
-#warning add internal annotation
-
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -30,23 +28,36 @@
 #include "generate.h"
 #include "mkdir_p.h"
 
-/*  
- *  implementation notes
- *
- *    supported api interfaces:
- *      declaration (always, if it doesn't exist?):
- *        enum
- *        union
- *        struct
- *      makefile (optional)
- *      vector (struct or union) (optional)
- *      list (struct or union) (optional)
- *      avl (struct or union) (optional)
- *      dump (optional)
- *      annotation (optional):
- *        plain
- *        doxygen
- */
+  /**
+   *  @brief  main code generator for @p proj
+   *
+   *  implementation notes
+   *
+   *    supported api interfaces
+   *
+   *      declaration (always, if it doesn't exist)
+   *        enum
+   *        union
+   *        struct
+   *
+   *      makefile (optional)
+   *
+   *      vector (struct or union) (optional)
+   *
+   *      list (struct or union) (optional)
+   *
+   *      avl (struct or union) (optional)
+   *
+   *      dump (optional)
+   *
+   *      annotation (optional)
+   *        plain
+   *        doxygen
+   *
+   *  @param proj - pointer to @a cspl_project struct
+   *
+   *  @return true on error, false on success
+   */
 
 bool csplat_generate(csplat_project *proj)
 {
@@ -101,6 +112,14 @@ bool csplat_generate(csplat_project *proj)
 exit:
   return errors;
 }
+
+  /**
+   *  @brief  generates output directory @p proj
+   *
+   *  @param proj - pointer to @a cspl_project struct
+   *
+   *  @return true on error, false on success
+   */
 
 bool csplat_generate_output_directory(csplat_project *proj)
 {

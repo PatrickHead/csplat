@@ -22,8 +22,6 @@
  *         project
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -34,7 +32,11 @@
 
 #include "gen-tests.h"
 
-#define N_SPACES 2
+#define N_SPACES 2  /**<  defines number of spaces per indent  */
+
+  /*
+   *  module specific function prototypes
+   */
 
 static void indent(FILE *f, int n);
 static void tests(csplat_project *p, csplat_declaration *d);
@@ -93,6 +95,14 @@ static void emit_ut_struct_callback_set_member(FILE *f,
                                                csplat_declaration *d,
                                                csplat_member *m);
 
+  /**
+   *  @brief generates unit test code for basic declaration functions
+   *
+   *  @param proj - pointer to @a csplat_project struct
+   *
+   *  @return true if errors occurred, false on success
+   */
+
 bool csplat_generate_tests(csplat_project *proj)
 {
   bool errors = true;
@@ -115,6 +125,10 @@ bool csplat_generate_tests(csplat_project *proj)
 exit:
   return errors;
 }
+
+  /*
+   * module specific functions
+   */
 
 static void indent(FILE *f, int n)
 {

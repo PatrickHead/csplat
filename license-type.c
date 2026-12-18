@@ -21,11 +21,17 @@
  *  @brief enum to identify license type that is include in generated code
  */
 
-#warning add internal annotation
-
 #include <string.h>
 
 #include "license-type.h"
+
+  /**
+   *  @brief  converts @a csplat_license_type to string representation
+   *
+   *  @param type - @a cspl_license_type value
+   *
+   *  @return string containing text version of license type
+   */
 
 const char *csplat_license_type_to_string(csplat_license_type type)
 {
@@ -39,6 +45,14 @@ const char *csplat_license_type_to_string(csplat_license_type type)
 
   return "none";
 }
+
+  /**
+   *  @brief  converts string representation to @a csplat_license_type value
+   *
+   *  @param s - string containing text version of license type
+   *
+   *  @return @a csplat_license_type value
+   */
 
 csplat_license_type csplat_license_type_from_string(const char *s)
 {

@@ -21,13 +21,20 @@
  *  @brief helper function to indent generated output
  */
 
-#warning add internal annotation
-
 #include <stdio.h>
 
 #include "indent.h"
 
-#define INDENT_SPACES 2
+#define INDENT_SPACES 2  /**<  spaces per indent  */
+
+  /**
+   *  @brief  emits INDENT_SPACES @p indent number of times
+   *
+   *  @param indent - number of indents
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_indent(unsigned int indent)
 {

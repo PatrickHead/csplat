@@ -21,11 +21,17 @@
  *  @brief enum and functions that identify style of code annotation
  */
 
-#warning add internal annotation
-
 #include <string.h>
 
 #include "annotation-type.h"
+
+  /**
+   *  @brief  converts @a csplat_annotation_type to string representation
+   *
+   *  @param type - @a cspl_annotation_type value
+   *
+   *  @return string containing text version of annotation type
+   */
 
 const char *csplat_annotation_type_to_string(csplat_annotation_type type)
 {
@@ -38,6 +44,14 @@ const char *csplat_annotation_type_to_string(csplat_annotation_type type)
 
   return "none";
 }
+
+  /**
+   *  @brief  converts string representation to @a csplat_annotation_type value
+   *
+   *  @param s - string containing text version of annotation type
+   *
+   *  @return @a csplat_annotation_type value
+   */
 
 csplat_annotation_type csplat_annotation_type_from_string(const char *s)
 {

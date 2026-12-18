@@ -2,54 +2,58 @@ CC = gcc
 #CFLAGS = -Wall -g0 -O3
 CFLAGS = -Wall -g -O0
 
-LIB_MODULES = strapp.o \
-              mkdir_p.o \
+LIB_OBJS = strapp.o \
+           mkdir_p.o \
 							declaration-type.o \
-              include-type.o \
-              source-type.o \
-              include-directories.o \
-              file.o \
-              files.o \
-              include.o \
-              includes.o \
-              enumeration.o \
-              enumerations.o \
-              enum.o \
-              array.o \
-              arrays.o \
-              member.o \
-              members.o \
-              union.o \
-              struct.o \
-              declaration.o \
-              declarations.o \
-              project.o \
-              indent.o \
-              parse.o \
-              dump.o \
-              annotation-type.o \
-              license-type.o \
-              options.o \
-              header.o \
-							generate.o \
-							gen-decl.o \
-							gen-decl-enum.o \
-							gen-decl-union.o \
-							gen-decl-struct.o \
-							gen-makefile.o \
-							gen-vector.o \
-							gen-list.o \
-							gen-avl.o \
-							gen-dump.o \
-							gen-xml.o \
-							gen-json.o \
-							gen-tests.o \
-							license.o \
-							copyright.o \
-							comment.o \
-							comment-suspense.o
+           include-type.o \
+           source-type.o \
+           include-directories.o \
+           file.o \
+           files.o \
+           include.o \
+           includes.o \
+           enumeration.o \
+           enumerations.o \
+           enum.o \
+           array.o \
+           arrays.o \
+           member.o \
+           members.o \
+           union.o \
+           struct.o \
+           declaration.o \
+           declarations.o \
+           project.o \
+           indent.o \
+           parse.o \
+           dump.o \
+           annotation-type.o \
+           license-type.o \
+           options.o \
+           header.o \
+           generate.o \
+           gen-decl.o \
+           gen-decl-enum.o \
+           gen-decl-union.o \
+           gen-decl-struct.o \
+           gen-makefile.o \
+           gen-vector.o \
+           gen-list.o \
+           gen-avl.o \
+           gen-dump.o \
+           gen-xml.o \
+           gen-json.o \
+           gen-tests.o \
+           license.o \
+           copyright.o \
+           comment.o \
+           comment-suspense.o
 
-all: csplat $(LIB_MODULES)
+all: csplat
+	@echo
+	@echo WARNING:  static functions are not annotated
+	@echo WARNING:  fix csplat_indent/indent references
+	@echo
 
 mkdir_p.h:
 
@@ -258,7 +262,7 @@ comment-suspense.o: comment-suspense.c comment-suspense.h
 
 csplat.o: csplat.c parse.h dump.h
 
-csplat: csplat.o $(LIB_MODULES)
+csplat: csplat.o $(LIB_OBJS)
 
 clean:
 	@rm -f csplat

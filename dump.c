@@ -21,14 +21,22 @@
  *  @brief functions to display contents of all components of a parsed project
  */
 
-#warning add internal annotation
-
 #include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
 
 #include "indent.h"
 #include "dump.h"
+
+  /**
+   *  @brief  dumps contents of @p p including children
+   *
+   *  @param p - pointer to @a cspl_project struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_project_dump(csplat_project *p, unsigned int ind)
 {
@@ -70,6 +78,16 @@ void csplat_project_dump(csplat_project *p, unsigned int ind)
   if (p->declarations) csplat_declarations_dump(p->declarations, ind);
 }
 
+  /**
+   *  @brief  dumps contents of @p is including children
+   *
+   *  @param p - pointer to @a cspl_includes struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_includes_dump(csplat_includes *is, unsigned int ind)
 {
   int i;
@@ -81,6 +99,16 @@ void csplat_includes_dump(csplat_includes *is, unsigned int ind)
 
   if (i) printf("\n");
 }
+
+  /**
+   *  @brief  dumps contents of @p id including children
+   *
+   *  @param p - pointer to @a cspl_include struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_include_dump(csplat_include *id, unsigned int ind)
 {
@@ -103,6 +131,16 @@ exit:
   return;
 }
 
+  /**
+   *  @brief  dumps contents of @p ds including children
+   *
+   *  @param p - pointer to @a cspl_declarations struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_declarations_dump(csplat_declarations *ds, unsigned int ind)
 {
   int i;
@@ -116,6 +154,16 @@ void csplat_declarations_dump(csplat_declarations *ds, unsigned int ind)
   }
 }
 
+  /**
+   *  @brief  dumps contents of @p d including children
+   *
+   *  @param p - pointer to @a cspl_declaration struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_declaration_dump(csplat_declaration *d, unsigned int ind)
 {
   if (!d) return;
@@ -127,6 +175,16 @@ void csplat_declaration_dump(csplat_declaration *d, unsigned int ind)
     case csplat_declaration_type_struct: csplat_struct_dump(d->st, ind); break;
   }
 }
+
+  /**
+   *  @brief  dumps contents of @p ed including children
+   *
+   *  @param p - pointer to @a cspl_enum struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_enum_dump(csplat_enum *ed, unsigned int ind)
 {
@@ -152,6 +210,16 @@ void csplat_enum_dump(csplat_enum *ed, unsigned int ind)
   printf("};\n");
 }
 
+  /**
+   *  @brief  dumps contents of @p es including children
+   *
+   *  @param p - pointer to @a cspl_enumerations struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_enumerations_dump(csplat_enumerations *es, unsigned int ind)
 {
   int i;
@@ -166,6 +234,16 @@ void csplat_enumerations_dump(csplat_enumerations *es, unsigned int ind)
   }
 }
 
+  /**
+   *  @brief  dumps contents of @p e including children
+   *
+   *  @param p - pointer to @a cspl_enumeration struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_enumeration_dump(csplat_enumeration *e, unsigned int ind)
 {
   if (!e) return;
@@ -175,6 +253,16 @@ void csplat_enumeration_dump(csplat_enumeration *e, unsigned int ind)
 
   if (e->value != ENUM_DEFAULT) printf(" = %d", e->value);
 }
+
+  /**
+   *  @brief  dumps contents of @p ud including children
+   *
+   *  @param p - pointer to @a cspl_union struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_union_dump(csplat_union *ud, unsigned int ind)
 {
@@ -200,6 +288,16 @@ void csplat_union_dump(csplat_union *ud, unsigned int ind)
   printf("};\n");
 }
 
+  /**
+   *  @brief  dumps contents of @p sd including children
+   *
+   *  @param p - pointer to @a cspl_struct struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_struct_dump(csplat_struct *sd, unsigned int ind)
 {
   if (!sd) return;
@@ -224,6 +322,16 @@ void csplat_struct_dump(csplat_struct *sd, unsigned int ind)
   printf("};\n");
 }
 
+  /**
+   *  @brief  dumps contents of @p ms including children
+   *
+   *  @param p - pointer to @a cspl_members struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_members_dump(csplat_members *ms, unsigned int ind)
 {
   int i;
@@ -232,6 +340,16 @@ void csplat_members_dump(csplat_members *ms, unsigned int ind)
 
   for (i = 0; i < ms->n; i++) csplat_member_dump(ms->member[i], ind);
 }
+
+  /**
+   *  @brief  dumps contents of @p m including children
+   *
+   *  @param p - pointer to @a cspl_member struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_member_dump(csplat_member *m, unsigned int ind)
 {
@@ -287,6 +405,16 @@ void csplat_member_dump(csplat_member *m, unsigned int ind)
     putchar('\n');
   }
 }
+
+  /**
+   *  @brief  dumps contents of @p c including children
+   *
+   *  @param p - pointer to @a cspl_comment struct
+   *  @param ind - indentation level
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_comment_dump(csplat_comment *c, unsigned int ind)
 {

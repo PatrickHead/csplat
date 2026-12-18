@@ -21,9 +21,16 @@
  *  @brief generate API functions providing list code
  */
 
-#warning add internal annotation
-
 #include "gen-list.h"
+
+  /**
+   *  @brief generates API functions to manage a linked list for @p decl
+   *
+   *  @param proj - pointer to @a csplat_project struct
+   *  @param decl - pointer to @a csplat_declaration struct
+   *
+   *  @return true if errors, false on success
+   */
 
 bool csplat_generate_list(csplat_project *proj, csplat_declaration *decl)
 {
