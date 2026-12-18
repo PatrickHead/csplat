@@ -25,13 +25,20 @@
  *                by the project
  */
 
-#warning add internal annotation
-
 #include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "include.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_include struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_include struct
+   */
 
 csplat_include *csplat_include_new(void)
 {
@@ -42,6 +49,15 @@ csplat_include *csplat_include_new(void)
 
   return id;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p id
+   *
+   *  @param id - pointer to @a cspl_include struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_include_free(csplat_include *id)
 {

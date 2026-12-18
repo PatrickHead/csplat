@@ -21,13 +21,20 @@
  *  @brief struct and functions to manage csplat project
  */
 
-#warning add internal annotation
-
 #include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "project.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_project struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_project struct
+   */
 
 csplat_project *csplat_project_new(void)
 {
@@ -38,6 +45,15 @@ csplat_project *csplat_project_new(void)
 
   return p;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p p
+   *
+   *  @param p - pointer to @a cspl_project struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_project_free(csplat_project *p)
 {

@@ -21,12 +21,19 @@
  *  @brief struct and functions to handle an enum decl
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "enum.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_enum struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_enum struct
+   */
 
 csplat_enum *csplat_enum_new(void)
 {
@@ -37,6 +44,15 @@ csplat_enum *csplat_enum_new(void)
 
   return e;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p e
+   *
+   *  @param e - pointer to @a cspl_enum struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_enum_free(csplat_enum *e)
 {

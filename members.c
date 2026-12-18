@@ -21,12 +21,19 @@
  *  @brief struct and functions to manage a list of @a member structs
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "members.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_members struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_members struct
+   */
 
 csplat_members *csplat_members_new(void)
 {
@@ -37,6 +44,15 @@ csplat_members *csplat_members_new(void)
 
   return es;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p ms
+   *
+   *  @param ms - pointer to @a cspl_members struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_members_free(csplat_members *ms)
 {
@@ -52,6 +68,15 @@ void csplat_members_free(csplat_members *ms)
 exit:
   return;
 }
+
+  /**
+   *  @brief  adds @a csplat_member to @p ms
+   *
+   *  @param ms - pointer to @a cspl_members struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_members_add(csplat_members *ms, csplat_member *m)
 {
@@ -71,6 +96,14 @@ exit:
   return;
 }
 
+  /**
+   *  @brief  returns for 'anonymous' member of @p ms
+   *
+   *  @param ms - pointer to @a cspl_members struct
+   *
+   *  @return pointer to @a csplat_member if found, NULL if not found
+   */
+
 csplat_member *csplat_members_find_anonymous(csplat_members *ms)
 {
   csplat_member *m = NULL;
@@ -84,6 +117,7 @@ csplat_member *csplat_members_find_anonymous(csplat_members *ms)
     if (m && !m->name)
       break;
   }
+  if (i >= ms->n) m = NULL;
 
 exit:
   return m;

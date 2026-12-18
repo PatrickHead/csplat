@@ -22,14 +22,21 @@
  *         declaration
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 
 #include "strapp.h"
 #include "member.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_member struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_member struct
+   */
 
 csplat_member *csplat_member_new(void)
 {
@@ -40,6 +47,14 @@ csplat_member *csplat_member_new(void)
 
   return m;
 }
+
+  /**
+   *  @brief  creates an instance of @a cspl_member struct
+   *
+   *  @param m - pointer to @a cspl_member struct
+   *
+   *  @return pointer to @a cspl_member struct
+   */
 
 csplat_member *csplat_member_dup(csplat_member *m)
 {
@@ -63,6 +78,15 @@ exit:
   return new_m;
 }
 
+  /**
+   *  @brief  frees all memory allocated to @p m
+   *
+   *  @param m - pointer to @a cspl_member struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_member_free(csplat_member *m)
 {
   if (!m) goto exit;
@@ -76,6 +100,15 @@ void csplat_member_free(csplat_member *m)
 exit:
   return;
 }
+
+  /**
+   *  @brief  returns well formed variable declaration based on type declaration
+   *          in @p m
+   *
+   *  @param m - pointer to @a cspl_member struct
+   *
+   *  @return string containing variable declaration
+   */
 
 char *csplat_member_variable_decl(csplat_member *m)
 {
@@ -116,6 +149,15 @@ exit:
 
   return decl;
 }
+
+  /**
+   *  @brief  returns well formed function parameter based on type declaration
+   *          in @p m
+   *
+   *  @param m - pointer to @a cspl_member struct
+   *
+   *  @return string containing function parameter
+   */
 
 char *csplat_member_parameter_decl(csplat_member *m)
 {
@@ -181,6 +223,19 @@ exit:
 
   return decl;
 }
+
+  /**
+   *  @brief  returns well formed anonymous function parameter based on type
+   *          declaration in @p m
+   *
+   *  NOTE:  This is useful for generated function declarations that have
+   *         multi-level arrays as parameter, and need the first level to
+   *         look like '(*)'
+   *
+   *  @param m - pointer to @a cspl_member struct
+   *
+   *  @return string containing function parameter
+   */
 
 char *csplat_member_anonymous_parameter_decl(csplat_member *m)
 {

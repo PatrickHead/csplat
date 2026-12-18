@@ -21,12 +21,19 @@
  *  @brief struct and functions to record single level of array declaration
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "array.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_array struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_array struct
+   */
 
 csplat_array *csplat_array_new(void)
 {
@@ -37,6 +44,14 @@ csplat_array *csplat_array_new(void)
 
   return a;
 }
+
+  /**
+   *  @brief  creates a deep copy of @p a
+   *
+   *  @param a - pointer to @a cspl_array struct
+   *
+   *  @return pointer to @a cspl_array struct
+   */
 
 csplat_array *csplat_array_dup(csplat_array *a)
 {
@@ -52,6 +67,15 @@ csplat_array *csplat_array_dup(csplat_array *a)
 exit:
   return new_a;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p p
+   *
+   *  @param p - pointer to @a cspl_array struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_array_free(csplat_array *a)
 {

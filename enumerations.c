@@ -21,12 +21,19 @@
  *  @brief struct and functions to handle an array of @a enumeration
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "enumerations.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_enumerations struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_enumerations struct
+   */
 
 csplat_enumerations *csplat_enumerations_new(void)
 {
@@ -37,6 +44,15 @@ csplat_enumerations *csplat_enumerations_new(void)
 
   return es;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p es
+   *
+   *  @param es - pointer to @a cspl_enumerations struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_enumerations_free(csplat_enumerations *es)
 {
@@ -52,6 +68,16 @@ void csplat_enumerations_free(csplat_enumerations *es)
 exit:
   return;
 }
+
+  /**
+   *  @brief  adds @a cspl_enumeration to @p es
+   *
+   *  @param es - pointer to @a cspl_enumerations struct
+   *  @param e - pointer to @a cspl_enumeration struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_enumerations_add(csplat_enumerations *es, csplat_enumeration *e)
 {

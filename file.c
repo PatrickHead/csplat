@@ -21,12 +21,19 @@
  *  @brief struct and functions to manage a file path
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "file.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_file struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_file struct
+   */
 
 csplat_file *csplat_file_new(void)
 {
@@ -37,6 +44,15 @@ csplat_file *csplat_file_new(void)
 
   return f;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p f
+   *
+   *  @param f - pointer to @a cspl_file struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_file_free(csplat_file *f)
 {

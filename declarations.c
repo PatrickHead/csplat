@@ -21,13 +21,20 @@
  *  @brief struct and functions to manage an array of @a declaration
  */
 
-#warning add internal annotation
-
 #include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "declarations.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_declarations struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_declarations struct
+   */
 
 csplat_declarations *csplat_declarations_new(void)
 {
@@ -38,6 +45,15 @@ csplat_declarations *csplat_declarations_new(void)
 
   return ds;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p ds
+   *
+   *  @param ds - pointer to @a cspl_declarations struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_declarations_free(csplat_declarations *ds)
 {
@@ -53,6 +69,16 @@ void csplat_declarations_free(csplat_declarations *ds)
 exit:
   return;
 }
+
+  /**
+   *  @brief  adds a @a csplat_declaration to @p ds
+   *
+   *  @param ds - pointer to @a cspl_declarations struct
+   *  @param d - pointer to @a cspl_declaration struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_declarations_add(csplat_declarations *ds, csplat_declaration *d)
 {
@@ -72,6 +98,15 @@ exit:
   return;
 }
 
+  /**
+   *  @brief  determines if @p name exists at type name in @p ds
+   *
+   *  @param ds - pointer to @a cspl_declarations struct
+   *  @param name - string containing type name to look for
+   *
+   *  @return true if @p name exists in @p ds
+   */
+
 bool csplat_declaration_exists(csplat_declarations *ds, const char *name)
 {
   int i;
@@ -86,7 +121,17 @@ exit:
   return false;
 }
 
-csplat_declaration *csplat_declarations_find(csplat_declarations *ds, const char *name)
+  /**
+   *  @brief  returns @a csplat_declaration that has type name of @p name
+   *
+   *  @param ds - pointer to @a cspl_declarations struct
+   *  @param name - string containing type name to look for
+   *
+   *  @return pointer to @a csplat_declaration if found, NULL if not found
+   */
+
+csplat_declaration *csplat_declarations_find(csplat_declarations *ds,
+                                             const char *name)
 {
   int i;
 

@@ -22,12 +22,19 @@
  *         enum, struct, or union
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "declaration.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_declaration struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_declaration struct
+   */
 
 csplat_declaration *csplat_declaration_new(void)
 {
@@ -39,6 +46,14 @@ csplat_declaration *csplat_declaration_new(void)
   return d;
 }
 
+  /**
+   *  @brief  creates a deep copy of @p d
+   *
+   *  @param d - pointer to @a cspl_declaration struct
+   *
+   *  @return pointer to @a cspl_declaration struct
+   */
+
 csplat_declaration *csplat_declaration_dup(csplat_declaration *d)
 {
   csplat_declaration *new_d = NULL;
@@ -48,6 +63,15 @@ csplat_declaration *csplat_declaration_dup(csplat_declaration *d)
 exit:
   return new_d;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p d
+   *
+   *  @param d - pointer to @a cspl_declaration struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_declaration_free(csplat_declaration *d)
 {
@@ -65,6 +89,14 @@ void csplat_declaration_free(csplat_declaration *d)
 exit:
   return;
 }
+
+  /**
+   *  @brief  returns first 'anonymous' member in @p d
+   *
+   *  @param d - pointer to @a cspl_declaration struct
+   *
+   *  @return pointer to @a csplat_member struct if found, NULL if not found
+   */
 
 csplat_member *csplat_declaration_find_anonymous(csplat_declaration *d)
 {
@@ -87,6 +119,14 @@ csplat_member *csplat_declaration_find_anonymous(csplat_declaration *d)
 exit:
   return m;
 }
+
+  /**
+   *  @brief  returns declared name of @p d
+   *
+   *  @param d - pointer to @a cspl_declaration struct
+   *
+   *  @return string containing name of declared type
+   */
 
 char *csplat_declaration_get_name(csplat_declaration *d)
 {

@@ -21,12 +21,19 @@
  *  @brief a list of directories for include files and generated Makefiles
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "include-directories.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_include_directories struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_include_directories struct
+   */
 
 csplat_include_directories *csplat_include_directories_new(void)
 {
@@ -37,6 +44,15 @@ csplat_include_directories *csplat_include_directories_new(void)
 
   return ids;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p ids
+   *
+   *  @param ids - pointer to @a cspl_include_directories struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_include_directories_free(csplat_include_directories *ids)
 {
@@ -51,6 +67,16 @@ void csplat_include_directories_free(csplat_include_directories *ids)
 exit:
   return;
 }
+
+  /**
+   *  @brief adds @p d to @p ids
+   *
+   *  @param ids - pointer to @a cspl_include_directories struct
+   *  @param d - string containing include directory to add
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_include_directories_add(csplat_include_directories *ids, char *d)
 {

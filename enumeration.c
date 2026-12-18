@@ -21,14 +21,21 @@
  *  @brief struct and functions to handle an individual named value in an enum
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "enumeration.h"
 
-#define ENUM_DEFAULT -1
+#define ENUM_DEFAULT -1  /**<  indicates default enumeration value  */
+
+  /**
+   *  @brief  creates an instance of @a cspl_enumeration struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_enumeration struct
+   */
 
 csplat_enumeration *csplat_enumeration_new(void)
 {
@@ -41,6 +48,15 @@ csplat_enumeration *csplat_enumeration_new(void)
 
   return e;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p e
+   *
+   *  @param e - pointer to @a cspl_enumeration struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_enumeration_free(csplat_enumeration *e)
 {

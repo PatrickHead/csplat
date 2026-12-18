@@ -21,12 +21,19 @@
  *  @brief struct and functions to handle an struct decl
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "struct.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_struct struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_struct struct
+   */
 
 csplat_struct *csplat_struct_new(void)
 {
@@ -37,6 +44,15 @@ csplat_struct *csplat_struct_new(void)
 
   return s;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p s
+   *
+   *  @param s - pointer to @a cspl_struct struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_struct_free(csplat_struct *s)
 {

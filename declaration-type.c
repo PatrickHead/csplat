@@ -21,11 +21,17 @@
  *  @brief enum and functions that identify type of @a declaration
  */
 
-#warning add internal annotation
-
 #include <string.h>
 
 #include "declaration-type.h"
+
+  /**
+   *  @brief  converts @a csplat_declaration_type to string representation
+   *
+   *  @param type - @a cspl_declaration_type value
+   *
+   *  @return string containing text version of declaration type
+   */
 
 const char *csplat_declaration_type_to_string(csplat_declaration_type type)
 {
@@ -46,6 +52,14 @@ const char *csplat_declaration_type_to_string(csplat_declaration_type type)
 
   return "[UNKNOWN]";
 }
+
+  /**
+   *  @brief  converts string representation to @a csplat_declaration_type value
+   *
+   *  @param s - string containing text version of declaration type
+   *
+   *  @return @a csplat_declaration_type value
+   */
 
 csplat_declaration_type csplat_declaration_type_from_string(const char *s)
 {

@@ -21,8 +21,6 @@
  *  @brief entry point of <b>csplat</b> application
  */
 
-#warning add internal annotation
-
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -39,7 +37,20 @@
 #include "dump.h"
 #include "comment-suspense.h"
 
+  /*
+   *  module specific function prototypes
+   */
+
 static void usage(void);
+
+  /**
+   *  @brief main entry point for <b>csplat</b> application
+   *
+   *  @param argc - number of command line arguments
+   *  @param argv - array of command line argument strings
+   *
+   *  @return integer, 0 on success, 1-127 on failure
+   */
 
 int main(int argc, char **argv)
 {
@@ -92,6 +103,10 @@ exit:
 
   return rv;
 }
+
+  /*
+   *  module specific functions
+   */
 
 static void usage(void)
 {

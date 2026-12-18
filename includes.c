@@ -21,13 +21,20 @@
  *  @brief struct and functions to manage a list of @a include structs
  */
 
-#warning add internal annotation
-
 #include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "includes.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_includes struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_includes struct
+   */
 
 csplat_includes *csplat_includes_new(void)
 {
@@ -38,6 +45,15 @@ csplat_includes *csplat_includes_new(void)
 
   return is;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p is
+   *
+   *  @param is - pointer to @a cspl_includes struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_includes_free(csplat_includes *is)
 {
@@ -53,6 +69,16 @@ void csplat_includes_free(csplat_includes *is)
 exit:
   return;
 }
+
+  /**
+   *  @brief adds @a cspl_include to @p is
+   *
+   *  @param is - pointer to @a cspl_includes struct
+   *  @param i - pointer to @a cspl_include struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_includes_add(csplat_includes *is, csplat_include *id)
 {
@@ -71,6 +97,15 @@ void csplat_includes_add(csplat_includes *is, csplat_include *id)
 exit:
   return;
 }
+
+  /**
+   *  @brief indicates when @p path exists in @p is
+   *
+   *  @param is - pointer to @a cspl_includes struct
+   *  @param path - string containing string to match in *p is
+   *
+   *  @return true if @p name exists, NULL if not
+   */
 
 bool csplat_include_exists(csplat_includes *is, const char *path)
 {

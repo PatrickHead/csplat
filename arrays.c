@@ -21,12 +21,19 @@
  *  @brief struct and functions to manage an array of @a array
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "arrays.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_arrays struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_arrays struct
+   */
 
 csplat_arrays *csplat_arrays_new(void)
 {
@@ -37,6 +44,14 @@ csplat_arrays *csplat_arrays_new(void)
 
   return as;
 }
+
+  /**
+   *  @brief  creates a deep copy of @p as
+   *
+   *  @param as - pointer to @a cspl_arrays struct
+   *
+   *  @return pointer to @a cspl_arrays struct
+   */
 
 csplat_arrays *csplat_arrays_dup(csplat_arrays *as)
 {
@@ -60,6 +75,15 @@ exit:
   return new_as;
 }
 
+  /**
+   *  @brief  frees all memory allocated to @p as
+   *
+   *  @param as - pointer to @a cspl_arrays struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
+
 void csplat_arrays_free(csplat_arrays *as)
 {
   int i;
@@ -74,6 +98,16 @@ void csplat_arrays_free(csplat_arrays *as)
 exit:
   return;
 }
+
+  /**
+   *  @brief  adds @a cspl_array to @p as
+   *
+   *  @param as - pointer to @a cspl_arrays struct
+   *  @param a - pointer to @a cspl_array struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_arrays_add(csplat_arrays *as, csplat_array *a)
 {

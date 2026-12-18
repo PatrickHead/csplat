@@ -21,12 +21,19 @@
  *  @brief struct and function to handle a list of @a file
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "files.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_files struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_files struct
+   */
 
 csplat_files *csplat_files_new(void)
 {
@@ -37,6 +44,15 @@ csplat_files *csplat_files_new(void)
 
   return fs;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p fs
+   *
+   *  @param fs - pointer to @a cspl_files struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_files_free(csplat_files *fs)
 {
@@ -51,6 +67,16 @@ void csplat_files_free(csplat_files *fs)
 exit:
   return;
 }
+
+  /**
+   *  @brief adds @a cspl_file to @p fs
+   *
+   *  @param fs - pointer to @a cspl_files struct
+   *  @param f - pointer to @a cspl_file struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_files_add(csplat_files *fs, csplat_file *f)
 {

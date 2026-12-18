@@ -52,7 +52,6 @@ LIB_OBJS = strapp.o \
 all: csplat
 	@echo
 	@echo WARNING:  static functions are not annotated
-	@echo WARNING:  fix csplat_indent/indent references
 	@echo
 
 mkdir_p.h:

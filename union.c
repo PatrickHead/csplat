@@ -21,12 +21,19 @@
  *  @brief struct and functions to handle an union decl
  */
 
-#warning add internal annotation
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "union.h"
+
+  /**
+   *  @brief  creates an instance of @a cspl_union struct
+   *
+   *  @par Parameters
+   *         None.
+   *
+   *  @return pointer to @a cspl_union struct
+   */
 
 csplat_union *csplat_union_new(void)
 {
@@ -37,6 +44,15 @@ csplat_union *csplat_union_new(void)
 
   return u;
 }
+
+  /**
+   *  @brief  frees all memory allocated to @p u
+   *
+   *  @param u - pointer to @a cspl_union struct
+   *
+   *  @par Returns
+   *         Nothing.
+   */
 
 void csplat_union_free(csplat_union *u)
 {

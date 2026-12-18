@@ -21,11 +21,17 @@
  *  @brief enum to identify source type of declarations
  */
 
-#warning add internal annotation
-
 #include <string.h>
 
 #include "source-type.h"
+
+  /**
+   *  @brief  converts @a csplat_source_type to string representation
+   *
+   *  @param type - @a cspl_source_type value
+   *
+   *  @return string containing text version of source type
+   */
 
 const char *csplat_source_type_to_string(csplat_source_type type)
 {
@@ -50,6 +56,14 @@ const char *csplat_source_type_to_string(csplat_source_type type)
 
   return "[UNKNOWN]";
 }
+
+  /**
+   *  @brief  converts string representation to @a csplat_source_type value
+   *
+   *  @param s - string containing text version of source type
+   *
+   *  @return @a csplat_source_type value
+   */
 
 csplat_source_type csplat_source_type_from_string(const char *s)
 {
