@@ -118,10 +118,10 @@ static char *header_name(csplat_project *p, csplat_enum *en)
   opts = p->options;
   if (!opts) goto exit;
 
-  hn = csplat_strapp(hn, csplat_options_get_proj_name(opts));
-  hn = csplat_strapp(hn, "_");
-  hn = csplat_strapp(hn, en->name);
-  hn = csplat_strapp(hn, "_h");
+  hn = strapp(hn, csplat_options_get_proj_name(opts));
+  hn = strapp(hn, "_");
+  hn = strapp(hn, en->name);
+  hn = strapp(hn, "_h");
 
   s = hn;
   while (*s)
@@ -144,10 +144,10 @@ static char *type_name(csplat_project *p, csplat_enum *en)
   opts = p->options;
   if (!opts) goto exit;
 
-  tn = csplat_strapp(tn, csplat_options_get_proj_name(opts));
-  tn = csplat_strapp(tn, "_");
-  tn = csplat_strapp(tn, en->name);
-  tn = csplat_strapp(tn, "_type");
+  tn = strapp(tn, csplat_options_get_proj_name(opts));
+  tn = strapp(tn, "_");
+  tn = strapp(tn, en->name);
+  tn = strapp(tn, "_type");
 
 exit:
   return tn;
@@ -169,9 +169,9 @@ static void header(csplat_project *p, csplat_enum *en)
   tmp = make_file_name(p, en, file_type_header);
   if (!tmp) goto exit;
 
-  out_name = csplat_strapp(out_name, csplat_options_get_output_dir(opts));
-  out_name = csplat_strapp(out_name, "/");
-  out_name = csplat_strapp(out_name, tmp);
+  out_name = strapp(out_name, csplat_options_get_output_dir(opts));
+  out_name = strapp(out_name, "/");
+  out_name = strapp(out_name, tmp);
   free(tmp);
 
   outf = fopen(out_name, "wb");
@@ -225,9 +225,9 @@ static void source(csplat_project *p, csplat_enum *en)
   tmp = make_file_name(p, en, file_type_source);
   if (!tmp) goto exit;
 
-  out_name = csplat_strapp(out_name, csplat_options_get_output_dir(opts));
-  out_name = csplat_strapp(out_name, "/");
-  out_name = csplat_strapp(out_name, tmp);
+  out_name = strapp(out_name, csplat_options_get_output_dir(opts));
+  out_name = strapp(out_name, "/");
+  out_name = strapp(out_name, tmp);
   free(tmp);
 
   outf = fopen(out_name, "wb");
@@ -888,13 +888,13 @@ static char *make_file_name(csplat_project *p, csplat_enum *en, file_type ft)
   opts = p->options;
   if (!opts) goto exit;
 
-  file_name = csplat_strapp(file_name, csplat_options_get_proj_name(opts));
-  file_name = csplat_strapp(file_name, "-");
-  file_name = csplat_strapp(file_name, en->name);
+  file_name = strapp(file_name, csplat_options_get_proj_name(opts));
+  file_name = strapp(file_name, "-");
+  file_name = strapp(file_name, en->name);
   switch (ft)
   {
-    case file_type_header: file_name = csplat_strapp(file_name, ".h"); break;
-    case file_type_source: file_name = csplat_strapp(file_name, ".c"); break;
+    case file_type_header: file_name = strapp(file_name, ".h"); break;
+    case file_type_source: file_name = strapp(file_name, ".c"); break;
   }
 
 exit:

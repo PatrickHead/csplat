@@ -151,14 +151,14 @@ char *format_comment_lines(csplat_comment *c,
   switch (a_type)
   {
     case csplat_annotation_type_doxygen:
-      comment = csplat_strapp(comment, "  /**< ");
+      comment = strapp(comment, "  /**< ");
       break;
 
     case csplat_annotation_type_none: goto exit;
 
     case csplat_annotation_type_plain:
     default:
-      comment = csplat_strapp(comment, "  /* ");
+      comment = strapp(comment, "  /* ");
       break;
   }
 
@@ -206,15 +206,15 @@ char *format_comment_lines(csplat_comment *c,
         format[j] = c->line[i][j + idx];
 
         /* add segment to formatted comment */
-      comment = csplat_strapp(comment, format);
+      comment = strapp(comment, format);
 
       len -= comment_width;
       idx += comment_width;
       if (len > 0)
       {
         for (j = 0; j < field_width + 11; j++) spaces[j] = ' ';
-        comment = csplat_strapp(comment, "\n");
-        comment = csplat_strapp(comment, spaces);
+        comment = strapp(comment, "\n");
+        comment = strapp(comment, spaces);
       }
 
         /* scan past blanks for next segment */
@@ -233,7 +233,7 @@ char *format_comment_lines(csplat_comment *c,
     }
   }
 
-  comment = csplat_strapp(comment, " */");
+  comment = strapp(comment, " */");
 
 exit:
   return comment;

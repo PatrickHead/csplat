@@ -28,6 +28,8 @@
 
 #include "options.h"
 
+static void parse_generator_options(csplat_options *opts, char *gen_str);
+
   /**
    *  @brief  parses command line arguments into project option settings
    *
@@ -66,7 +68,7 @@ csplat_options *csplat_options_parse(int argc, char **argv)
 
       case 's': csplat_options_set_gen_single_file(os, true); break;
 
-      case 'g': /* parse_generator_options(os, optarg); */ break;
+      case 'g': parse_generator_options(os, optarg); break;
 
       case 'd': csplat_options_set_dump(os, true); break;
 
@@ -629,5 +631,39 @@ void csplat_options_set_copyright(csplat_options *os, const char *copyright)
   if (os->copyright) free(os->copyright);
   os->copyright = NULL;
   if (copyright) os->copyright = strdup(copyright);
+}
+
+static void parse_generator_options(csplat_options *opts, char *gen_str)
+{
+  char *start, *end;
+
+  if (!opts || !gen_str) goto exit;
+
+  start = end = gen_str;
+  while (*start)
+  {
+    end = start;
+    while (*end && (*end != ',')) ++end;
+
+    if (!strncasecmp(start, "makefile", end - start))
+      opts->gen_makefile = true;
+    else if (!strncasecmp(start, "vector", end - start))
+      opts->gen_vector = true;
+    else if (!strncasecmp(start, "list", end - start))
+      opts->gen_list = true;
+    else if (!strncasecmp(start, "avl", end - start))
+      opts->gen_avl = true;
+    else if (!strncasecmp(start, "xml", end - start))
+      opts->gen_xml = true;
+    else if (!strncasecmp(start, "json", end - start))
+      opts->gen_json = true;
+    else if (!strncasecmp(start, "dump", end - start))
+      opts->gen_dump = true;
+
+    start = end + (*end ? 1 : 0);
+  }
+
+exit:
+  return;
 }
 

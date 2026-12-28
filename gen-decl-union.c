@@ -153,10 +153,10 @@ static char *header_name(csplat_project *p, csplat_union *un)
   opts = p->options;
   if (!opts) goto exit;
 
-  hn = csplat_strapp(hn, csplat_options_get_proj_name(opts));
-  hn = csplat_strapp(hn, "_");
-  hn = csplat_strapp(hn, un->name);
-  hn = csplat_strapp(hn, "_h");
+  hn = strapp(hn, csplat_options_get_proj_name(opts));
+  hn = strapp(hn, "_");
+  hn = strapp(hn, un->name);
+  hn = strapp(hn, "_h");
 
   s = hn;
   while (*s)
@@ -179,9 +179,9 @@ static char *type_name(csplat_project *p, csplat_union *un)
   opts = p->options;
   if (!opts) goto exit;
 
-  tn = csplat_strapp(tn, csplat_options_get_proj_name(opts));
-  tn = csplat_strapp(tn, "_");
-  tn = csplat_strapp(tn, un->name);
+  tn = strapp(tn, csplat_options_get_proj_name(opts));
+  tn = strapp(tn, "_");
+  tn = strapp(tn, un->name);
 
 exit:
   return tn;
@@ -197,9 +197,9 @@ static char *member_type_name(csplat_project *p, csplat_member *m)
   opts = p->options;
   if (!opts) goto exit;
 
-  tn = csplat_strapp(tn, csplat_options_get_proj_name(opts));
-  tn = csplat_strapp(tn, "_");
-  tn = csplat_strapp(tn, m->type_name);
+  tn = strapp(tn, csplat_options_get_proj_name(opts));
+  tn = strapp(tn, "_");
+  tn = strapp(tn, m->type_name);
 
 exit:
   return tn;
@@ -221,9 +221,9 @@ static void emit_header(csplat_project *p, csplat_union *un)
   tmp = make_file_name(p, un, file_type_header);
   if (!tmp) goto exit;
 
-  out_name = csplat_strapp(out_name, csplat_options_get_output_dir(opts));
-  out_name = csplat_strapp(out_name, "/");
-  out_name = csplat_strapp(out_name, tmp);
+  out_name = strapp(out_name, csplat_options_get_output_dir(opts));
+  out_name = strapp(out_name, "/");
+  out_name = strapp(out_name, tmp);
   free(tmp);
 
   outf = fopen(out_name, "wb");
@@ -279,9 +279,9 @@ static void emit_source(csplat_project *p, csplat_union *un)
   tmp = make_file_name(p, un, file_type_source);
   if (!tmp) goto exit;
 
-  out_name = csplat_strapp(out_name, csplat_options_get_output_dir(opts));
-  out_name = csplat_strapp(out_name, "/");
-  out_name = csplat_strapp(out_name, tmp);
+  out_name = strapp(out_name, csplat_options_get_output_dir(opts));
+  out_name = strapp(out_name, "/");
+  out_name = strapp(out_name, tmp);
   free(tmp);
 
   outf = fopen(out_name, "wb");
@@ -746,16 +746,16 @@ static void emit_header_getter_prototype(FILE *f,
   if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = csplat_strapp(ptr_str, "*");
+      ptr_str = strapp(ptr_str, "*");
 
     if (m->arrays && m->arrays->n)
     {
       for (i = 1; i < m->arrays->n; i++)
       {
-        arr_str = csplat_strapp(arr_str, "[");
+        arr_str = strapp(arr_str, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str = csplat_strapp(arr_str, num_str);
-        arr_str = csplat_strapp(arr_str, "]");
+        arr_str = strapp(arr_str, num_str);
+        arr_str = strapp(arr_str, "]");
       }
     }
   }
@@ -763,10 +763,10 @@ static void emit_header_getter_prototype(FILE *f,
   {
     for (i = 1; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[");
+      arr_str = strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
     }
   }
 
@@ -852,17 +852,17 @@ static void emit_header_setter_prototype(FILE *f,
   {
     for (i = 1; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[");
+      arr_str = strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
     }
   }
 
   if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = csplat_strapp(ptr_str, "*");
+      ptr_str = strapp(ptr_str, "*");
   }
 
   if (m->source == csplat_source_type_project)
@@ -1320,19 +1320,19 @@ static void emit_source_getter_function(FILE *f,
   {
     for (i = 1; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[");
+      arr_str = strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
     }
 
     for (i = 1; i < m->n_pointers; i++)
-      ptr_str = csplat_strapp(ptr_str, "*");
+      ptr_str = strapp(ptr_str, "*");
   }
   else if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = csplat_strapp(ptr_str, "*");
+      ptr_str = strapp(ptr_str, "*");
   }
 
   if (m->source == csplat_source_type_project)
@@ -1489,17 +1489,17 @@ static void emit_source_setter_function(FILE *f,
   {
     for (i = 1; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[");
+      arr_str = strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
     }
   }
 
   if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = csplat_strapp(ptr_str, "*");
+      ptr_str = strapp(ptr_str, "*");
   }
 
   if (m->source == csplat_source_type_project)
@@ -1590,10 +1590,10 @@ static void emit_source_setter_function(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[i");
+      arr_str = strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
 
       findent(f, ndnt);
       fprintf(f,
@@ -1655,13 +1655,13 @@ static char *make_file_name(csplat_project *p, csplat_union *un, file_type ft)
   opts = p->options;
   if (!opts) goto exit;
 
-  file_name = csplat_strapp(file_name, csplat_options_get_proj_name(opts));
-  file_name = csplat_strapp(file_name, "-");
-  file_name = csplat_strapp(file_name, un->name);
+  file_name = strapp(file_name, csplat_options_get_proj_name(opts));
+  file_name = strapp(file_name, "-");
+  file_name = strapp(file_name, un->name);
   switch (ft)
   {
-    case file_type_header: file_name = csplat_strapp(file_name, ".h"); break;
-    case file_type_source: file_name = csplat_strapp(file_name, ".c"); break;
+    case file_type_header: file_name = strapp(file_name, ".h"); break;
+    case file_type_source: file_name = strapp(file_name, ".c"); break;
   }
 
 exit:

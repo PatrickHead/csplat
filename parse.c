@@ -524,7 +524,7 @@ csplat_include *parse_include(char **s)
   while (*t && (*t != terminator))
   {
     addend[0] = *t;
-    path = csplat_strapp(path, addend);
+    path = strapp(path, addend);
     ++t;
   }
  
@@ -974,7 +974,7 @@ char *parse_identifier(char **s)
   if ((*t != '_') && !isalpha(*t)) goto exit;
 
   newch[0] = *t;
-  id = csplat_strapp(id, newch);
+  id = strapp(id, newch);
   if (!id) goto exit;
 
   ++t;
@@ -984,7 +984,7 @@ char *parse_identifier(char **s)
     if ((*t != '_') && !isalnum(*t)) break;
 
     newch[0] = *t;
-    id = csplat_strapp(id, newch);
+    id = strapp(id, newch);
     if (!id) goto exit;
 
     ++t;
@@ -1014,7 +1014,7 @@ char *parse_integer(char **s)
     if (!isdigit(*t)) break;
 
     newch[0] = *t;
-    integer = csplat_strapp(integer, newch);
+    integer = strapp(integer, newch);
     if (!integer) goto exit;
 
     ++t;
@@ -2150,11 +2150,11 @@ static void synthesize_includes(csplat_project *p)
 
       if (m->source == csplat_source_type_project)
       {
-        include_name = csplat_strapp(include_name,
+        include_name = strapp(include_name,
                                    csplat_options_get_proj_name(opts));
-        include_name = csplat_strapp(include_name, "-");
-        include_name = csplat_strapp(include_name, m->type_name);
-        include_name = csplat_strapp(include_name, ".h");
+        include_name = strapp(include_name, "-");
+        include_name = strapp(include_name, m->type_name);
+        include_name = strapp(include_name, ".h");
         if (csplat_include_exists(*p_is, include_name))
         {
           free(include_name);

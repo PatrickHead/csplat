@@ -143,9 +143,9 @@ static void tests(csplat_project *p, csplat_declaration *d)
   tmp = make_file_name(p, d);
   if (!tmp) goto exit;
 
-  out_name = csplat_strapp(out_name, csplat_options_get_output_dir(opts));
-  out_name = csplat_strapp(out_name, "/");
-  out_name = csplat_strapp(out_name, tmp);
+  out_name = strapp(out_name, csplat_options_get_output_dir(opts));
+  out_name = strapp(out_name, "/");
+  out_name = strapp(out_name, tmp);
   free(tmp);
 
   outf = fopen(out_name, "wb");
@@ -176,11 +176,11 @@ static char *make_file_name(csplat_project *p, csplat_declaration *d)
   opts = p->options;
   if (!opts) goto exit;
 
-  file_name = csplat_strapp(file_name, "ut-");
-  file_name = csplat_strapp(file_name, csplat_options_get_proj_name(opts));
-  file_name = csplat_strapp(file_name, "-");
-  file_name = csplat_strapp(file_name, csplat_declaration_get_name(d));
-  file_name = csplat_strapp(file_name, ".c");
+  file_name = strapp(file_name, "ut-");
+  file_name = strapp(file_name, csplat_options_get_proj_name(opts));
+  file_name = strapp(file_name, "-");
+  file_name = strapp(file_name, csplat_declaration_get_name(d));
+  file_name = strapp(file_name, ".c");
 
 exit:
   return file_name;
@@ -808,24 +808,24 @@ static void emit_ut_union_getter(FILE *f,
   }
   else if (m->n_pointers)
   {
-    for (i = 0; i < m->n_pointers; i++) ptr_str = csplat_strapp(ptr_str, "*");
+    for (i = 0; i < m->n_pointers; i++) ptr_str = strapp(ptr_str, "*");
 
     if (m->arrays && m->arrays->n)
     {
       for (i = 0; i < m->arrays->n; i++)
       {
-        arr_str = csplat_strapp(arr_str, "[");
+        arr_str = strapp(arr_str, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str = csplat_strapp(arr_str, num_str);
-        arr_str = csplat_strapp(arr_str, "]");
+        arr_str = strapp(arr_str, num_str);
+        arr_str = strapp(arr_str, "]");
         if (i)  /* subscripts for array pointer declarations */
         {
-          arr_str2 = csplat_strapp(arr_str2, "[");
+          arr_str2 = strapp(arr_str2, "[");
           sprintf(num_str, "%d", m->arrays->array[i]->size);
-          arr_str2 = csplat_strapp(arr_str2, num_str);
-          arr_str2 = csplat_strapp(arr_str2, "]");
+          arr_str2 = strapp(arr_str2, num_str);
+          arr_str2 = strapp(arr_str2, "]");
         }
-        //arr_ptr_str = csplat_strapp(arr_ptr_str, "*");
+        //arr_ptr_str = strapp(arr_ptr_str, "*");
       }
     }
 
@@ -870,18 +870,18 @@ static void emit_ut_union_getter(FILE *f,
   {
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[");
+      arr_str = strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
       if (i)  /* subscripts for array pointer declarations */
       {
-        arr_str2 = csplat_strapp(arr_str2, "[");
+        arr_str2 = strapp(arr_str2, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str2 = csplat_strapp(arr_str2, num_str);
-        arr_str2 = csplat_strapp(arr_str2, "]");
+        arr_str2 = strapp(arr_str2, num_str);
+        arr_str2 = strapp(arr_str2, "]");
       }
-      //arr_ptr_str = csplat_strapp(arr_ptr_str, "*");
+      //arr_ptr_str = strapp(arr_ptr_str, "*");
     }
 
     fprintf(f, "  %s val%s;\n", m->type_name, arr_str ? arr_str : "");
@@ -895,10 +895,10 @@ static void emit_ut_union_getter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      if (i) idx_var_str = csplat_strapp(idx_var_str, ", ");
-      idx_var_str = csplat_strapp(idx_var_str, "i");
+      if (i) idx_var_str = strapp(idx_var_str, ", ");
+      idx_var_str = strapp(idx_var_str, "i");
       sprintf(num_str, "%d", i + 1);
-      idx_var_str = csplat_strapp(idx_var_str, num_str);
+      idx_var_str = strapp(idx_var_str, num_str);
     }
     fprintf(f, "  uint8_t %s;\n", idx_var_str);
   }
@@ -1073,16 +1073,16 @@ static void emit_ut_union_getter(FILE *f,
     arr_str2 = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[i");
+      arr_str = strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
       if (i)
       {
-        arr_str2 = csplat_strapp(arr_str2, "[i");
+        arr_str2 = strapp(arr_str2, "[i");
         sprintf(num_str, "%d", i + 1);
-        arr_str2 = csplat_strapp(arr_str2, num_str);
-        arr_str2 = csplat_strapp(arr_str2, "]");
+        arr_str2 = strapp(arr_str2, num_str);
+        arr_str2 = strapp(arr_str2, "]");
       }
     }
 
@@ -1266,22 +1266,22 @@ static void emit_ut_union_setter(FILE *f,
   }
   else if (m->n_pointers)
   {
-    for (i = 0; i < m->n_pointers; i++) ptr_str = csplat_strapp(ptr_str, "*");
+    for (i = 0; i < m->n_pointers; i++) ptr_str = strapp(ptr_str, "*");
 
     if (m->arrays && m->arrays->n)
     {
       for (i = 0; i < m->arrays->n; i++)
       {
-        arr_str = csplat_strapp(arr_str, "[");
+        arr_str = strapp(arr_str, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str = csplat_strapp(arr_str, num_str);
-        arr_str = csplat_strapp(arr_str, "]");
+        arr_str = strapp(arr_str, num_str);
+        arr_str = strapp(arr_str, "]");
         if (i)
         {
-          arr_str2 = csplat_strapp(arr_str2, "[");
+          arr_str2 = strapp(arr_str2, "[");
           sprintf(num_str, "%d", m->arrays->array[i]->size);
-          arr_str2 = csplat_strapp(arr_str2, num_str);
-          arr_str2 = csplat_strapp(arr_str2, "]");
+          arr_str2 = strapp(arr_str2, num_str);
+          arr_str2 = strapp(arr_str2, "]");
         }
       }
     }
@@ -1317,16 +1317,16 @@ static void emit_ut_union_setter(FILE *f,
   {
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[");
+      arr_str = strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
       if (i)
       {
-        arr_str2 = csplat_strapp(arr_str2, "[");
+        arr_str2 = strapp(arr_str2, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str2 = csplat_strapp(arr_str2, num_str);
-        arr_str2 = csplat_strapp(arr_str2, "]");
+        arr_str2 = strapp(arr_str2, num_str);
+        arr_str2 = strapp(arr_str2, "]");
       }
     }
 
@@ -1341,10 +1341,10 @@ static void emit_ut_union_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      if (i) idx_var_str = csplat_strapp(idx_var_str, ", ");
-      idx_var_str = csplat_strapp(idx_var_str, "i");
+      if (i) idx_var_str = strapp(idx_var_str, ", ");
+      idx_var_str = strapp(idx_var_str, "i");
       sprintf(num_str, "%d", i + 1);
-      idx_var_str = csplat_strapp(idx_var_str, num_str);
+      idx_var_str = strapp(idx_var_str, num_str);
     }
     fprintf(f, "  uint8_t %s;\n", idx_var_str);
   }
@@ -1496,10 +1496,10 @@ static void emit_ut_union_setter(FILE *f,
     arr_str = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[i");
+      arr_str = strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
     }
 
     findent(f, ndnt);
@@ -1547,10 +1547,10 @@ static void emit_ut_union_setter(FILE *f,
     arr_str = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[i");
+      arr_str = strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
     }
 
     findent(f, ndnt);
@@ -1955,22 +1955,22 @@ static void emit_ut_struct_getter(FILE *f,
   }
   else if (m->n_pointers)
   {
-    for (i = 0; i < m->n_pointers; i++) ptr_str = csplat_strapp(ptr_str, "*");
+    for (i = 0; i < m->n_pointers; i++) ptr_str = strapp(ptr_str, "*");
 
     if (m->arrays && m->arrays->n)
     {
       for (i = 0; i < m->arrays->n; i++)
       {
-        arr_str = csplat_strapp(arr_str, "[");
+        arr_str = strapp(arr_str, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str = csplat_strapp(arr_str, num_str);
-        arr_str = csplat_strapp(arr_str, "]");
+        arr_str = strapp(arr_str, num_str);
+        arr_str = strapp(arr_str, "]");
         if (i)  /* subscripts for array pointer declarations */
         {
-          arr_str2 = csplat_strapp(arr_str2, "[");
+          arr_str2 = strapp(arr_str2, "[");
           sprintf(num_str, "%d", m->arrays->array[i]->size);
-          arr_str2 = csplat_strapp(arr_str2, num_str);
-          arr_str2 = csplat_strapp(arr_str2, "]");
+          arr_str2 = strapp(arr_str2, num_str);
+          arr_str2 = strapp(arr_str2, "]");
         }
       }
     }
@@ -2016,18 +2016,18 @@ static void emit_ut_struct_getter(FILE *f,
   {
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[");
+      arr_str = strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
       if (i)  /* subscripts for array pointer declarations */
       {
-        arr_str2 = csplat_strapp(arr_str2, "[");
+        arr_str2 = strapp(arr_str2, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str2 = csplat_strapp(arr_str2, num_str);
-        arr_str2 = csplat_strapp(arr_str2, "]");
+        arr_str2 = strapp(arr_str2, num_str);
+        arr_str2 = strapp(arr_str2, "]");
       }
-      //arr_ptr_str = csplat_strapp(arr_ptr_str, "*");
+      //arr_ptr_str = strapp(arr_ptr_str, "*");
     }
 
     fprintf(f, "  %s val%s;\n", m->type_name, arr_str ? arr_str : "");
@@ -2041,10 +2041,10 @@ static void emit_ut_struct_getter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      if (i) idx_var_str = csplat_strapp(idx_var_str, ", ");
-      idx_var_str = csplat_strapp(idx_var_str, "i");
+      if (i) idx_var_str = strapp(idx_var_str, ", ");
+      idx_var_str = strapp(idx_var_str, "i");
       sprintf(num_str, "%d", i + 1);
-      idx_var_str = csplat_strapp(idx_var_str, num_str);
+      idx_var_str = strapp(idx_var_str, num_str);
     }
     fprintf(f, "  uint8_t %s;\n", idx_var_str);
   }
@@ -2219,16 +2219,16 @@ static void emit_ut_struct_getter(FILE *f,
     arr_str2 = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[i");
+      arr_str = strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
       if (i)
       {
-        arr_str2 = csplat_strapp(arr_str2, "[i");
+        arr_str2 = strapp(arr_str2, "[i");
         sprintf(num_str, "%d", i + 1);
-        arr_str2 = csplat_strapp(arr_str2, num_str);
-        arr_str2 = csplat_strapp(arr_str2, "]");
+        arr_str2 = strapp(arr_str2, num_str);
+        arr_str2 = strapp(arr_str2, "]");
       }
     }
 
@@ -2412,22 +2412,22 @@ static void emit_ut_struct_setter(FILE *f,
   }
   else if (m->n_pointers)
   {
-    for (i = 0; i < m->n_pointers; i++) ptr_str = csplat_strapp(ptr_str, "*");
+    for (i = 0; i < m->n_pointers; i++) ptr_str = strapp(ptr_str, "*");
 
     if (m->arrays && m->arrays->n)
     {
       for (i = 0; i < m->arrays->n; i++)
       {
-        arr_str = csplat_strapp(arr_str, "[");
+        arr_str = strapp(arr_str, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str = csplat_strapp(arr_str, num_str);
-        arr_str = csplat_strapp(arr_str, "]");
+        arr_str = strapp(arr_str, num_str);
+        arr_str = strapp(arr_str, "]");
         if (i)
         {
-          arr_str2 = csplat_strapp(arr_str2, "[");
+          arr_str2 = strapp(arr_str2, "[");
           sprintf(num_str, "%d", m->arrays->array[i]->size);
-          arr_str2 = csplat_strapp(arr_str2, num_str);
-          arr_str2 = csplat_strapp(arr_str2, "]");
+          arr_str2 = strapp(arr_str2, num_str);
+          arr_str2 = strapp(arr_str2, "]");
         }
       }
     }
@@ -2463,16 +2463,16 @@ static void emit_ut_struct_setter(FILE *f,
   {
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[");
+      arr_str = strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
       if (i)
       {
-        arr_str2 = csplat_strapp(arr_str2, "[");
+        arr_str2 = strapp(arr_str2, "[");
         sprintf(num_str, "%d", m->arrays->array[i]->size);
-        arr_str2 = csplat_strapp(arr_str2, num_str);
-        arr_str2 = csplat_strapp(arr_str2, "]");
+        arr_str2 = strapp(arr_str2, num_str);
+        arr_str2 = strapp(arr_str2, "]");
       }
     }
 
@@ -2487,10 +2487,10 @@ static void emit_ut_struct_setter(FILE *f,
 
     for (i = 0; i < m->arrays->n; i++)
     {
-      if (i) idx_var_str = csplat_strapp(idx_var_str, ", ");
-      idx_var_str = csplat_strapp(idx_var_str, "i");
+      if (i) idx_var_str = strapp(idx_var_str, ", ");
+      idx_var_str = strapp(idx_var_str, "i");
       sprintf(num_str, "%d", i + 1);
-      idx_var_str = csplat_strapp(idx_var_str, num_str);
+      idx_var_str = strapp(idx_var_str, num_str);
     }
     fprintf(f, "  uint8_t %s;\n", idx_var_str);
   }
@@ -2642,10 +2642,10 @@ static void emit_ut_struct_setter(FILE *f,
     arr_str = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[i");
+      arr_str = strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
     }
 
     findent(f, ndnt);
@@ -2693,10 +2693,10 @@ static void emit_ut_struct_setter(FILE *f,
     arr_str = NULL;
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[i");
+      arr_str = strapp(arr_str, "[i");
       sprintf(num_str, "%d", i + 1);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
     }
 
     findent(f, ndnt);

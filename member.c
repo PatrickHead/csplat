@@ -126,22 +126,22 @@ char *csplat_member_variable_decl(csplat_member *m)
   {
     for (i = 0; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[");
+      arr_str = strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
     }
   }
 
   if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = csplat_strapp(ptr_str, "*");
+      ptr_str = strapp(ptr_str, "*");
   }
 
-  decl = csplat_strapp(decl, ptr_str);
-  decl = csplat_strapp(decl, m->name);
-  if (arr_str) decl = csplat_strapp(decl, arr_str);
+  decl = strapp(decl, ptr_str);
+  decl = strapp(decl, m->name);
+  if (arr_str) decl = strapp(decl, arr_str);
 
 exit:
   if (ptr_str) free(ptr_str);
@@ -175,23 +175,23 @@ char *csplat_member_parameter_decl(csplat_member *m)
   {
     for (i = 1; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[");
+      arr_str = strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
     }
   }
 
   if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = csplat_strapp(ptr_str, "*");
+      ptr_str = strapp(ptr_str, "*");
   }
 
   if (m->source == csplat_source_type_project)
   {
-    decl = csplat_strapp(decl, ptr_str);
-    decl = csplat_strapp(decl, m->name);
+    decl = strapp(decl, ptr_str);
+    decl = strapp(decl, m->name);
   }
   else
   {
@@ -199,21 +199,21 @@ char *csplat_member_parameter_decl(csplat_member *m)
     {
       if (arr_str)
       {
-        decl = csplat_strapp(decl, ptr_str);
-        decl = csplat_strapp(decl, "*");
-        decl = csplat_strapp(decl, m->name);
-        decl = csplat_strapp(decl, arr_str);
+        decl = strapp(decl, ptr_str);
+        decl = strapp(decl, "*");
+        decl = strapp(decl, m->name);
+        decl = strapp(decl, arr_str);
       }
       else
       {
-        decl = csplat_strapp(decl, "*");
-        decl = csplat_strapp(decl, m->name);
+        decl = strapp(decl, "*");
+        decl = strapp(decl, m->name);
       }
     }
     else
     {
-      decl = csplat_strapp(decl, ptr_str);
-      decl = csplat_strapp(decl, m->name);
+      decl = strapp(decl, ptr_str);
+      decl = strapp(decl, m->name);
     }
   }
 
@@ -253,36 +253,36 @@ char *csplat_member_anonymous_parameter_decl(csplat_member *m)
   {
     for (i = 1; i < m->arrays->n; i++)
     {
-      arr_str = csplat_strapp(arr_str, "[");
+      arr_str = strapp(arr_str, "[");
       sprintf(num_str, "%d", m->arrays->array[i]->size);
-      arr_str = csplat_strapp(arr_str, num_str);
-      arr_str = csplat_strapp(arr_str, "]");
+      arr_str = strapp(arr_str, num_str);
+      arr_str = strapp(arr_str, "]");
     }
   }
 
   if (m->n_pointers)
   {
     for (i = 0; i < m->n_pointers; i++)
-      ptr_str = csplat_strapp(ptr_str, "*");
+      ptr_str = strapp(ptr_str, "*");
   }
 
   if (m->source == csplat_source_type_project)
-    decl = csplat_strapp(decl, ptr_str);
+    decl = strapp(decl, ptr_str);
   else
   {
     if (m->arrays && m->arrays->n)
     {
       if (arr_str)
       {
-        decl = csplat_strapp(decl, ptr_str);
-        decl = csplat_strapp(decl, "(*)");
-        decl = csplat_strapp(decl, arr_str);
+        decl = strapp(decl, ptr_str);
+        decl = strapp(decl, "(*)");
+        decl = strapp(decl, arr_str);
       }
       else
-        decl = csplat_strapp(decl, "*");
+        decl = strapp(decl, "*");
     }
     else
-      decl = csplat_strapp(decl, ptr_str);
+      decl = strapp(decl, ptr_str);
   }
 
 exit:

@@ -29,7 +29,7 @@
 extern "C" {
 #endif
 
-char *csplat_strapp(char *s1, char *s2);
+char *strapp(char *s1, char *s2);
 
 #ifdef __cplusplus
 }

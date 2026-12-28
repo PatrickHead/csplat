@@ -21,4 +21,4 @@
  *  @brief configuration items global to entire project
  */
 
-#define VERSION "0.0.1-alpha"
+#define VERSION "0.0.1-beta"
