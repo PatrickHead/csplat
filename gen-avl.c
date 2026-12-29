@@ -25,6 +25,7 @@
 
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 
 #include "strapp.h"
 #include "license.h"
@@ -73,6 +74,9 @@ static void emit_header_avl_struct_annotation(FILE *f,
 static bool emit_header_avl_node_struct(FILE *f,
                                         csplat_project *p,
                                         csplat_declaration *d);
+static void emit_header_avl_node_struct_annotation(FILE *f,
+                                                   csplat_project *p,
+                                                   csplat_declaration *d);
 static bool emit_header_avl_function_prototypes(FILE *f,
                                                 csplat_project *p,
                                                 csplat_declaration *d);
@@ -521,30 +525,209 @@ static bool emit_header_avl_node_struct(FILE *f,
                                         csplat_declaration *d)
 {
   bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+  char *field = NULL;
+  int is_doxygen = 0;
+  int len = 0;
 
   if (!f || !p || !d) goto exit;
   if (d->type != csplat_declaration_type_struct) goto exit;
   if (!d->st) goto exit;
 
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl_node");
+
+  len = strlen(avl_name) + 12;
+  field = malloc(len + 1);
+  if (!field) goto exit;
+  memset(field, 0, len + 1);
+
+  if (csplat_options_get_annotation_type(p->options) ==
+        csplat_annotation_type_doxygen)
+    is_doxygen = 1;
+
+  emit_header_avl_node_struct_annotation(f, p, d);
+
+  fprintf(f, "struct %s\n", avl_name);
+  fputs("{\n", f);
+  sprintf(field, "%s *previous;", avl_name);
+  fprintf(f,
+          "  %-*.*s  /*%s  previous node  */\n",
+          len,
+          len,
+          field,
+          is_doxygen ? "*<" : "");
+  sprintf(field, "%s *next;", avl_name);
+  fprintf(f,
+          "  %-*.*s  /*%s  next node      */\n",
+          len,
+          len,
+          field,
+          is_doxygen ? "*<" : "");
+  sprintf(field, "%s *data;", name);
+  fprintf(f,
+          "  %-*.*s  /*%s  %s data  */\n",
+          len,
+          len,
+          field,
+          is_doxygen ? "*<" : "",
+          name);
+  fputs("};\n", f);
+  fputc('\n', f);
+
   err = false;
 
 exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+  if (field) free(field);
+
   return err;
+}
+
+static void emit_header_avl_node_struct_annotation(FILE *f,
+                                                   csplat_project *p,
+                                                   csplat_declaration *d)
+{
+  char *name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fprintf(f,
+              "   *  @brief node struct used by avl tree of @a %s structs\n",
+              name);
+      fputs("   */\n", f);
+      fprintf(f, "\n");
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fprintf(f,
+              "   *  node struct used by avl tree of %s structs\n",
+              name);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
+
+exit:
+  return;
 }
 
 static bool emit_header_avl_function_prototypes(FILE *f,
                                                 csplat_project *p,
                                                 csplat_declaration *d)
 {
+  char *name = NULL;
+  char *avl_name = NULL;
   bool err = true;
 
   if (!f || !p || !d) goto exit;
   if (d->type != csplat_declaration_type_struct) goto exit;
   if (!d->st) goto exit;
 
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  fputs("  /*\n", f);
+  fprintf(f, "   *  Utility functions for struct %s\n", avl_name);
+  fputs("   */\n", f);
+  fputc('\n', f);
+
+    /* new, dup, and free */
+
+  fprintf(f, "%s *%s_new(void);\n", avl_name, avl_name);
+  fprintf(f,
+          "%s *%s_dup(%s *instance);\n",
+          avl_name,
+          avl_name,
+          avl_name);
+  fprintf(f,
+          "void %s_free(%s *instance);\n",
+          avl_name,
+          avl_name);
+
+    /* insert and delete a node */
+
+  fprintf(f,
+          "void %s_insert(%s *instance, %s *item);\n",
+          avl_name,
+          avl_name,
+          name);
+  fprintf(f,
+          "void %s_delete(%s *instance, %s *target);\n",
+          avl_name,
+          avl_name,
+          name);
+
+    /* avl user functions */
+    /*   find and walk */
+
+  fprintf(f,
+          "%s *%s_find(%s *instance, %s *needle);\n",
+          name,
+          avl_name,
+          avl_name,
+          name);
+  fprintf(f,
+          "void %s_walk(%s *instance, avl_order order, %s_action action);\n",
+          avl_name,
+          avl_name,
+          avl_name);
+
+    /* avl helper functions */
+    /*   new, dup, free, cmp */
+
+  fprintf(f,
+          "%s_node *%s_new_node_func(void);\n",
+          avl_name,
+          avl_name);
+  fprintf(f,
+          "%s_node *%s_dup_node_func(%s_node *node);\n",
+          avl_name,
+          avl_name,
+          avl_name);
+  fprintf(f,
+          "void %s_free_node_func(%s_node *node);\n",
+          avl_name,
+          avl_name);
+  fprintf(f,
+          "int %s_cmp_node_func(%s_node *a, %s_node *b);\n",
+          avl_name,
+          avl_name,
+          avl_name);
+
+  fputc('\n', f);
+
   err = false;
 
 exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
   return err;
 }
 
