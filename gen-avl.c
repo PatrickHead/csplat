@@ -15,6 +15,9 @@
  *  along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#warning SOURCE functions are NOT complete
+#warning SOURCE ANNOTATION functions are NOT complete
+
 /**
  *  @file gen-avl.c
  *
@@ -26,10 +29,13 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 #include "strapp.h"
 #include "license.h"
 #include "copyright.h"
+#include "header.h"
+
 #include "gen-avl.h"
 
   /**
@@ -81,6 +87,78 @@ static bool emit_header_avl_function_prototypes(FILE *f,
                                                 csplat_project *p,
                                                 csplat_declaration *d);
 static bool emit_source(csplat_project *p, csplat_declaration *d);
+static bool emit_source_annotation(FILE *f,
+                                   csplat_project *p,
+                                   csplat_declaration *d);
+static bool emit_source_includes(FILE *f,
+                                 csplat_project *p,
+                                 csplat_declaration *d);
+static bool emit_source_avl_new_function(FILE *f,
+                                         csplat_project *p,
+                                         csplat_declaration *d);
+static void emit_source_avl_new_annotation(FILE *f,
+                                           csplat_project *p,
+                                           csplat_declaration *d);
+static bool emit_source_avl_dup_function(FILE *f,
+                                         csplat_project *p,
+                                         csplat_declaration *d);
+static void emit_source_avl_dup_annotation(FILE *f,
+                                           csplat_project *p,
+                                           csplat_declaration *d);
+static bool emit_source_avl_free_function(FILE *f,
+                                          csplat_project *p,
+                                          csplat_declaration *d);
+static void emit_source_avl_free_annotation(FILE *f,
+                                            csplat_project *p,
+                                            csplat_declaration *d);
+static bool emit_source_avl_insert_function(FILE *f,
+                                            csplat_project *p,
+                                            csplat_declaration *d);
+static void emit_source_avl_insert_annotation(FILE *f,
+                                              csplat_project *p,
+                                              csplat_declaration *d);
+static bool emit_source_avl_delete_function(FILE *f,
+                                            csplat_project *p,
+                                            csplat_declaration *d);
+static void emit_source_avl_delete_annotation(FILE *f,
+                                              csplat_project *p,
+                                              csplat_declaration *d);
+static bool emit_source_avl_find_function(FILE *f,
+                                          csplat_project *p,
+                                          csplat_declaration *d);
+static void emit_source_avl_find_annotation(FILE *f,
+                                            csplat_project *p,
+                                            csplat_declaration *d);
+static bool emit_source_avl_walk_function(FILE *f,
+                                          csplat_project *p,
+                                          csplat_declaration *d);
+static void emit_source_avl_walk_annotation(FILE *f,
+                                            csplat_project *p,
+                                            csplat_declaration *d);
+static bool emit_source_avl_new_node_function(FILE *f,
+                                              csplat_project *p,
+                                              csplat_declaration *d);
+static void emit_source_avl_new_node_annotation(FILE *f,
+                                                csplat_project *p,
+                                                csplat_declaration *d);
+static bool emit_source_avl_dup_node_function(FILE *f,
+                                              csplat_project *p,
+                                              csplat_declaration *d);
+static void emit_source_avl_dup_node_annotation(FILE *f,
+                                                csplat_project *p,
+                                                csplat_declaration *d);
+static bool emit_source_avl_free_node_function(FILE *f,
+                                               csplat_project *p,
+                                               csplat_declaration *d);
+static void emit_source_avl_free_node_annotation(FILE *f,
+                                                csplat_project *p,
+                                                csplat_declaration *d);
+static bool emit_source_avl_cmp_node_function(FILE *f,
+                                              csplat_project *p,
+                                              csplat_declaration *d);
+static void emit_source_avl_cmp_node_annotation(FILE *f,
+                                                csplat_project *p,
+                                                csplat_declaration *d);
 static char *make_file_name(csplat_project *p,
                             csplat_declaration *d,
                             file_type ft);
@@ -135,6 +213,8 @@ static bool emit_header(csplat_project *p, csplat_declaration *d)
   FILE *f = NULL;
   char *file_name = NULL;
   char *file_pathname = NULL;
+  char *guard_name = NULL;
+  char *s;
   bool err = true;
 
   if (!p || !d) goto exit;
@@ -148,6 +228,16 @@ static bool emit_header(csplat_project *p, csplat_declaration *d)
   file_pathname = strapp(file_pathname, "/");
   file_pathname = strapp(file_pathname, file_name);
 
+  guard_name = make_file_name(p, d, file_type_header);
+  s = guard_name;
+  while (s && *s)
+  {
+    if (*s == '-') *s = '_';
+    else if (*s == '.') *s = '_';
+    *s = toupper(*s);
+    ++s;
+  }
+
   f = fopen(file_pathname, "w");
   if (!f) goto exit;
 
@@ -157,6 +247,10 @@ static bool emit_header(csplat_project *p, csplat_declaration *d)
 
   err = emit_header_annotation(f, p, d);
   if (err) goto exit;
+
+  csplat_header_emit_guard_start(f, guard_name);
+
+  csplat_header_emit_cpp_compat_start(f, p);
 
   err = emit_header_includes(f, p, d);
   if (err) goto exit;
@@ -173,9 +267,14 @@ static bool emit_header(csplat_project *p, csplat_declaration *d)
   err = emit_header_avl_function_prototypes(f, p, d);
   if (err) goto exit;
 
+  csplat_header_emit_cpp_compat_end(f, p);
+
+  csplat_header_emit_guard_end(f, guard_name);
+
 exit:
   if (file_name) free(file_name);
   if (file_pathname) free(file_pathname);
+  if (guard_name) free(guard_name);
   if (f) fclose(f);
 
   return err;
@@ -214,7 +313,7 @@ static bool emit_header_annotation(FILE *f,
       fprintf(f, " *\n");
       fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
       fprintf(f, " */\n");
-      fprintf(f, "\n");
+      fputc('\n', f);
 
       break;
 
@@ -233,7 +332,7 @@ static bool emit_header_annotation(FILE *f,
       fprintf(f, " *\n");
       fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
       fprintf(f, " */\n");
-      fprintf(f, "\n");
+      fputc('\n', f);
 
       break;
   }
@@ -255,6 +354,9 @@ static bool emit_header_includes(FILE *f,
   if (!f || !p || !d) goto exit;
   if (d->type != csplat_declaration_type_struct) goto exit;
   if (!d->st) goto exit;
+
+  fputs("#include <avl.h>\n", f);
+  fputc('\n', f);
 
   err = false;
 
@@ -322,7 +424,7 @@ static void emit_header_avl_struct_typedef_annotation(FILE *f,
       fprintf(f, "  /**\n");
       fprintf(f, "   *  @brief creates type for %s struct\n", avl_name);
       fprintf(f, "   */\n");
-      fprintf(f, "\n");
+      fputc('\n', f);
       break;
 
     case csplat_annotation_type_none: break;
@@ -332,7 +434,7 @@ static void emit_header_avl_struct_typedef_annotation(FILE *f,
       fprintf(f, "  /*\n");
       fprintf(f, "   *  creates type for %s struct\n", avl_name);
       fprintf(f, "   */\n");
-      fprintf(f, "\n");
+      fputc('\n', f);
       break;
   }
 
@@ -363,7 +465,7 @@ static void emit_header_avl_node_struct_typedef_annotation(FILE *f,
       fprintf(f, "  /**\n");
       fprintf(f, "   *  @brief creates type for %s_node struct\n", avl_name);
       fprintf(f, "   */\n");
-      fprintf(f, "\n");
+      fputc('\n', f);
       break;
 
     case csplat_annotation_type_none: break;
@@ -373,7 +475,7 @@ static void emit_header_avl_node_struct_typedef_annotation(FILE *f,
       fprintf(f, "  /*\n");
       fprintf(f, "   *  creates type for %s_node struct\n", avl_name);
       fprintf(f, "   */\n");
-      fprintf(f, "\n");
+      fputc('\n', f);
       break;
   }
 
@@ -409,7 +511,7 @@ static void emit_header_avl_action_typedef_annotation(FILE *f,
               "   *         @a %s_walk()\n",
               avl_name);
       fprintf(f, "   */\n");
-      fprintf(f, "\n");
+      fputc('\n', f);
       break;
 
     case csplat_annotation_type_none: break;
@@ -422,7 +524,7 @@ static void emit_header_avl_action_typedef_annotation(FILE *f,
               "in calls to\n");
       fprintf(f, "   *         %s_walk()\n", avl_name);
       fprintf(f, "   */\n");
-      fprintf(f, "\n");
+      fputc('\n', f);
       break;
   }
 
@@ -495,7 +597,7 @@ static void emit_header_avl_struct_annotation(FILE *f,
 
       fprintf(f, "   */\n");
 
-      fprintf(f, "\n");
+      fputc('\n', f);
       break;
 
     case csplat_annotation_type_none: break;
@@ -510,7 +612,7 @@ static void emit_header_avl_struct_annotation(FILE *f,
 
       fprintf(f, " */\n");
 
-      fprintf(f, "\n");
+      fputc('\n', f);
       break;
   }
 
@@ -612,7 +714,7 @@ static void emit_header_avl_node_struct_annotation(FILE *f,
               "   *  @brief node struct used by avl tree of @a %s structs\n",
               name);
       fputs("   */\n", f);
-      fprintf(f, "\n");
+      fputc('\n', f);
       fputc('\n', f);
       break;
 
@@ -733,14 +835,858 @@ exit:
 
 static bool emit_source(csplat_project *p, csplat_declaration *d)
 {
+  FILE *f = NULL;
+  char *file_name = NULL;
+  char *file_pathname = NULL;
+  char *name = NULL;
+  char *avl_name = NULL;
   bool err = true;
 
   if (!p || !d) goto exit;
   if (d->type != csplat_declaration_type_struct) goto exit;
   if (!d->st) goto exit;
 
+  file_name = make_file_name(p, d, file_type_source);
+
+  file_pathname = strapp(file_pathname,
+                         csplat_options_get_output_dir(p->options));
+  file_pathname = strapp(file_pathname, "/");
+  file_pathname = strapp(file_pathname, file_name);
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  f = fopen(file_pathname, "w");
+  if (!f) goto exit;
+
+  csplat_copyright_emit(f, csplat_options_get_copyright(p->options));
+
+  csplat_license_emit(f, csplat_options_get_license_type(p->options));
+
+  err = emit_source_annotation(f, p, d);
+  if (err) goto exit;
+
+  err = emit_source_includes(f, p, d);
+  if (err) goto exit;
+
+  fputs("  /*\n", f);
+  fprintf(f, "   *  Utility functions for struct %s\n", avl_name);
+  fputs("   */\n", f);
+  fputc('\n', f);
+
+  err = emit_source_avl_new_function(f, p, d);
+  if (err) goto exit;
+
+  err = emit_source_avl_dup_function(f, p, d);
+  if (err) goto exit;
+
+  err = emit_source_avl_free_function(f, p, d);
+  if (err) goto exit;
+
+  err = emit_source_avl_insert_function(f, p, d);
+  if (err) goto exit;
+
+  err = emit_source_avl_delete_function(f, p, d);
+  if (err) goto exit;
+
+  err = emit_source_avl_find_function(f, p, d);
+  if (err) goto exit;
+
+  err = emit_source_avl_walk_function(f, p, d);
+  if (err) goto exit;
+
+  err = emit_source_avl_new_node_function(f, p, d);
+  if (err) goto exit;
+
+  err = emit_source_avl_dup_node_function(f, p, d);
+  if (err) goto exit;
+
+  err = emit_source_avl_free_node_function(f, p, d);
+  if (err) goto exit;
+
+  err = emit_source_avl_cmp_node_function(f, p, d);
+  if (err) goto exit;
+
 exit:
+  if (file_name) free(file_name);
+  if (file_pathname) free(file_pathname);
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+  if (f) fclose(f);
+
   return err;
+}
+
+static bool emit_source_annotation(FILE *f,
+                                   csplat_project *p,
+                                   csplat_declaration *d)
+{
+  bool err = true;
+  char *file_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  err = false;
+
+  file_name = make_file_name(p, d, file_type_source);
+
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+
+      if (!file_name) break;
+
+      fprintf(f, "/**\n");
+      fprintf(f, " *  @file %s\n", file_name);
+      fprintf(f, " *\n");
+      fprintf(f, " *  @brief module providing struct <i>%s_%s_avl</i>,\n",
+                 csplat_options_get_proj_name(p->options),
+                 d->st->name);
+      fprintf(f, " *         <i>%s_%s_avl_node</i> and supporting functions\n",
+                 csplat_options_get_proj_name(p->options),
+                 d->st->name);
+      fprintf(f, " *\n");
+      fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
+      fprintf(f, " */\n");
+      fputc('\n', f);
+
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+
+      fprintf(f, "/*\n");
+      fprintf(f, " *  %s\n", file_name);
+      fprintf(f, " *\n");
+      fprintf(f, " *  module providing struct <i>%s_%s</i> and "
+                 "supporting functions\n",
+                 csplat_options_get_proj_name(p->options),
+                 d->st->name);
+      fprintf(f, " *\n");
+      fprintf(f, " *  This file was generated by csplat %s\n", VERSION);
+      fprintf(f, " */\n");
+      fputc('\n', f);
+
+      break;
+  }
+
+  err = false;
+  
+exit:
+  if (file_name) free(file_name);
+
+  return err;
+}
+
+static bool emit_source_includes(FILE *f,
+                                 csplat_project *p,
+                                 csplat_declaration *d)
+{
+  bool err = true;
+  char *include_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  include_name = make_file_name(p, d, file_type_header);
+
+  fprintf(f, "#include <stdlib.h>\n");
+  fprintf(f, "#include <stdio.h>\n");
+  fprintf(f, "#include <string.h>\n");
+  fputc('\n', f);
+
+  fprintf(f, "#include \"%s\"\n", include_name);
+  fputc('\n', f);
+
+  err = false;
+
+exit:
+  if (include_name) free(include_name);
+
+  return err;
+}
+
+static bool emit_source_avl_new_function(FILE *f,
+                                         csplat_project *p,
+                                         csplat_declaration *d)
+{
+  bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  emit_source_avl_new_annotation(f, p, d);
+
+  fprintf(f, "%s *%s_new(void)\n", avl_name, avl_name);
+  fputs("{\n", f);
+  fprintf(f, "  %s *instance = NULL;\n", avl_name);
+  fprintf(f, "  avl *tree = NULL;\n");
+  fputc('\n', f);
+  fprintf(f, "  instance = malloc(sizeof(%s));\n", avl_name);
+  fprintf(f, "  if (instance)\n");
+  fputs("  {\n", f);
+  fprintf(f, "    memset(instance, 0, sizeof(%s));\n", avl_name);
+  fprintf(f, "    tree = instance->_avl = avl_new();\n");
+  fprintf(f, "    if (tree)\n");
+  fputs("    {\n", f);
+  fprintf(f,
+          "      avl_set_new(tree, (avl_new_node)%s_new_node_func);\n",
+          avl_name);
+  fprintf(f,
+          "      avl_set_dup(tree, (avl_dup_node)%s_dup_node_func);\n",
+          avl_name);
+  fprintf(f,
+          "      avl_set_free(tree, (avl_free_node)%s_free_node_func);\n",
+          avl_name);
+  fprintf(f,
+          "      avl_set_cmp(tree, (avl_cmp_node)%s_cmp_node_func);\n",
+          avl_name);
+  fputs("    }\n", f);
+  fputs("  }\n", f);
+  fputc('\n', f);
+  fprintf(f, "  return instance;\n");
+  fputs("}\n", f);
+  fputc('\n', f);
+
+  err = false;
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return err;
+}
+
+static void emit_source_avl_new_annotation(FILE *f,
+                                           csplat_project *p,
+                                           csplat_declaration *d)
+{
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fprintf(f, "   *  @brief creates a new @a %s_avl struct\n", name);
+      fputs("   *\n", f);
+      fputs("   *  @par Parameters\n", f);
+      fputs("   *    None.\n", f);
+      fputs("   *\n", f);
+      fprintf(f,
+          "   *  @return pointer to new @a %s_avl on success, "
+          "NULL on failure\n",
+          name);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fprintf(f,
+              "   *  creates a new %s_avl struct\n",
+              name);
+      fputs("   *\n", f);
+      fputs("   *  Parameters\n", f);
+      fputs("   *    None.\n", f);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fprintf(f,
+              "   *    pointer to new %s_avl on success, NULL on failure\n",
+              name);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return;
+}
+
+static bool emit_source_avl_dup_function(FILE *f,
+                                         csplat_project *p,
+                                         csplat_declaration *d)
+{
+  bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  emit_source_avl_dup_annotation(f, p, d);
+
+  err = false;
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return err;
+}
+
+static void emit_source_avl_dup_annotation(FILE *f,
+                                           csplat_project *p,
+                                           csplat_declaration *d)
+{
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return;
+}
+
+static bool emit_source_avl_free_function(FILE *f,
+                                          csplat_project *p,
+                                          csplat_declaration *d)
+{
+  bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  emit_source_avl_free_annotation(f, p, d);
+
+  err = false;
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return err;
+}
+
+static void emit_source_avl_free_annotation(FILE *f,
+                                            csplat_project *p,
+                                            csplat_declaration *d)
+{
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return;
+}
+
+static bool emit_source_avl_insert_function(FILE *f,
+                                            csplat_project *p,
+                                            csplat_declaration *d)
+{
+  bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  emit_source_avl_insert_annotation(f, p, d);
+
+  err = false;
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return err;
+}
+
+static void emit_source_avl_insert_annotation(FILE *f,
+                                              csplat_project *p,
+                                              csplat_declaration *d)
+{
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return;
+}
+
+static bool emit_source_avl_delete_function(FILE *f,
+                                            csplat_project *p,
+                                            csplat_declaration *d)
+{
+  bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  emit_source_avl_delete_annotation(f, p, d);
+
+  err = false;
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return err;
+}
+
+static void emit_source_avl_delete_annotation(FILE *f,
+                                              csplat_project *p,
+                                              csplat_declaration *d)
+{
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return;
+}
+
+static bool emit_source_avl_find_function(FILE *f,
+                                          csplat_project *p,
+                                          csplat_declaration *d)
+{
+  bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  emit_source_avl_find_annotation(f, p, d);
+
+  err = false;
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return err;
+}
+
+static void emit_source_avl_find_annotation(FILE *f,
+                                            csplat_project *p,
+                                            csplat_declaration *d)
+{
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return;
+}
+
+static bool emit_source_avl_walk_function(FILE *f,
+                                          csplat_project *p,
+                                          csplat_declaration *d)
+{
+  bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  emit_source_avl_walk_annotation(f, p, d);
+
+  err = false;
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return err;
+}
+
+static void emit_source_avl_walk_annotation(FILE *f,
+                                            csplat_project *p,
+                                            csplat_declaration *d)
+{
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return;
+}
+
+static bool emit_source_avl_new_node_function(FILE *f,
+                                              csplat_project *p,
+                                              csplat_declaration *d)
+{
+  bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  emit_source_avl_new_node_annotation(f, p, d);
+
+  err = false;
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return err;
+}
+
+static void emit_source_avl_new_node_annotation(FILE *f,
+                                                csplat_project *p,
+                                                csplat_declaration *d)
+{
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return;
+}
+
+static bool emit_source_avl_dup_node_function(FILE *f,
+                                              csplat_project *p,
+                                              csplat_declaration *d)
+{
+  bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  emit_source_avl_dup_node_annotation(f, p, d);
+
+  err = false;
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return err;
+}
+
+static void emit_source_avl_dup_node_annotation(FILE *f,
+                                                csplat_project *p,
+                                                csplat_declaration *d)
+{
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return;
+}
+
+static bool emit_source_avl_free_node_function(FILE *f,
+                                               csplat_project *p,
+                                               csplat_declaration *d)
+{
+  bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  emit_source_avl_free_node_annotation(f, p, d);
+
+  err = false;
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return err;
+}
+
+static void emit_source_avl_free_node_annotation(FILE *f,
+                                                csplat_project *p,
+                                                csplat_declaration *d)
+{
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return;
+}
+
+static bool emit_source_avl_cmp_node_function(FILE *f,
+                                              csplat_project *p,
+                                              csplat_declaration *d)
+{
+  bool err = true;
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+  emit_source_avl_cmp_node_annotation(f, p, d);
+
+  err = false;
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return err;
+}
+
+static void emit_source_avl_cmp_node_annotation(FILE *f,
+                                                csplat_project *p,
+                                                csplat_declaration *d)
+{
+  char *name = NULL;
+  char *avl_name = NULL;
+
+  if (!f || !p || !d) goto exit;
+  if (d->type != csplat_declaration_type_struct) goto exit;
+  if (!d->st) goto exit;
+
+  name = strapp(name, csplat_options_get_proj_name(p->options));
+  name = strapp(name, "_");
+  name = strapp(name, d->st->name);
+
+  avl_name = strapp(avl_name, name);
+  avl_name = strapp(avl_name, "_avl");
+
+exit:
+  if (name) free(name);
+  if (avl_name) free(avl_name);
+
+  return;
 }
 
 static char *make_file_name(csplat_project *p,
