@@ -16,7 +16,6 @@
  */
 
 #warning SOURCE functions are NOT complete
-#warning SOURCE ANNOTATION functions are NOT complete
 
 /**
  *  @file gen-avl.c
@@ -1187,6 +1186,44 @@ static void emit_source_avl_dup_annotation(FILE *f,
   avl_name = strapp(avl_name, name);
   avl_name = strapp(avl_name, "_avl");
 
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fprintf(f,
+              "   *  @brief creates a deep copy of @a %s struct\n",
+              avl_name);
+      fputs("   *\n", f);
+      fprintf(f, "   *  @param instance - pointer to %s struct\n", avl_name);
+      fputs("   *\n", f);
+      fprintf(f,
+          "   *  @return pointer to new @a %s on success, "
+          "NULL on failure\n",
+          avl_name);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fputs("   *\n", f);
+      fprintf(f, "   *  creates a deep copy of %s struct\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Parameters\n", f);
+      fprintf(f, "   *    instance - pointer to %s struct\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fprintf(f,
+              "   *    pointer to new %s on success, NULL on failure\n",
+              avl_name);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
+
 exit:
   if (name) free(name);
   if (avl_name) free(avl_name);
@@ -1241,6 +1278,41 @@ static void emit_source_avl_free_annotation(FILE *f,
 
   avl_name = strapp(avl_name, name);
   avl_name = strapp(avl_name, "_avl");
+
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fprintf(f, "   *  @brief frees all memory allocated to @p instance\n");
+      fputs("   *\n", f);
+      fprintf(f,
+              "   *  @param instance - pointer to @a %s struct\n",
+              avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fputs("   *    Nothing.\n", f);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fprintf(f, "   *  void %s_free(%s *instance)\n", avl_name, avl_name);
+      fputs("   *\n", f);
+      fprintf(f, "   *  frees all memory allocated to instance\n");
+      fputs("   *\n", f);
+      fputs("   *  Parameters\n", f);
+      fprintf(f, "   *    instance - pointer to %s struct\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fputs("   *    Nothing.\n", f);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
 
 exit:
   if (name) free(name);
@@ -1297,6 +1369,41 @@ static void emit_source_avl_insert_annotation(FILE *f,
   avl_name = strapp(avl_name, name);
   avl_name = strapp(avl_name, "_avl");
 
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fputs("   *  @brief inserts @p item into @p instance avl\n", f);
+      fputs("   *\n", f);
+      fprintf(f,
+              "   *  @param instance - pointer to @a %s struct\n",
+              avl_name);
+      fprintf(f, "   *  @param item - pointer to @a %s struct\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  @par Returns\n", f);
+      fputs("   *       Nothing.\n", f);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fputs("   *  adds item to instance avl\n", f);
+      fputs("   *\n", f);
+      fputs("   *  Parameters\n", f);
+      fprintf(f, "   *    instance - pointer to %s struct\n", avl_name);
+      fprintf(f, "   *    item - pointer to %s struct\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fputs("   *    Nothing.\n", f);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
+
 exit:
   if (name) free(name);
   if (avl_name) free(avl_name);
@@ -1351,6 +1458,41 @@ static void emit_source_avl_delete_annotation(FILE *f,
 
   avl_name = strapp(avl_name, name);
   avl_name = strapp(avl_name, "_avl");
+
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fprintf(f, "   *  @brief deletes @p target from @p instance avl tree\n");
+      fputs("   *\n", f);
+      fprintf(f,
+              "   *  @param instance - pointer to @a %s struct\n",
+              avl_name);
+      fprintf(f, "   *  @param target - pointer to @a %s struct\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  @par Returns\n", f);
+      fputs("   *  Nothing.\n", f);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fprintf(f, "   *  removes target from instance avl\n");
+      fputs("   *\n", f);
+      fputs("   *  Parameters\n", f);
+      fprintf(f, "   *    instance - pointer to %s struct\n", avl_name);
+      fprintf(f, "   *  target - pointer to %s struct\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fputs("   *    Nothing.\n", f);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
 
 exit:
   if (name) free(name);
@@ -1407,6 +1549,48 @@ static void emit_source_avl_find_annotation(FILE *f,
   avl_name = strapp(avl_name, name);
   avl_name = strapp(avl_name, "_avl");
 
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fprintf(f,
+              "   *  @brief finds node that matches @p needle"
+              " in @p instance\n");
+      fputs("   *\n", f);
+      fprintf(f,
+              "   *  @param instance - pointer to @a %s struct\n",
+              avl_name);
+      fprintf(f,
+              "   *  @param needle - pointer to @a %s struct to look for\n",
+              avl_name);
+      fputs("   *\n", f);
+      fprintf(f,
+              "   *  @return pointer to @a %s on success, NULL on failure\n",
+              avl_name);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fprintf(f, "   *  finds node that matches @p needle in @p instance\n");
+      fputs("   *\n", f);
+      fputs("   *  Parameters\n", f);
+      fprintf(f, "   *    instance - pointer to %s struct\n", avl_name);
+      fprintf(f, "   *    needle - pointer to %s struct to find\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fprintf(f,
+              "   *    pointer to %s on success, NULL on failure\n",
+              avl_name);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
+
 exit:
   if (name) free(name);
   if (avl_name) free(avl_name);
@@ -1461,6 +1645,50 @@ static void emit_source_avl_walk_annotation(FILE *f,
 
   avl_name = strapp(avl_name, name);
   avl_name = strapp(avl_name, "_avl");
+
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fputs("   *            avl_order order,\n", f);
+      fprintf(f, "   *            %s_action action)\n", avl_name);
+      fprintf(f,
+              "   *  @brief walks through all items in @p instance calling "
+              "   @p action\n");
+      fputs("   *         for each node encountered\n", f);
+      fputs("   *\n", f);
+      fprintf(f,
+              "   *  @param instance - pointer to @a %s struct\n",
+              avl_name);
+      fprintf(f, "   *  @param order - @a avl_order to user for tree walk\n");
+      fprintf(f, "   *  @param action - function to call for each node\n");
+      fputs("   *\n", f);
+      fputs("   *  @par Returns\n", f);
+      fputs("   *       Nothing.\n", f);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fprintf(f, "   *  void %s_walk(%s *instance)\n", avl_name, avl_name);
+      fputs("   *\n", f);
+      fprintf(f, "   *  returns tail item in %s\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Parameters\n", f);
+      fprintf(f, "   *    instance - pointer to %s struct\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fprintf(f,
+              "   *    pointer to %s on success, NULL on failure\n",
+              avl_name);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
 
 exit:
   if (name) free(name);
@@ -1517,6 +1745,44 @@ static void emit_source_avl_new_node_annotation(FILE *f,
   avl_name = strapp(avl_name, name);
   avl_name = strapp(avl_name, "_avl");
 
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fprintf(f,
+              "   *  @brief avl helper function, creates @a %s_node\n",
+              avl_name);
+      fputs("   *\n", f);
+      fputs("   *  @par Parameters\n", f);
+      fputs("   *    None.\n", f);
+      fputs("   *\n", f);
+      fprintf(f,
+              "   *  @return pointer to @a %s_node on success, "
+              "  NULL on failure\n",
+              avl_name);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fprintf(f, "   *  avl helper function, creates @a %s_node\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Parameters\n", f);
+      fputs("   *    None.\n", f);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fprintf(f,
+              "   *    pointer to %s_node on success, NULL on failure\n",
+              avl_name);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
+
 exit:
   if (name) free(name);
   if (avl_name) free(avl_name);
@@ -1572,6 +1838,45 @@ static void emit_source_avl_dup_node_annotation(FILE *f,
   avl_name = strapp(avl_name, name);
   avl_name = strapp(avl_name, "_avl");
 
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fprintf(f, "   *  @brief avl helper function, copies @p node\n");
+      fputs("   *\n", f);
+      fprintf(f,
+              "   *  @param node - pointer to @a %s_node struct\n",
+              avl_name);
+      fputs("   *\n", f);
+      fprintf(f,
+              "   *  @return pointer to @a %s_node on success, "
+              "  NULL on failure\n",
+              avl_name);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fprintf(f,
+              "   *  avl_node *%s_dup_node_func(avl_node *node)\n",
+              avl_name);
+      fputs("   *\n", f);
+      fprintf(f, "   *  avl helper function, copies an node\n");
+      fputs("   *\n", f);
+      fputs("   *  Parameters\n", f);
+      fputs("   *  node - pointer to avl_node struct\n", f);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fprintf(f, "   *    pointer to avl_node on success, NULL on failure\n");
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
+
 exit:
   if (name) free(name);
   if (avl_name) free(avl_name);
@@ -1610,8 +1915,8 @@ exit:
 }
 
 static void emit_source_avl_free_node_annotation(FILE *f,
-                                                csplat_project *p,
-                                                csplat_declaration *d)
+                                                 csplat_project *p,
+                                                 csplat_declaration *d)
 {
   char *name = NULL;
   char *avl_name = NULL;
@@ -1626,6 +1931,39 @@ static void emit_source_avl_free_node_annotation(FILE *f,
 
   avl_name = strapp(avl_name, name);
   avl_name = strapp(avl_name, "_avl");
+
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fputs("   *  @brief avl helper function, frees @p node\n", f);
+      fputs("   *\n", f);
+      fprintf(f,
+              "   *  @param node - pointer to @a %s_node struct\n",
+              avl_name);
+      fputs("   *\n", f);
+      fputs("   *  @par Returns\n", f);
+      fputs("   *    Nothing.\n", f);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fputs("   *  avl helper function, frees node\n", f);
+      fputs("   *\n", f);
+      fputs("   *  Parameters\n", f);
+      fprintf(f, "   *  node - pointer to %s_node struct\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fputs("   *    Nothing.\n", f);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
 
 exit:
   if (name) free(name);
@@ -1681,6 +2019,38 @@ static void emit_source_avl_cmp_node_annotation(FILE *f,
 
   avl_name = strapp(avl_name, name);
   avl_name = strapp(avl_name, "_avl");
+
+  switch (csplat_options_get_annotation_type(p->options))
+  {
+    case csplat_annotation_type_doxygen:
+      fputs("  /**\n", f);
+      fprintf(f, "   *  @brief avl helper function, compares @p a to @p b\n");
+      fputs("   *\n", f);
+      fprintf(f, "   *  @param a - pointer to @a %s_node struct\n", avl_name);
+      fprintf(f, "   *  @param b - pointer to @a %s_node struct\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  @return -1 if a<b, 0 if a==b, 1 if a>b\n", f);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+
+    case csplat_annotation_type_none: break;
+
+    case csplat_annotation_type_plain:
+    default:
+      fputs("  /*\n", f);
+      fputs("   *  avl helper function, compares a to b\n", f);
+      fputs("   *\n", f);
+      fputs("   *  Parameters\n", f);
+      fprintf(f, "   *  a - pointer to %s_node struct\n", avl_name);
+      fprintf(f, "   *  b - pointer to %s_node struct\n", avl_name);
+      fputs("   *\n", f);
+      fputs("   *  Returns\n", f);
+      fputs("   *    -1 if a<b, 0 if a==b, 1 if a>b\n", f);
+      fputs("   */\n", f);
+      fputc('\n', f);
+      break;
+  }
 
 exit:
   if (name) free(name);
